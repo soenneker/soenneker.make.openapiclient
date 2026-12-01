@@ -47,7 +47,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Me.ApiTokens
         {
         }
         /// <summary>
-        /// Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for their first 8 characters. `organizationId` shows the organization a token is scoped to, or `null` for a token that works in every organization of the user. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with `SC403`.
+        /// Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for their first 8 characters. `organizationId` shows the organization a token is scoped to, or `null` for a token that works in every organization of the user. `expiresAt` shows when a token stops working, or `null` for a token that never expires. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with `SC403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.GetUsersMeApiTokens200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -72,7 +72,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Me.ApiTokens
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.GetUsersMeApiTokens200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.GetUsersMeApiTokens200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new API token for the currently authenticated user. Specify the API token scopes in the `scope` array parameter. Optionally pass `organizationId` to scope the token to one organization the user is an accepted member of; the token then works only within that organization. Omit `organizationId` or send `null` for a token that works in every organization of the user. A user can have at most 100 API tokens. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with `SC403`.
+        /// Create a new API token for the currently authenticated user. Specify the API token scopes in the `scope` array parameter. Optionally pass `organizationId` to scope the token to one organization the user is an accepted member of; the token then works only within that organization. Omit `organizationId` or send `null` for a token that works in every organization of the user. When your account requires expiring tokens, the token must be bound to one organization on a paid plan and must have an `expiresAt` at most 365 days ahead. Otherwise `expiresAt` is ignored and the token never expires; check `expiresAt` in the response. A user can have at most 100 API tokens. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with `SC403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -80,6 +80,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Me.ApiTokens
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens400Response">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens401Response">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens402Response">When receiving a 402 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens403Response">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -96,6 +97,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Me.ApiTokens
             {
                 { "400", global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens400Response.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens401Response.CreateFromDiscriminatorValue },
+                { "402", global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens402Response.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens403Response.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -103,7 +105,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Me.ApiTokens
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for their first 8 characters. `organizationId` shows the organization a token is scoped to, or `null` for a token that works in every organization of the user. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with `SC403`.
+        /// Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for their first 8 characters. `organizationId` shows the organization a token is scoped to, or `null` for a token that works in every organization of the user. `expiresAt` shows when a token stops working, or `null` for a token that never expires. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with `SC403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -122,7 +124,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Me.ApiTokens
             return requestInfo;
         }
         /// <summary>
-        /// Create a new API token for the currently authenticated user. Specify the API token scopes in the `scope` array parameter. Optionally pass `organizationId` to scope the token to one organization the user is an accepted member of; the token then works only within that organization. Omit `organizationId` or send `null` for a token that works in every organization of the user. A user can have at most 100 API tokens. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with `SC403`.
+        /// Create a new API token for the currently authenticated user. Specify the API token scopes in the `scope` array parameter. Optionally pass `organizationId` to scope the token to one organization the user is an accepted member of; the token then works only within that organization. Omit `organizationId` or send `null` for a token that works in every organization of the user. When your account requires expiring tokens, the token must be bound to one organization on a paid plan and must have an `expiresAt` at most 365 days ahead. Otherwise `expiresAt` is ignored and the token never expires; check `expiresAt` in the response. A user can have at most 100 API tokens. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with `SC403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

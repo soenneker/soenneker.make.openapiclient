@@ -41,6 +41,8 @@ namespace Soenneker.Make.OpenApiClient.Models
             else if (parseNode.GetChildNode("nextReset") is { } nullNodeNextReset && nullNodeNextReset.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NextReset = null;
             if (parseNode.GetChildNode("privateSpaces") is null) { _explicitNullValuePrivateSpaces = default!; _explicitNullProperties?.Remove("privateSpaces"); }
             else if (parseNode.GetChildNode("privateSpaces") is { } nullNodePrivateSpaces && nullNodePrivateSpaces.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PrivateSpaces = null;
+            if (parseNode.GetChildNode("productFlags") is null) { _explicitNullValueProductFlags = default!; _explicitNullProperties?.Remove("productFlags"); }
+            else if (parseNode.GetChildNode("productFlags") is { } nullNodeProductFlags && nullNodeProductFlags.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProductFlags = null;
             if (parseNode.GetChildNode("productName") is null) { _explicitNullValueProductName = default!; _explicitNullProperties?.Remove("productName"); }
             else if (parseNode.GetChildNode("productName") is { } nullNodeProductName && nullNodeProductName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProductName = null;
             if (parseNode.GetChildNode("scenarios") is null) { _explicitNullValueScenarios = default!; _explicitNullProperties?.Remove("scenarios"); }
@@ -127,6 +129,16 @@ namespace Soenneker.Make.OpenApiClient.Models
         public List<global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationPrivateSpacesItem> PrivateSpaces { get => _explicitNullValuePrivateSpaces; set { _explicitNullValuePrivateSpaces = value; AdditionalData?.Remove("privateSpaces"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("privateSpaces"); else _explicitNullProperties?.Remove("privateSpaces"); } }
         private List<global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationPrivateSpacesItem> _explicitNullValuePrivateSpaces = default!;
 #endif
+        /// <summary>Flags describing the product plan of the organization, for example `isFreePlan` and `isUnlicensed`. Returned only when you request it in the `cols[]` parameter, and only for organizations in your current Make zone. `null` means the organization has no product flags.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationProductFlags? ProductFlags { get => _explicitNullValueProductFlags; set { _explicitNullValueProductFlags = value; AdditionalData?.Remove("productFlags"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("productFlags"); else _explicitNullProperties?.Remove("productFlags"); } }
+        private global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationProductFlags? _explicitNullValueProductFlags = default!;
+#nullable restore
+#else
+        public global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationProductFlags ProductFlags { get => _explicitNullValueProductFlags; set { _explicitNullValueProductFlags = value; AdditionalData?.Remove("productFlags"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("productFlags"); else _explicitNullProperties?.Remove("productFlags"); } }
+        private global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationProductFlags _explicitNullValueProductFlags = default!;
+#endif
         /// <summary>The productName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -212,7 +224,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(21)
+            return new Dictionary<string, Action<IParseNode>>(22)
             {
                 { "activeScenarios", n => { ActiveScenarios = n.GetIntValue(); } },
                 { "countryId", n => { CountryId = n.GetIntValue(); } },
@@ -226,6 +238,7 @@ namespace Soenneker.Make.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nextReset", n => { NextReset = n.GetDateTimeOffsetValue(); } },
                 { "privateSpaces", n => { PrivateSpaces = n.GetCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationPrivateSpacesItem>(global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationPrivateSpacesItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "productFlags", n => { ProductFlags = n.GetObjectValue<global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationProductFlags>(global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationProductFlags.CreateFromDiscriminatorValue); } },
                 { "productName", n => { ProductName = n.GetStringValue(); } },
                 { "scenarios", n => { Scenarios = n.GetIntValue(); } },
                 { "serviceName", n => { ServiceName = n.GetStringValue(); } },
@@ -256,6 +269,7 @@ namespace Soenneker.Make.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteDateTimeOffsetValue("nextReset", NextReset);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationPrivateSpacesItem>("privateSpaces", PrivateSpaces);
+            writer.WriteObjectValue<global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationProductFlags>("productFlags", ProductFlags);
             writer.WriteStringValue("productName", ProductName);
             writer.WriteIntValue("scenarios", Scenarios);
             writer.WriteStringValue("serviceName", ServiceName);

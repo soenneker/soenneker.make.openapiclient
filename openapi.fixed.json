@@ -34766,7 +34766,7 @@
           "Organizations"
         ],
         "summary": "List user organizations",
-        "description": "Retrieves a collection of all organizations, in which the user has membership. The response contains information about the organization \u0060name\u0060, \u0060organizationId\u0060 and \u0060timezoneId\u0060. You can get more data about the user organizations with specifying the \u0060cols[]\u0060 query parameter.\n\nHowever, the values for parameters \u0060license\u0060, \u0060serviceName\u0060 and \u0060isPaused\u0060 are returned only for organizations in your current Make zone.\n\nThe \u0060privateSpaces\u0060 column lists the private spaces the caller is a member of in each organization (own private spaces only; app zones only). It needs no organization permission, unlike \u0060GET /private-spaces\u0060.\nReturned organizations are sorted by the organization name in ascending order by default. You can specify sorting order with the query parameter \u0060pg[sortBy].\u0060",
+        "description": "Retrieves a collection of all organizations, in which the user has membership. The response contains information about the organization \u0060name\u0060, \u0060organizationId\u0060 and \u0060timezoneId\u0060. You can get more data about the user organizations with specifying the \u0060cols[]\u0060 query parameter.\n\nHowever, the values for parameters \u0060license\u0060, \u0060serviceName\u0060 and \u0060isPaused\u0060 are returned only for organizations in your current Make zone.\n\nThe \u0060privateSpaces\u0060 column lists the private spaces the caller is a member of in each organization (own private spaces only; app zones only). It needs no organization permission, unlike \u0060GET /private-spaces\u0060.\nThe \u0060productFlags\u0060 column returns the product plan flags of each organization, or \u0060null\u0060 when it has none (app zones only; organizations of other zones omit it).\nReturned organizations are sorted by the organization name in ascending order by default. You can specify sorting order with the query parameter \u0060pg[sortBy].\u0060",
         "operationId": "GetOrganizations",
         "parameters": [
           {
@@ -34816,7 +34816,8 @@
                   "externalId",
                   "productName",
                   "tfaEnforced",
-                  "privateSpaces"
+                  "privateSpaces",
+                  "productFlags"
                 ]
               }
             }
@@ -34926,7 +34927,11 @@
                               "isOwner": true,
                               "hasAdminVisibility": false
                             }
-                          ]
+                          ],
+                          "productFlags": {
+                            "isFreePlan": false,
+                            "isUnlicensed": false
+                          }
                         },
                         {
                           "name": "New organization",
@@ -34962,7 +34967,8 @@
                               "isOwner": true,
                               "hasAdminVisibility": true
                             }
-                          ]
+                          ],
+                          "productFlags": null
                         }
                       ],
                       "pg": {
@@ -64640,7 +64646,7 @@
           "Users / API Tokens"
         ],
         "summary": "List users API tokens",
-        "description": "Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for their first 8 characters. \u0060organizationId\u0060 shows the organization a token is scoped to, or \u0060null\u0060 for a token that works in every organization of the user. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
+        "description": "Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for their first 8 characters. \u0060organizationId\u0060 shows the organization a token is scoped to, or \u0060null\u0060 for a token that works in every organization of the user. \u0060expiresAt\u0060 shows when a token stops working, or \u0060null\u0060 for a token that never expires. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
         "operationId": "GetUsersMeApiTokens",
         "responses": {
           "200": {
@@ -64662,7 +64668,8 @@
                           ],
                           "created": "2019-11-05T09:22:31.249Z",
                           "label": "token dva write",
-                          "organizationId": 12
+                          "organizationId": 12,
+                          "expiresAt": "2020-11-04T09:22:31.249Z"
                         },
                         {
                           "token": "40aff759-****-****-****-************",
@@ -64671,7 +64678,8 @@
                           ],
                           "created": "2019-11-05T09:22:22.615Z",
                           "label": "token one read",
-                          "organizationId": null
+                          "organizationId": null,
+                          "expiresAt": null
                         }
                       ]
                     }
@@ -64714,7 +64722,7 @@
           "Users / API Tokens"
         ],
         "summary": "Create new API token",
-        "description": "Create a new API token for the currently authenticated user. Specify the API token scopes in the \u0060scope\u0060 array parameter. Optionally pass \u0060organizationId\u0060 to scope the token to one organization the user is an accepted member of; the token then works only within that organization. Omit \u0060organizationId\u0060 or send \u0060null\u0060 for a token that works in every organization of the user. A user can have at most 100 API tokens. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
+        "description": "Create a new API token for the currently authenticated user. Specify the API token scopes in the \u0060scope\u0060 array parameter. Optionally pass \u0060organizationId\u0060 to scope the token to one organization the user is an accepted member of; the token then works only within that organization. Omit \u0060organizationId\u0060 or send \u0060null\u0060 for a token that works in every organization of the user. When your account requires expiring tokens, the token must be bound to one organization on a paid plan and must have an \u0060expiresAt\u0060 at most 365 days ahead. Otherwise \u0060expiresAt\u0060 is ignored and the token never expires; check \u0060expiresAt\u0060 in the response. A user can have at most 100 API tokens. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
         "operationId": "PostUsersMeApiTokens",
         "requestBody": {
           "content": {
@@ -64742,6 +64750,17 @@
                     ],
                     "organizationId": 12
                   }
+                },
+                "expiring": {
+                  "summary": "Token scoped to one organization that stops working at the given time",
+                  "value": {
+                    "label": "example expiring token",
+                    "scope": [
+                      "scenarios:read"
+                    ],
+                    "organizationId": 12,
+                    "expiresAt": "2027-06-01T12:00:00.000Z"
+                  }
                 }
               }
             }
@@ -64768,7 +64787,8 @@
                         ],
                         "created": "2019-11-06T14:37:51.493Z",
                         "label": "example token",
-                        "organizationId": null
+                        "organizationId": null,
+                        "expiresAt": null
                       }
                     }
                   },
@@ -64783,7 +64803,24 @@
                         ],
                         "created": "2019-11-06T14:40:12.108Z",
                         "label": "example scoped token",
-                        "organizationId": 12
+                        "organizationId": 12,
+                        "expiresAt": null
+                      }
+                    }
+                  },
+                  "expiring": {
+                    "summary": "Token scoped to one organization that stops working at the given time",
+                    "value": {
+                      "apiToken": {
+                        "token": "3b8f1d52-6c0e-4a7b-9d14-5e2a8c7f0b36",
+                        "tokenHash": "1c7e9a4b2d6f8031e5a9c3b7d1f4e8a20b6c9d3f5a7e1b4c8d0f2a6e9b3c5d71",
+                        "scope": [
+                          "scenarios:read"
+                        ],
+                        "created": "2026-12-01T10:15:00.000Z",
+                        "label": "example expiring token",
+                        "organizationId": 12,
+                        "expiresAt": "2027-06-01T12:00:00.000Z"
                       }
                     }
                   }
@@ -64792,7 +64829,7 @@
             }
           },
           "400": {
-            "description": "Invalid input, for example a missing \u0060label\u0060, an empty \u0060scope\u0060, a non-integer or non-positive \u0060organizationId\u0060 (\u0060SC400\u0060), an unknown scope (\u0060IM005\u0060), or the limit of 100 API tokens reached (\u0060IM117\u0060).",
+            "description": "Invalid input, for example a missing \u0060label\u0060, an empty \u0060scope\u0060, a non-integer or non-positive \u0060organizationId\u0060 (\u0060SC400\u0060), an unknown scope (\u0060IM005\u0060), or the limit of 100 API tokens reached (\u0060IM117\u0060). While your account requires expiring tokens, also a missing or null \u0060organizationId\u0060, a missing \u0060expiresAt\u0060, an \u0060expiresAt\u0060 that is malformed, not in the future or more than 365 days ahead (\u0060SC400\u0060).",
             "content": {
               "application/json": {
                 "schema": {
@@ -64811,6 +64848,46 @@
                     "value": {
                       "message": "You can have at most 100 api tokens.",
                       "code": "IM117"
+                    }
+                  },
+                  "organization-required": {
+                    "summary": "The token is not bound to one organization",
+                    "value": {
+                      "message": "Bad Request",
+                      "code": "SC400",
+                      "detail": "API tokens must be bound to one organization."
+                    }
+                  },
+                  "expiration-required": {
+                    "summary": "The token has no expiration",
+                    "value": {
+                      "message": "Bad Request",
+                      "code": "SC400",
+                      "detail": "API tokens must have an expiration."
+                    }
+                  },
+                  "malformed-expiration": {
+                    "summary": "expiresAt is not an ISO 8601 date-time with a time zone",
+                    "value": {
+                      "message": "Bad Request",
+                      "code": "SC400",
+                      "detail": "Invalid expiresAt: expected an ISO 8601 date-time with a time zone."
+                    }
+                  },
+                  "expiration-in-the-past": {
+                    "summary": "expiresAt is now or in the past",
+                    "value": {
+                      "message": "Bad Request",
+                      "code": "SC400",
+                      "detail": "The expiration must be in the future."
+                    }
+                  },
+                  "expiration-too-far": {
+                    "summary": "expiresAt is more than 365 days ahead",
+                    "value": {
+                      "message": "Bad Request",
+                      "code": "SC400",
+                      "detail": "The expiration can be at most 365 days from now."
                     }
                   }
                 }
@@ -64837,8 +64914,28 @@
               }
             }
           },
+          "402": {
+            "description": "While your account requires expiring tokens, the organization the token is bound to is not on a paid plan on this Make zone: it is on the free plan, unlicensed, or has no product flags on this zone.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMeApiTokens402Response"
+                },
+                "examples": {
+                  "unpaid-organization": {
+                    "summary": "The organization is not on a paid plan",
+                    "value": {
+                      "message": "Subscription required",
+                      "code": "SC402",
+                      "detail": "API tokens are available only for organizations on a paid plan."
+                    }
+                  }
+                }
+              }
+            }
+          },
           "403": {
-            "description": "The request is authenticated with an API token or an OAuth credential instead of a Make web app session.",
+            "description": "The request is authenticated with an API token or an OAuth credential instead of a Make web app session (\u0060SC403\u0060), or, while your account requires expiring tokens, the user cannot view the organization the token is bound to (\u0060IM002\u0060).",
             "content": {
               "application/json": {
                 "schema": {
@@ -64851,6 +64948,13 @@
                       "message": "Permission denied",
                       "code": "SC403",
                       "detail": "This endpoint is only available in the Make web app."
+                    }
+                  },
+                  "organization-not-viewable": {
+                    "summary": "The user cannot view the organization the token is bound to",
+                    "value": {
+                      "message": "Insufficient rights",
+                      "code": "IM002"
                     }
                   }
                 }
@@ -64927,7 +65031,7 @@
           "Users / API Tokens"
         ],
         "summary": "Update API token scopes",
-        "description": "Replaces the scopes of the currently authenticated user\u0027s API token with the specified creation timestamp. The \u0060scope\u0060 array replaces the token\u0027s current scopes completely; it is not merged with them. The token value, its \u0060label\u0060 and its \u0060organizationId\u0060 stay unchanged, and requests authenticated with the token use the new scopes right away. Get the API token creation timestamp with the API call \u0060GET /users/me/api-tokens\u0060 in the parameter value \u0060created\u0060 and copy it to the API call path. The token is matched with a precision of one second. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
+        "description": "Replaces the scopes of the currently authenticated user\u0027s API token with the specified creation timestamp. The \u0060scope\u0060 array replaces the token\u0027s current scopes completely; it is not merged with them. The token value, its \u0060label\u0060, its \u0060organizationId\u0060 and its \u0060expiresAt\u0060 stay unchanged (only \u0060scope\u0060 can change), and requests authenticated with the token use the new scopes right away. Get the API token creation timestamp with the API call \u0060GET /users/me/api-tokens\u0060 in the parameter value \u0060created\u0060 and copy it to the API call path. The token is matched with a precision of one second. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
         "operationId": "PatchUsersMeApiTokensByApiTokenTimestamp",
         "parameters": [
           {
@@ -64980,7 +65084,8 @@
                         ],
                         "created": "2020-03-27T05:53:27.368Z",
                         "label": "example token",
-                        "organizationId": null
+                        "organizationId": null,
+                        "expiresAt": null
                       }
                     }
                   }
@@ -108756,8 +108861,13 @@
             "maximum": 2147483647,
             "minimum": 1,
             "type": "integer",
-            "description": "ID of the organization to scope the API token to. The user must be an accepted member (not just invited) of the organization, and the organization must not be deleted. Omit or send \u0060null\u0060 for a token that works in every organization of the user.",
+            "description": "ID of the organization to scope the API token to. The user must be an accepted member (not just invited) of the organization, and the organization must not be deleted. Omit or send \u0060null\u0060 for a token that works in every organization of the user. Required (non-null), together with \u0060expiresAt\u0060, when your account requires expiring tokens; the organization must then be on a paid plan (a trial counts as paid).",
             "nullable": true
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "When the token stops working, as an ISO 8601 date-time with a time zone. At most 365 days ahead. Required, together with a non-null \u0060organizationId\u0060, when your account requires expiring tokens. Otherwise it is ignored and the token never expires.",
+            "format": "date-time"
           }
         }
       },
@@ -108777,10 +108887,27 @@
           },
           "code": {
             "type": "string"
+          },
+          "detail": {
+            "type": "string"
           }
         }
       },
       "PostUsersMeApiTokens401Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      },
+      "PostUsersMeApiTokens402Response": {
         "type": "object",
         "properties": {
           "message": {
@@ -116708,6 +116835,9 @@
               "$ref": "#/components/schemas/PostAdminOrganizations200ResponseOrganizationPrivateSpacesItem"
             },
             "description": "The private spaces the requesting user is a member of within this organization."
+          },
+          "productFlags": {
+            "$ref": "#/components/schemas/PostAdminOrganizations200ResponseOrganizationProductFlags"
           }
         }
       },
@@ -116818,6 +116948,9 @@
               "$ref": "#/components/schemas/PatchAdminOrganizationsByOrganizationId200ResponseOrganizationPrivateSpacesItem"
             },
             "description": "The private spaces the requesting user is a member of within this organization."
+          },
+          "productFlags": {
+            "$ref": "#/components/schemas/PatchAdminOrganizationsByOrganizationId200ResponseOrganizationProductFlags"
           }
         }
       },
@@ -127159,6 +127292,9 @@
               "$ref": "#/components/schemas/GetOrganizations200ResponseOrganizationsItemPrivateSpacesItem"
             },
             "description": "The private spaces the requesting user is a member of within this organization."
+          },
+          "productFlags": {
+            "$ref": "#/components/schemas/GetOrganizations200ResponseOrganizationsItemProductFlags"
           }
         }
       },
@@ -127271,6 +127407,9 @@
               "$ref": "#/components/schemas/PostOrganizations200ResponseOrganizationPrivateSpacesItem"
             },
             "description": "The private spaces the requesting user is a member of within this organization."
+          },
+          "productFlags": {
+            "$ref": "#/components/schemas/PostOrganizations200ResponseOrganizationProductFlags"
           }
         }
       },
@@ -127514,6 +127653,9 @@
               "$ref": "#/components/schemas/GetOrganizationsByOrganizationId200ResponseOrganizationPrivateSpacesItem"
             },
             "description": "The private spaces the requesting user is a member of within this organization."
+          },
+          "productFlags": {
+            "$ref": "#/components/schemas/GetOrganizationsByOrganizationId200ResponseOrganizationProductFlags"
           }
         }
       },
@@ -127600,6 +127742,9 @@
               "$ref": "#/components/schemas/PatchOrganizationsByOrganizationId200ResponseOrganizationPrivateSpacesItem"
             },
             "description": "The private spaces the requesting user is a member of within this organization."
+          },
+          "productFlags": {
+            "$ref": "#/components/schemas/PatchOrganizationsByOrganizationId200ResponseOrganizationProductFlags"
           }
         }
       },
@@ -137370,6 +137515,12 @@
             "type": "integer",
             "description": "ID of the organization the API token is scoped to. A scoped token works only within that organization: requests that target another organization, or that have no organization context (for example \u0060GET /users/me/api-tokens\u0060 or \u0060/admin\u0060 routes), are rejected. \u0060null\u0060 means the token works in every organization the user belongs to.",
             "nullable": true
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "When the token stops working. null = never expires.",
+            "format": "date-time",
+            "nullable": true
           }
         }
       },
@@ -137398,6 +137549,12 @@
             "minimum": 1,
             "type": "integer",
             "description": "ID of the organization the API token is scoped to. A scoped token works only within that organization: requests that target another organization, or that have no organization context (for example \u0060GET /users/me/api-tokens\u0060 or \u0060/admin\u0060 routes), are rejected. \u0060null\u0060 means the token works in every organization the user belongs to.",
+            "nullable": true
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "When the token stops working. null = never expires.",
+            "format": "date-time",
             "nullable": true
           },
           "tokenHash": {
@@ -137457,6 +137614,12 @@
             "minimum": 1,
             "type": "integer",
             "description": "ID of the organization the API token is scoped to. A scoped token works only within that organization: requests that target another organization, or that have no organization context (for example \u0060GET /users/me/api-tokens\u0060 or \u0060/admin\u0060 routes), are rejected. \u0060null\u0060 means the token works in every organization the user belongs to.",
+            "nullable": true
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "When the token stops working. null = never expires.",
+            "format": "date-time",
             "nullable": true
           }
         }
@@ -139678,6 +139841,12 @@
           }
         }
       },
+      "PostAdminOrganizations200ResponseOrganizationProductFlags": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Flags describing the product plan of the organization, for example \u0060isFreePlan\u0060 and \u0060isUnlicensed\u0060. Returned only when you request it in the \u0060cols[]\u0060 parameter, and only for organizations in your current Make zone. \u0060null\u0060 means the organization has no product flags.",
+        "nullable": true
+      },
       "PatchAdminOrganizationsByOrganizationId200ResponseOrganizationLicense": {
         "type": "object",
         "additionalProperties": {}
@@ -139722,6 +139891,12 @@
             "description": "Whether organization admins have visibility into this private space, i.e. whether the organization\u0027s \u0022add admins as observers\u0022 private-spaces setting is currently enabled."
           }
         }
+      },
+      "PatchAdminOrganizationsByOrganizationId200ResponseOrganizationProductFlags": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Flags describing the product plan of the organization, for example \u0060isFreePlan\u0060 and \u0060isUnlicensed\u0060. Returned only when you request it in the \u0060cols[]\u0060 parameter, and only for organizations in your current Make zone. \u0060null\u0060 means the organization has no product flags.",
+        "nullable": true
       },
       "GetAdminOrganizationsByOrganizationIdBillingAuditLogs200ResponseBillingLogsItemMetadata": {
         "type": "object"
@@ -144112,6 +144287,12 @@
           }
         }
       },
+      "GetOrganizations200ResponseOrganizationsItemProductFlags": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Flags describing the product plan of the organization, for example \u0060isFreePlan\u0060 and \u0060isUnlicensed\u0060. Returned only when you request it in the \u0060cols[]\u0060 parameter, and only for organizations in your current Make zone. \u0060null\u0060 means the organization has no product flags.",
+        "nullable": true
+      },
       "PostOrganizations200ResponseOrganizationLicense": {
         "type": "object",
         "additionalProperties": {}
@@ -144156,6 +144337,12 @@
             "description": "Whether organization admins have visibility into this private space, i.e. whether the organization\u0027s \u0022add admins as observers\u0022 private-spaces setting is currently enabled."
           }
         }
+      },
+      "PostOrganizations200ResponseOrganizationProductFlags": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Flags describing the product plan of the organization, for example \u0060isFreePlan\u0060 and \u0060isUnlicensed\u0060. Returned only when you request it in the \u0060cols[]\u0060 parameter, and only for organizations in your current Make zone. \u0060null\u0060 means the organization has no product flags.",
+        "nullable": true
       },
       "GetOrganizationsInvitation200ResponseUserFeatures": {
         "type": "object",
@@ -144292,6 +144479,12 @@
           }
         }
       },
+      "GetOrganizationsByOrganizationId200ResponseOrganizationProductFlags": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Flags describing the product plan of the organization, for example \u0060isFreePlan\u0060 and \u0060isUnlicensed\u0060. Returned only when you request it in the \u0060cols[]\u0060 parameter, and only for organizations in your current Make zone. \u0060null\u0060 means the organization has no product flags.",
+        "nullable": true
+      },
       "PatchOrganizationsByOrganizationId200ResponseOrganizationLicense": {
         "type": "object",
         "additionalProperties": {}
@@ -144336,6 +144529,12 @@
             "description": "Whether organization admins have visibility into this private space, i.e. whether the organization\u0027s \u0022add admins as observers\u0022 private-spaces setting is currently enabled."
           }
         }
+      },
+      "PatchOrganizationsByOrganizationId200ResponseOrganizationProductFlags": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Flags describing the product plan of the organization, for example \u0060isFreePlan\u0060 and \u0060isUnlicensed\u0060. Returned only when you request it in the \u0060cols[]\u0060 parameter, and only for organizations in your current Make zone. \u0060null\u0060 means the organization has no product flags.",
+        "nullable": true
       },
       "GetOrganizationsByOrganizationIdPayments200ResponsePaymentsItemProductName": {
         "type": "object"
@@ -186389,6 +186588,12 @@
           "type": "integer",
           "description": "ID of the organization the API token is scoped to. A scoped token works only within that organization: requests that target another organization, or that have no organization context (for example \u0060GET /users/me/api-tokens\u0060 or \u0060/admin\u0060 routes), are rejected. \u0060null\u0060 means the token works in every organization the user belongs to.",
           "nullable": true
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "When the token stops working. null = never expires.",
+          "format": "date-time",
+          "nullable": true
         }
       }
     },
@@ -187120,6 +187325,9 @@
             "$ref": "#/components/schemas/OrganizationPrivateSpacesItem"
           },
           "description": "The private spaces the requesting user is a member of within this organization."
+        },
+        "productFlags": {
+          "$ref": "#/components/schemas/OrganizationProductFlagsProperty"
         }
       }
     },
@@ -201131,6 +201339,12 @@
         }
       }
     },
+    "OrganizationProductFlags": {
+      "type": "object",
+      "additionalProperties": {},
+      "description": "Flags describing the product plan of the organization, for example \u0060isFreePlan\u0060 and \u0060isUnlicensed\u0060. Returned only when you request it in the \u0060cols[]\u0060 parameter, and only for organizations in your current Make zone. \u0060null\u0060 means the organization has no product flags.",
+      "nullable": true
+    },
     "ConnectionMetadata": {
       "type": "object",
       "properties": {
@@ -212539,6 +212753,12 @@
     "OrganizationLicenseProperty": {
       "type": "object",
       "additionalProperties": {}
+    },
+    "OrganizationProductFlagsProperty": {
+      "type": "object",
+      "additionalProperties": {},
+      "description": "Flags describing the product plan of the organization, for example \u0060isFreePlan\u0060 and \u0060isUnlicensed\u0060. Returned only when you request it in the \u0060cols[]\u0060 parameter, and only for organizations in your current Make zone. \u0060null\u0060 means the organization has no product flags.",
+      "nullable": true
     },
     "SdkAppReviewDraftSubcategoriesProperty": {
       "type": "object",
