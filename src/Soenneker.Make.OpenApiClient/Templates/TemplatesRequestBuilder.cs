@@ -41,7 +41,7 @@ namespace Soenneker.Make.OpenApiClient.Templates
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TemplatesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/templates{?cols%5B%5D*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,public*,teamId*,usedApps%5B%5D*}", pathParameters)
+        public TemplatesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/templates{?cols%5B%5D*,organizationId*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,public*,teamId*,usedApps%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -49,11 +49,11 @@ namespace Soenneker.Make.OpenApiClient.Templates
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TemplatesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/templates{?cols%5B%5D*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,public*,teamId*,usedApps%5B%5D*}", rawUrl)
+        public TemplatesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/templates{?cols%5B%5D*,organizationId*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,public*,teamId*,usedApps%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
-        /// Retrieves a collection of all templates for a team with a given ID. Returned templates are sorted by ID in ascending order.
+        /// Retrieves a collection of templates. With `teamId`, returns the templates of that team; the caller needs the `templates get` permission in the team. Without `teamId`, returns only the templates of teams in the organizations the caller belongs to in which the caller holds the `templates get` permission; use `organizationId` to narrow the list to one organization. Teams outside those organizations are not listed, even if the caller was granted access to them directly, so the list is not an exhaustive inventory of accessible templates. Returned templates are sorted by ID in ascending order.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.GetTemplates200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -91,7 +91,7 @@ namespace Soenneker.Make.OpenApiClient.Templates
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.PostTemplates200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.PostTemplates200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves a collection of all templates for a team with a given ID. Returned templates are sorted by ID in ascending order.
+        /// Retrieves a collection of templates. With `teamId`, returns the templates of that team; the caller needs the `templates get` permission in the team. Without `teamId`, returns only the templates of teams in the organizations the caller belongs to in which the caller holds the `templates get` permission; use `organizationId` to narrow the list to one organization. Teams outside those organizations are not listed, even if the caller was granted access to them directly, so the list is not an exhaustive inventory of accessible templates. Returned templates are sorted by ID in ascending order.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -141,7 +141,7 @@ namespace Soenneker.Make.OpenApiClient.Templates
             return new global::Soenneker.Make.OpenApiClient.Templates.TemplatesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieves a collection of all templates for a team with a given ID. Returned templates are sorted by ID in ascending order.
+        /// Retrieves a collection of templates. With `teamId`, returns the templates of that team; the caller needs the `templates get` permission in the team. Without `teamId`, returns only the templates of teams in the organizations the caller belongs to in which the caller holds the `templates get` permission; use `organizationId` to narrow the list to one organization. Teams outside those organizations are not listed, even if the caller was granted access to them directly, so the list is not an exhaustive inventory of accessible templates. Returned templates are sorted by ID in ascending order.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TemplatesRequestBuilderGetQueryParameters 
@@ -156,6 +156,9 @@ namespace Soenneker.Make.OpenApiClient.Templates
             [QueryParameter("cols%5B%5D")]
             public global::Soenneker.Make.OpenApiClient.Models.GetTemplatesColsParameterItem[] Cols { get; set; }
 #endif
+            /// <summary>The unique ID of the organization to which the list is narrowed. Applies only when `teamId` is omitted. If the caller does not belong to the organization, the list is empty.</summary>
+            [QueryParameter("organizationId")]
+            public int? OrganizationId { get; set; }
             /// <summary>Sets the maximum number of results per page in the API call response. For example, `pg[limit]=100`. The default number varies with different API endpoints.</summary>
             [QueryParameter("pg%5Blimit%5D")]
             public int? Pglimit { get; set; }
@@ -178,7 +181,7 @@ namespace Soenneker.Make.OpenApiClient.Templates
             /// <summary>Indicates if the template is public which means that it was published and approved, and can be accessed by anyone.</summary>
             [QueryParameter("public")]
             public bool? Public { get; set; }
-            /// <summary>The unique ID of the team whose templates will be retrieved.</summary>
+            /// <summary>The unique ID of the team whose templates will be retrieved. The caller needs the `templates get` permission in the team. If omitted, templates of the teams in the caller&apos;s organizations in which the caller holds `templates get` are returned.</summary>
             [QueryParameter("teamId")]
             public int? TeamId { get; set; }
             /// <summary>The array with the text IDs of the apps used in the templates. This parameter allows you to get only the templates containing specific apps.</summary>

@@ -89,7 +89,7 @@ namespace Soenneker.Make.OpenApiClient.Scenarios
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ScenariosRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/scenarios{?cols%5B%5D*,concept*,confirmed*,createdByUserName*,deleted*,dlqCount*,folderId*,id%5B%5D*,includeSubfolders*,isActive*,isinvalid*,islinked*,islocked*,labelIds%5B%5D*,name*,organizationId*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,search*,type*,unsaved*,updatedByUserName*}", pathParameters)
+        public ScenariosRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/scenarios{?cols%5B%5D*,concept*,confirmed*,createdByUserName*,deleted*,dlqCount*,folderId*,id%5B%5D*,includeSubfolders*,isActive*,isChild*,isParent*,isinvalid*,islinked*,islocked*,labelIds%5B%5D*,name*,organizationId*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,search*,systemLabels%5B%5D*,type*,unsaved*,updatedByUserName*}", pathParameters)
         {
         }
         /// <summary>
@@ -97,7 +97,7 @@ namespace Soenneker.Make.OpenApiClient.Scenarios
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ScenariosRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/scenarios{?cols%5B%5D*,concept*,confirmed*,createdByUserName*,deleted*,dlqCount*,folderId*,id%5B%5D*,includeSubfolders*,isActive*,isinvalid*,islinked*,islocked*,labelIds%5B%5D*,name*,organizationId*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,search*,type*,unsaved*,updatedByUserName*}", rawUrl)
+        public ScenariosRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/scenarios{?cols%5B%5D*,concept*,confirmed*,createdByUserName*,deleted*,dlqCount*,folderId*,id%5B%5D*,includeSubfolders*,isActive*,isChild*,isParent*,isinvalid*,islinked*,islocked*,labelIds%5B%5D*,name*,organizationId*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,search*,systemLabels%5B%5D*,type*,unsaved*,updatedByUserName*}", rawUrl)
         {
         }
         /// <summary>
@@ -152,7 +152,7 @@ namespace Soenneker.Make.OpenApiClient.Scenarios
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Make.OpenApiClient.Scenarios.ScenariosRequestBuilder.ScenariosRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/scenarios?teamId={teamId}{&cols%5B%5D*,concept*,createdByUserName*,deleted*,dlqCount*,folderId*,id%5B%5D*,includeSubfolders*,isActive*,isinvalid*,islinked*,islocked*,labelIds%5B%5D*,name*,organizationId*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,search*,type*,unsaved*,updatedByUserName*}", PathParameters);
+            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/scenarios?teamId={teamId}{&cols%5B%5D*,concept*,createdByUserName*,deleted*,dlqCount*,folderId*,id%5B%5D*,includeSubfolders*,isActive*,isChild*,isParent*,isinvalid*,islinked*,islocked*,labelIds%5B%5D*,name*,organizationId*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,search*,systemLabels%5B%5D*,type*,unsaved*,updatedByUserName*}", PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
@@ -242,6 +242,9 @@ namespace Soenneker.Make.OpenApiClient.Scenarios
             /// <summary>Set this parameter to `true` to get only active scenarios in the response.</summary>
             [QueryParameter("isActive")]
             public bool? IsActive { get; set; }
+            /// <summary>Set this parameter to `true` to return only child scenarios — scenarios that are a sub-scenarioof another scenario. A scenario that is both a parent and a child (a bridge) is included. Only`true` filters; `false` is ignored. Combines with every other filter, including `isParent` and`labelIds`, using AND (`isParent` and `isChild` together return only bridges). Ignored when`deleted` is set to `true` or when the labels feature is not enabled.</summary>
+            [QueryParameter("isChild")]
+            public bool? IsChild { get; set; }
             /// <summary>Set to `true` to return only invalid scenarios (those whose blueprint failed validation), or `false` to return only valid ones.</summary>
             [QueryParameter("isinvalid")]
             public bool? Isinvalid { get; set; }
@@ -252,7 +255,10 @@ namespace Soenneker.Make.OpenApiClient.Scenarios
             /// <summary>Set to `true` to return only locked scenarios, or `false` to return only unlocked ones.</summary>
             [QueryParameter("islocked")]
             public bool? Islocked { get; set; }
-            /// <summary>Returns scenarios carrying any of the given labels (OR semantics) — a scenario is includedif it has at least one of the listed labels. Composes with other filters (e.g. `folderId`,`name`) using AND. Omit this parameter, or pass an empty array, to skip label filtering.Ignored when `deleted` is set to `true`.</summary>
+            /// <summary>Set this parameter to `true` to return only parent scenarios — scenarios with at least onesub-scenario. A scenario that is both a parent and a child (a bridge) is included. Only `true`filters; `false` is ignored. Combines with every other filter, including `isChild` and `labelIds`,using AND. Ignored when `deleted` is set to `true` or when the labels feature is not enabled.</summary>
+            [QueryParameter("isParent")]
+            public bool? IsParent { get; set; }
+            /// <summary>Returns scenarios carrying **all** of the given labels (AND semantics) — a scenario is includedonly if it has every listed label (extra labels are allowed; duplicate ids count once). Composes with other filters (e.g. `folderId`,`name`) using AND. Omit this parameter, or pass an empty array, to skip label filtering.Ignored when `deleted` is set to `true`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("labelIds%5B%5D")]
@@ -296,6 +302,16 @@ namespace Soenneker.Make.OpenApiClient.Scenarios
 #else
             [QueryParameter("search")]
             public string Search { get; set; }
+#endif
+            /// <summary>Returns scenarios that have all of the given system labels. `parent` — has at least one sub-scenario;`child` — is a sub-scenario of another scenario; `bridge` — is both a parent and a child (equal to`parent` and `child` together); `shared` — has an enabled public share link; `unsaved` — theauthenticated user has unsaved changes from the scenario builder (the same as `unsaved=true`, includingthe `unsaved: true` in the response when it is applied). Several values combine with AND, and thefilter composes with `labelIds[]` and every other filter using AND. `isParent=false` and `isChild=false`do not cancel a system label, because `false` is ignored. Ignored when `deleted` is set to `true`.`parent`, `child`, `bridge` and `shared` are also ignored when the labels feature is not enabled, and`unsaved` when scenario recovery is not enabled. An unknown value is still rejected with a 400 in allthese cases.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("systemLabels%5B%5D")]
+            public global::Soenneker.Make.OpenApiClient.Models.GetScenariosSystemLabelsParameterItem[]? SystemLabels { get; set; }
+#nullable restore
+#else
+            [QueryParameter("systemLabels%5B%5D")]
+            public global::Soenneker.Make.OpenApiClient.Models.GetScenariosSystemLabelsParameterItem[] SystemLabels { get; set; }
 #endif
             /// <summary>The unique ID of the team whose scenarios will be retrieved. If this parameter is set, the `organizationId` parameter must be skipped. For each request either `teamId` or `organizationId` must be defined.</summary>
             [QueryParameter("teamId")]

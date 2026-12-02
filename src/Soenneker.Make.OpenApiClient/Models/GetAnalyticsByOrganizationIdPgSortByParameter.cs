@@ -28,6 +28,10 @@ namespace Soenneker.Make.OpenApiClient.Models
         #pragma warning disable CS1591
         Executions,
         #pragma warning restore CS1591
+        [EnumMember(Value = "centicreditsPerExecution")]
+        #pragma warning disable CS1591
+        CenticreditsPerExecution,
+        #pragma warning restore CS1591
         [EnumMember(Value = "errors")]
         #pragma warning disable CS1591
         Errors,
