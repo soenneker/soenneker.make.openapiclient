@@ -66,7 +66,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public List<string> Scope { get => _explicitNullValueScope; set { _explicitNullValueScope = value; AdditionalData?.Remove("scope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scope"); else _explicitNullProperties?.Remove("scope"); } }
         private List<string> _explicitNullValueScope = default!;
 #endif
-        /// <summary>The API token. Only the response of the create call contains the full value; the list masks everything after the first 8 characters.</summary>
+        /// <summary>The API token. Only the response of the create call contains the full value. Every other response (list and update) returns the masked UUID form instead: the first 8 hexadecimal characters followed by asterisks, for example `2b58802d-****-****-****-************`. They are the 8 characters after `mku_` in the created token.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Token { get => _explicitNullValueToken; set { _explicitNullValueToken = value; AdditionalData?.Remove("token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token"); else _explicitNullProperties?.Remove("token"); } }
@@ -87,7 +87,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public string Token_hash { get => _explicitNullValueToken_hash; set { _explicitNullValueToken_hash = value; AdditionalData?.Remove("token_hash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_hash"); else _explicitNullProperties?.Remove("token_hash"); } }
         private string _explicitNullValueToken_hash = default!;
 #endif
-        /// <summary>SHA-256 hash of the token, hex-encoded.</summary>
+        /// <summary>SHA-256 (hex) of the token&apos;s UUID in its dashed lowercase form, i.e. without the `mku_` prefix.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TokenHash { get => _explicitNullValueTokenHash; set { _explicitNullValueTokenHash = value; AdditionalData?.Remove("tokenHash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tokenHash"); else _explicitNullProperties?.Remove("tokenHash"); } }

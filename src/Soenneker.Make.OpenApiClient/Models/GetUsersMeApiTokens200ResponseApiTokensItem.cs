@@ -62,7 +62,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public List<string> Scope { get => _explicitNullValueScope; set { _explicitNullValueScope = value; AdditionalData?.Remove("scope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scope"); else _explicitNullProperties?.Remove("scope"); } }
         private List<string> _explicitNullValueScope = default!;
 #endif
-        /// <summary>The API token. Only the response of the create call contains the full value; the list masks everything after the first 8 characters.</summary>
+        /// <summary>The API token. Only the response of the create call contains the full value. Every other response (list and update) returns the masked UUID form instead: the first 8 hexadecimal characters followed by asterisks, for example `2b58802d-****-****-****-************`. They are the 8 characters after `mku_` in the created token.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Token { get => _explicitNullValueToken; set { _explicitNullValueToken = value; AdditionalData?.Remove("token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token"); else _explicitNullProperties?.Remove("token"); } }

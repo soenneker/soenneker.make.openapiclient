@@ -10841,6 +10841,7 @@
                       "status": "active",
                       "teamId": 1,
                       "teamName": "My Team",
+                      "centicreditsPerExecution": 600,
                       "executions": 10,
                       "operations": 60,
                       "centicredits": "6000",
@@ -40166,7 +40167,7 @@
           {
             "name": "labelIds[]",
             "in": "query",
-            "description": "Returns scenarios carrying any of the given labels (OR semantics) \u2014 a scenario is included\nif it has at least one of the listed labels. Composes with other filters (e.g. \u0060folderId\u0060,\n\u0060name\u0060) using AND. Omit this parameter, or pass an empty array, to skip label filtering.\nIgnored when \u0060deleted\u0060 is set to \u0060true\u0060.\n",
+            "description": "Returns scenarios carrying **all** of the given labels (AND semantics) \u2014 a scenario is included\nonly if it has every listed label (extra labels are allowed; duplicate ids count once). Composes with other filters (e.g. \u0060folderId\u0060,\n\u0060name\u0060) using AND. Omit this parameter, or pass an empty array, to skip label filtering.\nIgnored when \u0060deleted\u0060 is set to \u0060true\u0060.\n",
             "schema": {
               "type": "array",
               "items": {
@@ -40178,6 +40179,38 @@
               1,
               2
             ]
+          },
+          {
+            "name": "systemLabels[]",
+            "in": "query",
+            "description": "Returns scenarios that have all of the given system labels. \u0060parent\u0060 \u2014 has at least one sub-scenario;\n\u0060child\u0060 \u2014 is a sub-scenario of another scenario; \u0060bridge\u0060 \u2014 is both a parent and a child (equal to\n\u0060parent\u0060 and \u0060child\u0060 together); \u0060shared\u0060 \u2014 has an enabled public share link; \u0060unsaved\u0060 \u2014 the\nauthenticated user has unsaved changes from the scenario builder (the same as \u0060unsaved=true\u0060, including\nthe \u0060unsaved: true\u0060 in the response when it is applied). Several values combine with AND, and the\nfilter composes with \u0060labelIds[]\u0060 and every other filter using AND. \u0060isParent=false\u0060 and \u0060isChild=false\u0060\ndo not cancel a system label, because \u0060false\u0060 is ignored. Ignored when \u0060deleted\u0060 is set to \u0060true\u0060.\n\u0060parent\u0060, \u0060child\u0060, \u0060bridge\u0060 and \u0060shared\u0060 are also ignored when the labels feature is not enabled, and\n\u0060unsaved\u0060 when scenario recovery is not enabled. An unknown value is still rejected with a 400 in all\nthese cases.\n",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/GetScenariosSystemLabelsParameterItem"
+              }
+            },
+            "example": [
+              "bridge"
+            ]
+          },
+          {
+            "name": "isParent",
+            "in": "query",
+            "description": "Set this parameter to \u0060true\u0060 to return only parent scenarios \u2014 scenarios with at least one\nsub-scenario. A scenario that is both a parent and a child (a bridge) is included. Only \u0060true\u0060\nfilters; \u0060false\u0060 is ignored. Combines with every other filter, including \u0060isChild\u0060 and \u0060labelIds\u0060,\nusing AND. Ignored when \u0060deleted\u0060 is set to \u0060true\u0060 or when the labels feature is not enabled.\n",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "isChild",
+            "in": "query",
+            "description": "Set this parameter to \u0060true\u0060 to return only child scenarios \u2014 scenarios that are a sub-scenario\nof another scenario. A scenario that is both a parent and a child (a bridge) is included. Only\n\u0060true\u0060 filters; \u0060false\u0060 is ignored. Combines with every other filter, including \u0060isParent\u0060 and\n\u0060labelIds\u0060, using AND (\u0060isParent\u0060 and \u0060isChild\u0060 together return only bridges). Ignored when\n\u0060deleted\u0060 is set to \u0060true\u0060 or when the labels feature is not enabled.\n",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
           },
           {
             "name": "isActive",
@@ -62281,14 +62314,27 @@
           "Templates"
         ],
         "summary": "List templates",
-        "description": "Retrieves a collection of all templates for a team with a given ID. Returned templates are sorted by ID in ascending order.",
+        "description": "Retrieves a collection of templates. With \u0060teamId\u0060, returns the templates of that team; the caller needs the \u0060templates get\u0060 permission in the team. Without \u0060teamId\u0060, returns only the templates of teams in the organizations the caller belongs to in which the caller holds the \u0060templates get\u0060 permission; use \u0060organizationId\u0060 to narrow the list to one organization. Teams outside those organizations are not listed, even if the caller was granted access to them directly, so the list is not an exhaustive inventory of accessible templates. Returned templates are sorted by ID in ascending order.",
         "operationId": "GetTemplates",
         "parameters": [
           {
             "name": "teamId",
             "in": "query",
-            "description": "The unique ID of the team whose templates will be retrieved.",
+            "description": "The unique ID of the team whose templates will be retrieved. The caller needs the \u0060templates get\u0060 permission in the team. If omitted, templates of the teams in the caller\u0027s organizations in which the caller holds \u0060templates get\u0060 are returned.",
             "schema": {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 1
+          },
+          {
+            "name": "organizationId",
+            "in": "query",
+            "description": "The unique ID of the organization to which the list is narrowed. Applies only when \u0060teamId\u0060 is omitted. If the caller does not belong to the organization, the list is empty.",
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1,
               "type": "integer"
             },
             "example": 1
@@ -64779,8 +64825,8 @@
                     "summary": "Token that works in every organization of the user",
                     "value": {
                       "apiToken": {
-                        "token": "7615989d-d213-48dc-b625-27133ae3f1a8",
-                        "tokenHash": "5b1a0c4e1d3f0f0e8d6f2a9c7b4e3d2c1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d",
+                        "token": "mku_2b58802d-d95a-4715-acd5-b65acaaef470",
+                        "tokenHash": "8d4079f1fc8eb07ff27ad649f95daa248d2103bcb758f346b4355788195a8250",
                         "scope": [
                           "apps:read",
                           "apps:write"
@@ -64796,8 +64842,8 @@
                     "summary": "Token scoped to one organization",
                     "value": {
                       "apiToken": {
-                        "token": "0d3a6c6f-9f4b-4f0e-8a51-2c7b1d4e9a10",
-                        "tokenHash": "9e2c4b7a1f0d3e6c8b5a2f9e1d4c7b0a3f6e9d2c5b8a1f4e7d0c3b6a9f2e5d8c",
+                        "token": "mku_0d3a6c6f-9f4b-4f0e-8a51-2c7b1d4e9a10",
+                        "tokenHash": "7154277980d6e63f49daa6b0b959aab383c6ba68057d60ecca2d56522fe730e6",
                         "scope": [
                           "scenarios:read"
                         ],
@@ -64812,8 +64858,8 @@
                     "summary": "Token scoped to one organization that stops working at the given time",
                     "value": {
                       "apiToken": {
-                        "token": "3b8f1d52-6c0e-4a7b-9d14-5e2a8c7f0b36",
-                        "tokenHash": "1c7e9a4b2d6f8031e5a9c3b7d1f4e8a20b6c9d3f5a7e1b4c8d0f2a6e9b3c5d71",
+                        "token": "mku_3b8f1d52-6c0e-4a7b-9d14-5e2a8c7f0b36",
+                        "tokenHash": "c48fb0fe104fe4719e7b5fe952f90b79e10ff9aee660b1bd2deb5a3705cd13ff",
                         "scope": [
                           "scenarios:read"
                         ],
@@ -119722,6 +119768,10 @@
             "type": "string",
             "description": "When the scenario was deleted. Only on scenarios with the \u0060deleted\u0060 status.",
             "format": "date-time"
+          },
+          "centicreditsPerExecution": {
+            "type": "number",
+            "description": "Centicredits the scenario used per run in the timeframe, rounded to a whole number. Only on scenarios that ran in the timeframe."
           }
         }
       },
@@ -137494,7 +137544,7 @@
         "properties": {
           "token": {
             "type": "string",
-            "description": "The API token. Only the response of the create call contains the full value; the list masks everything after the first 8 characters."
+            "description": "The API token. Only the response of the create call contains the full value. Every other response (list and update) returns the masked UUID form instead: the first 8 hexadecimal characters followed by asterisks, for example \u00602b58802d-****-****-****-************\u0060. They are the 8 characters after \u0060mku_\u0060 in the created token."
           },
           "scope": {
             "type": "array",
@@ -137529,7 +137579,8 @@
         "properties": {
           "token": {
             "type": "string",
-            "description": "The API token. Only the response of the create call contains the full value; the list masks everything after the first 8 characters."
+            "description": "The API token. Only the response of the create call contains the full value. Every other response (list and update) returns the masked UUID form instead: the first 8 hexadecimal characters followed by asterisks, for example \u00602b58802d-****-****-****-************\u0060. They are the 8 characters after \u0060mku_\u0060 in the created token.",
+            "example": "mku_2b58802d-d95a-4715-acd5-b65acaaef470"
           },
           "scope": {
             "type": "array",
@@ -137559,7 +137610,7 @@
           },
           "tokenHash": {
             "type": "string",
-            "description": "SHA-256 hash of the token, hex-encoded."
+            "description": "SHA-256 (hex) of the token\u0027s UUID in its dashed lowercase form, i.e. without the \u0060mku_\u0060 prefix."
           },
           "token_hash": {
             "type": "string",
@@ -137594,7 +137645,7 @@
         "properties": {
           "token": {
             "type": "string",
-            "description": "The API token. Only the response of the create call contains the full value; the list masks everything after the first 8 characters."
+            "description": "The API token. Only the response of the create call contains the full value. Every other response (list and update) returns the masked UUID form instead: the first 8 hexadecimal characters followed by asterisks, for example \u00602b58802d-****-****-****-************\u0060. They are the 8 characters after \u0060mku_\u0060 in the created token."
           },
           "scope": {
             "type": "array",
@@ -175429,6 +175480,7 @@
           "status",
           "operations",
           "executions",
+          "centicreditsPerExecution",
           "errors",
           "errorRate",
           "executionsChange",
@@ -175460,6 +175512,10 @@
             {
               "value": "executions",
               "name": "Executions"
+            },
+            {
+              "value": "centicreditsPerExecution",
+              "name": "CenticreditsPerExecution"
             },
             {
               "value": "errors",
@@ -177465,6 +177521,42 @@
             {
               "value": "desc",
               "name": "Desc"
+            }
+          ]
+        }
+      },
+      "GetScenariosSystemLabelsParameterItem": {
+        "enum": [
+          "parent",
+          "child",
+          "bridge",
+          "shared",
+          "unsaved"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetScenariosSystemLabelsParameterItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "parent",
+              "name": "Parent"
+            },
+            {
+              "value": "child",
+              "name": "Child"
+            },
+            {
+              "value": "bridge",
+              "name": "Bridge"
+            },
+            {
+              "value": "shared",
+              "name": "Shared"
+            },
+            {
+              "value": "unsaved",
+              "name": "Unsaved"
             }
           ]
         }
@@ -186567,7 +186659,7 @@
       "properties": {
         "token": {
           "type": "string",
-          "description": "The API token. Only the response of the create call contains the full value; the list masks everything after the first 8 characters."
+          "description": "The API token. Only the response of the create call contains the full value. Every other response (list and update) returns the masked UUID form instead: the first 8 hexadecimal characters followed by asterisks, for example \u00602b58802d-****-****-****-************\u0060. They are the 8 characters after \u0060mku_\u0060 in the created token."
         },
         "scope": {
           "type": "array",

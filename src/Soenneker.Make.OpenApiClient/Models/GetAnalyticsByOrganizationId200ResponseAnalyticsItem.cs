@@ -21,6 +21,8 @@ namespace Soenneker.Make.OpenApiClient.Models
             else if (parseNode.GetChildNode("centicredits") is { } nullNodeCenticredits && nullNodeCenticredits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Centicredits = null;
             if (parseNode.GetChildNode("centicreditsChange") is null) { _explicitNullValueCenticreditsChange = default!; _explicitNullProperties?.Remove("centicreditsChange"); }
             else if (parseNode.GetChildNode("centicreditsChange") is { } nullNodeCenticreditsChange && nullNodeCenticreditsChange.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CenticreditsChange = null;
+            if (parseNode.GetChildNode("centicreditsPerExecution") is null) { _explicitNullValueCenticreditsPerExecution = default!; _explicitNullProperties?.Remove("centicreditsPerExecution"); }
+            else if (parseNode.GetChildNode("centicreditsPerExecution") is { } nullNodeCenticreditsPerExecution && nullNodeCenticreditsPerExecution.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CenticreditsPerExecution = null;
             if (parseNode.GetChildNode("deletedAt") is null) { _explicitNullValueDeletedAt = default!; _explicitNullProperties?.Remove("deletedAt"); }
             else if (parseNode.GetChildNode("deletedAt") is { } nullNodeDeletedAt && nullNodeDeletedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeletedAt = null;
             if (parseNode.GetChildNode("errorRate") is null) { _explicitNullValueErrorRate = default!; _explicitNullProperties?.Remove("errorRate"); }
@@ -68,6 +70,9 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <summary>Percentage. Available only when it can be calculated.</summary>
         public double? CenticreditsChange { get => _explicitNullValueCenticreditsChange; set { _explicitNullValueCenticreditsChange = value; AdditionalData?.Remove("centicreditsChange"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("centicreditsChange"); else _explicitNullProperties?.Remove("centicreditsChange"); } }
         private double? _explicitNullValueCenticreditsChange = default!;
+        /// <summary>Centicredits the scenario used per run in the timeframe, rounded to a whole number. Only on scenarios that ran in the timeframe.</summary>
+        public double? CenticreditsPerExecution { get => _explicitNullValueCenticreditsPerExecution; set { _explicitNullValueCenticreditsPerExecution = value; AdditionalData?.Remove("centicreditsPerExecution"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("centicreditsPerExecution"); else _explicitNullProperties?.Remove("centicreditsPerExecution"); } }
+        private double? _explicitNullValueCenticreditsPerExecution = default!;
         /// <summary>When the scenario was deleted. Only on scenarios with the `deleted` status.</summary>
         public DateTimeOffset? DeletedAt { get => _explicitNullValueDeletedAt; set { _explicitNullValueDeletedAt = value; AdditionalData?.Remove("deletedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deletedAt"); else _explicitNullProperties?.Remove("deletedAt"); } }
         private DateTimeOffset? _explicitNullValueDeletedAt = default!;
@@ -157,10 +162,11 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "centicredits", n => { Centicredits = n.GetStringValue(); } },
                 { "centicreditsChange", n => { CenticreditsChange = n.GetDoubleValue(); } },
+                { "centicreditsPerExecution", n => { CenticreditsPerExecution = n.GetDoubleValue(); } },
                 { "deletedAt", n => { DeletedAt = n.GetDateTimeOffsetValue(); } },
                 { "errorRate", n => { ErrorRate = n.GetDoubleValue(); } },
                 { "errorRateChange", n => { ErrorRateChange = n.GetDoubleValue(); } },
@@ -187,6 +193,7 @@ namespace Soenneker.Make.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("centicredits", Centicredits);
             writer.WriteDoubleValue("centicreditsChange", CenticreditsChange);
+            writer.WriteDoubleValue("centicreditsPerExecution", CenticreditsPerExecution);
             writer.WriteDateTimeOffsetValue("deletedAt", DeletedAt);
             writer.WriteDoubleValue("errorRate", ErrorRate);
             writer.WriteDoubleValue("errorRateChange", ErrorRateChange);
