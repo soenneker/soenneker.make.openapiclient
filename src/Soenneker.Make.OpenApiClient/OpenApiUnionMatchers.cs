@@ -7036,7 +7036,7 @@ if (node is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject obj
 { result &= (fields.ContainsKey("survey_reference")); if (result == false) return false; }
 { result &= (fields.ContainsKey("applyPromoToLink")); if (result == false) return false; }
 { result &= (fields.ContainsKey("termsAndConditions")); if (result == false) return false; }
-{ result &= (!fields.ContainsKey("payoutMethod") ? (bool?)true : MatchSchema29604(fields["payoutMethod"], depth + 1, ref remaining)); if (result == false) return false; }
+{ result &= (!fields.ContainsKey("payoutMethod") ? (bool?)true : MatchSchema29678(fields["payoutMethod"], depth + 1, ref remaining)); if (result == false) return false; }
 { result &= (!fields.ContainsKey("partnerCode") ? (bool?)true : MatchSchema16829(fields["partnerCode"], depth + 1, ref remaining)); if (result == false) return false; }
 { result &= (!fields.ContainsKey("partnerType") ? (bool?)true : MatchSchema16840(fields["partnerType"], depth + 1, ref remaining)); if (result == false) return false; }
 { result &= (!fields.ContainsKey("paypalMeLink") ? (bool?)true : MatchSchema16832(fields["paypalMeLink"], depth + 1, ref remaining)); if (result == false) return false; }
@@ -18023,7 +18023,7 @@ bool? enumMatch = false;
 return result;
 }
 
-private static bool? MatchSchema29604(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode? node, int depth, ref int remaining) {
+private static bool? MatchSchema29678(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode? node, int depth, ref int remaining) {
 if (depth > 64 || --remaining < 0) return null;
 bool? result = true;
 { result &= (node is global::Microsoft.Kiota.Abstractions.Serialization.UntypedString); if (result == false) return false; }

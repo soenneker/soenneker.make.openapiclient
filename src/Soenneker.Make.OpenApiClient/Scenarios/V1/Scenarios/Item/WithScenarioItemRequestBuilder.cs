@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios.Item.Blueprint;
 using Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios.Item.Pins;
 using System.Collections.Generic;
 using System.IO;
@@ -15,6 +16,11 @@ namespace Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithScenarioItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The blueprint property</summary>
+        public global::Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios.Item.Blueprint.BlueprintRequestBuilder Blueprint
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios.Item.Blueprint.BlueprintRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The pins property</summary>
         public global::Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios.Item.Pins.PinsRequestBuilder Pins
         {

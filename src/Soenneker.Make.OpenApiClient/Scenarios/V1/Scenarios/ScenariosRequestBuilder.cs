@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios.Item;
+using Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios.Teams;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -15,6 +16,11 @@ namespace Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ScenariosRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The teams property</summary>
+        public global::Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios.Teams.TeamsRequestBuilder Teams
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios.Teams.TeamsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Soenneker.Make.OpenApiClient.scenarios.v1.scenarios.item collection</summary>
         /// <param name="position">The ID of the scenario. You can get the `scenarioId` with the [List scenarios](/api-reference/scenarios/get--scenarios.md) API call.</param>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios.Item.WithScenarioItemRequestBuilder"/></returns>

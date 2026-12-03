@@ -44287,6 +44287,203 @@
         ]
       }
     },
+    "/scenarios/v1/scenarios/{scenarioId}/blueprint/validate": {
+      "post": {
+        "tags": [
+          "Scenarios"
+        ],
+        "summary": "Validate a scenario blueprint for plain-text secrets",
+        "description": "Scans a blueprint for credentials typed straight into module settings: secrets in headers, query parameters and fields, \u0060user:password@\u0060 in URLs, and values in known token formats. Values that are mappings (\u0060{{...}}\u0060) are not findings.\n\nSend the blueprint to scan in \u0060blueprint\u0060, for example the one you are about to save. When the body has none, the scenario\u0027s stored blueprint is scanned.\n\nA finding names the place (\u0060pointer\u0060, \u0060moduleId\u0060, \u0060fieldName\u0060) and what to do instead. It never contains the secret itself.\n",
+        "operationId": "ValidateScenarioBlueprint",
+        "parameters": [
+          {
+            "name": "scenarioId",
+            "in": "path",
+            "description": "The ID of the scenario. You can get the \u0060scenarioId\u0060 with the [List scenarios](/api-reference/scenarios/get--scenarios.md) API call.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 112
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateScenarioBlueprintRequest"
+              },
+              "example": {
+                "blueprint": {
+                  "flow": [
+                    {
+                      "id": 7,
+                      "module": "http:ActionSendData",
+                      "mapper": {
+                        "url": "https://example.com/api",
+                        "headers": [
+                          {
+                            "name": "Authorization",
+                            "value": "Bearer ..."
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The scan result. \u0060findings\u0060 is empty when nothing was found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidateScenarioBlueprint200Response"
+                },
+                "example": {
+                  "status": "valid",
+                  "findings": [
+                    {
+                      "ruleId": "secret-in-header",
+                      "severity": "high",
+                      "pointer": "/flow/0/mapper/headers/0/value",
+                      "moduleId": 7,
+                      "moduleType": "http:ActionSendData",
+                      "fieldName": "Authorization",
+                      "message": "The Authorization header holds a plain-text credential.",
+                      "remediation": "Store the credential in a connection or a keychain entry and map it.",
+                      "docsUrl": "https://help.make.com/"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The JWT context is missing the team, or \u0060blueprint\u0060 is not an object."
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks \u0060scenarios:write\u0060 (\u0060IM001\u0060)."
+          },
+          "403": {
+            "description": "The caller cannot view the scenario."
+          },
+          "404": {
+            "description": "The scenario does not exist, or the caller has no access to it."
+          }
+        },
+        "security": [
+          {
+            "token": [
+              "scenarios:write"
+            ]
+          }
+        ],
+        "x-internal": true
+      }
+    },
+    "/scenarios/v1/scenarios/teams/{teamId}/blueprint/validate": {
+      "post": {
+        "tags": [
+          "Scenarios"
+        ],
+        "summary": "Validate the blueprint of a scenario that was never saved for plain-text secrets",
+        "description": "The same scan as \u0060validateScenarioBlueprint\u0060, for a scenario that has no id yet because it was never saved. The blueprint is scanned under the team it will be saved in.\n\nThere is no stored blueprint to fall back to, so \u0060blueprint\u0060 is required.\n\nA finding names the place (\u0060pointer\u0060, \u0060moduleId\u0060, \u0060fieldName\u0060) and what to do instead. It never contains the secret itself.\n",
+        "operationId": "ValidateTeamBlueprint",
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "path",
+            "description": "The team the scenario will be saved in.",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateTeamBlueprintRequest"
+              },
+              "example": {
+                "blueprint": {
+                  "flow": [
+                    {
+                      "id": 7,
+                      "module": "http:ActionSendData",
+                      "mapper": {
+                        "url": "https://example.com/api",
+                        "headers": [
+                          {
+                            "name": "Authorization",
+                            "value": "Bearer ..."
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The scan result. \u0060findings\u0060 is empty when nothing was found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidateTeamBlueprint200Response"
+                },
+                "example": {
+                  "status": "valid",
+                  "findings": [
+                    {
+                      "ruleId": "secret-in-header",
+                      "severity": "high",
+                      "pointer": "/flow/0/mapper/headers/0/value",
+                      "moduleId": 7,
+                      "moduleType": "http:ActionSendData",
+                      "fieldName": "Authorization",
+                      "message": "The Authorization header holds a plain-text credential.",
+                      "remediation": "Store the credential in a connection or a keychain entry and map it.",
+                      "docsUrl": "https://help.make.com/"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body has no \u0060blueprint\u0060 object."
+          },
+          "401": {
+            "description": "Authentication failed or the token lacks \u0060scenarios:write\u0060 (\u0060IM001\u0060)."
+          },
+          "403": {
+            "description": "The caller cannot view scenarios of the team, or does not belong to its organization."
+          },
+          "404": {
+            "description": "The team does not exist (\u0060IM201\u0060)."
+          }
+        },
+        "security": [
+          {
+            "token": [
+              "scenarios:write"
+            ]
+          }
+        ],
+        "x-internal": true
+      }
+    },
     "/scenarios/v1/scenarios/{scenarioId}/pins": {
       "get": {
         "tags": [
@@ -102817,6 +103014,63 @@
           }
         }
       },
+      "ValidateScenarioBlueprintRequest": {
+        "type": "object",
+        "properties": {
+          "blueprint": {
+            "$ref": "#/components/schemas/ValidateScenarioBlueprintRequestBlueprint"
+          }
+        }
+      },
+      "ValidateScenarioBlueprint200Response": {
+        "required": [
+          "status",
+          "findings"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ValidateScenarioBlueprint200ResponseStatus"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidateScenarioBlueprint200ResponseFindingsItem"
+            },
+            "description": "Most serious first, then in blueprint order. At most 500 are returned."
+          }
+        }
+      },
+      "ValidateTeamBlueprintRequest": {
+        "required": [
+          "blueprint"
+        ],
+        "type": "object",
+        "properties": {
+          "blueprint": {
+            "$ref": "#/components/schemas/ValidateTeamBlueprintRequestBlueprint"
+          }
+        }
+      },
+      "ValidateTeamBlueprint200Response": {
+        "required": [
+          "status",
+          "findings"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ValidateTeamBlueprint200ResponseStatus"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidateTeamBlueprint200ResponseFindingsItem"
+            },
+            "description": "Most serious first, then in blueprint order. At most 500 are returned."
+          }
+        }
+      },
       "ListScenarioPins200Response": {
         "required": [
           "pins"
@@ -130751,6 +131005,85 @@
           },
           "updatedByUser": {
             "$ref": "#/components/schemas/PatchScenariosByScenarioIdNotesByNoteId200ResponseNoteUpdatedByUser"
+          }
+        }
+      },
+      "ValidateScenarioBlueprintRequestBlueprint": {
+        "type": "object",
+        "description": "The blueprint to scan, as a JSON object. Unlike the create and update scenario endpoints, which take the blueprint as a string, this route takes the parsed object, so parse a blueprint string first. Omit it, or send \u0060null\u0060, to scan the stored blueprint.",
+        "nullable": true
+      },
+      "ValidateScenarioBlueprint200ResponseFindingsItem": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "$ref": "#/components/schemas/ValidateScenarioBlueprint200ResponseFindingsItemRuleId"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/ValidateScenarioBlueprint200ResponseFindingsItemSeverity"
+          },
+          "pointer": {
+            "type": "string",
+            "description": "RFC 6901 JSON Pointer from the blueprint root to the string that holds the secret."
+          },
+          "moduleId": {
+            "type": "integer",
+            "description": "The module the string sits in. Absent for a string outside any module."
+          },
+          "moduleType": {
+            "type": "string"
+          },
+          "fieldName": {
+            "type": "string",
+            "description": "The header, parameter or field to look for. Never the secret."
+          },
+          "message": {
+            "type": "string"
+          },
+          "remediation": {
+            "type": "string"
+          },
+          "docsUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "ValidateTeamBlueprintRequestBlueprint": {
+        "type": "object",
+        "description": "The blueprint to scan, as a JSON object. Unlike the create and update scenario endpoints, which take the blueprint as a string, this route takes the parsed object, so parse a blueprint string first."
+      },
+      "ValidateTeamBlueprint200ResponseFindingsItem": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "$ref": "#/components/schemas/ValidateTeamBlueprint200ResponseFindingsItemRuleId"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/ValidateTeamBlueprint200ResponseFindingsItemSeverity"
+          },
+          "pointer": {
+            "type": "string",
+            "description": "RFC 6901 JSON Pointer from the blueprint root to the string that holds the secret."
+          },
+          "moduleId": {
+            "type": "integer",
+            "description": "The module the string sits in. Absent for a string outside any module."
+          },
+          "moduleType": {
+            "type": "string"
+          },
+          "fieldName": {
+            "type": "string",
+            "description": "The header, parameter or field to look for. Never the secret."
+          },
+          "message": {
+            "type": "string"
+          },
+          "remediation": {
+            "type": "string"
+          },
+          "docsUrl": {
+            "type": "string"
           }
         }
       },
@@ -161271,6 +161604,50 @@
           ]
         }
       },
+      "ValidateScenarioBlueprint200ResponseStatus": {
+        "enum": [
+          "valid",
+          "invalid"
+        ],
+        "type": "string",
+        "description": "The blueprint itself: \u0060valid\u0060 unless it is structurally broken. Secret findings never change it, so this is \u0060valid\u0060 for now.",
+        "x-ms-enum": {
+          "name": "ValidateScenarioBlueprint200ResponseStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "valid",
+              "name": "Valid"
+            },
+            {
+              "value": "invalid",
+              "name": "Invalid"
+            }
+          ]
+        }
+      },
+      "ValidateTeamBlueprint200ResponseStatus": {
+        "enum": [
+          "valid",
+          "invalid"
+        ],
+        "type": "string",
+        "description": "The blueprint itself: \u0060valid\u0060 unless it is structurally broken. Secret findings never change it, so this is \u0060valid\u0060 for now.",
+        "x-ms-enum": {
+          "name": "ValidateTeamBlueprint200ResponseStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "valid",
+              "name": "Valid"
+            },
+            {
+              "value": "invalid",
+              "name": "Invalid"
+            }
+          ]
+        }
+      },
       "Im016Code": {
         "enum": [
           "IM016"
@@ -167336,6 +167713,140 @@
             {
               "value": "error",
               "name": "Error"
+            }
+          ]
+        }
+      },
+      "ValidateScenarioBlueprint200ResponseFindingsItemRuleId": {
+        "enum": [
+          "secret-in-header",
+          "secret-in-query-parameter",
+          "secret-in-field",
+          "credentials-in-url",
+          "known-token-format"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ValidateScenarioBlueprint200ResponseFindingsItemRuleId",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "secret-in-header",
+              "name": "SecretInHeader"
+            },
+            {
+              "value": "secret-in-query-parameter",
+              "name": "SecretInQueryParameter"
+            },
+            {
+              "value": "secret-in-field",
+              "name": "SecretInField"
+            },
+            {
+              "value": "credentials-in-url",
+              "name": "CredentialsInUrl"
+            },
+            {
+              "value": "known-token-format",
+              "name": "KnownTokenFormat"
+            }
+          ]
+        }
+      },
+      "ValidateScenarioBlueprint200ResponseFindingsItemSeverity": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "info"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ValidateScenarioBlueprint200ResponseFindingsItemSeverity",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "high",
+              "name": "High"
+            },
+            {
+              "value": "medium",
+              "name": "Medium"
+            },
+            {
+              "value": "low",
+              "name": "Low"
+            },
+            {
+              "value": "info",
+              "name": "Info"
+            }
+          ]
+        }
+      },
+      "ValidateTeamBlueprint200ResponseFindingsItemRuleId": {
+        "enum": [
+          "secret-in-header",
+          "secret-in-query-parameter",
+          "secret-in-field",
+          "credentials-in-url",
+          "known-token-format"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ValidateTeamBlueprint200ResponseFindingsItemRuleId",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "secret-in-header",
+              "name": "SecretInHeader"
+            },
+            {
+              "value": "secret-in-query-parameter",
+              "name": "SecretInQueryParameter"
+            },
+            {
+              "value": "secret-in-field",
+              "name": "SecretInField"
+            },
+            {
+              "value": "credentials-in-url",
+              "name": "CredentialsInUrl"
+            },
+            {
+              "value": "known-token-format",
+              "name": "KnownTokenFormat"
+            }
+          ]
+        }
+      },
+      "ValidateTeamBlueprint200ResponseFindingsItemSeverity": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "info"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ValidateTeamBlueprint200ResponseFindingsItemSeverity",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "high",
+              "name": "High"
+            },
+            {
+              "value": "medium",
+              "name": "Medium"
+            },
+            {
+              "value": "low",
+              "name": "Low"
+            },
+            {
+              "value": "info",
+              "name": "Info"
             }
           ]
         }
