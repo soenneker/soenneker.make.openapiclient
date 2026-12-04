@@ -71,7 +71,7 @@ namespace Soenneker.Make.OpenApiClient.Keys
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.GetKeys200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.GetKeys200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a key in your keychain. Use the [list of key types](./get--keys--types.md) API call to get a list of available key types for the `typeName` parameter. Specify additional parameters in the `parameters` object based on the key type.
+        /// Creates a key in your keychain. Use the [list of key types](./get--keys--types.md) API call to get a list of available key types for the `typeName` parameter. Specify additional parameters in the `parameters` object based on the key type. For the `apikeyauth` key type, the `restrictToServiceUrls` parameter is required. Set it to `true` and specify the HTTPS origins the API key can be sent to in `serviceUrls`. To create a key without this restriction, set `restrictToServiceUrls` to `false`; you then don&apos;t have to specify `serviceUrls`. You can set these two parameters only when you create the key. You cannot change them later and no API call returns their stored values.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.PostKeys200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -110,7 +110,7 @@ namespace Soenneker.Make.OpenApiClient.Keys
             return requestInfo;
         }
         /// <summary>
-        /// Creates a key in your keychain. Use the [list of key types](./get--keys--types.md) API call to get a list of available key types for the `typeName` parameter. Specify additional parameters in the `parameters` object based on the key type.
+        /// Creates a key in your keychain. Use the [list of key types](./get--keys--types.md) API call to get a list of available key types for the `typeName` parameter. Specify additional parameters in the `parameters` object based on the key type. For the `apikeyauth` key type, the `restrictToServiceUrls` parameter is required. Set it to `true` and specify the HTTPS origins the API key can be sent to in `serviceUrls`. To create a key without this restriction, set `restrictToServiceUrls` to `false`; you then don&apos;t have to specify `serviceUrls`. You can set these two parameters only when you create the key. You cannot change them later and no API call returns their stored values.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

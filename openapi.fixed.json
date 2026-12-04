@@ -6147,6 +6147,47 @@
         ]
       }
     },
+    "/img/ai-agents/plugin-logos/{hash}": {
+      "get": {
+        "tags": [
+          "AI Agents / Plugins"
+        ],
+        "summary": "Get AI agent plugin logo",
+        "description": "A plugin\u0027s logo, by the sha256 that make-ai-agents-api returns in a plugin\u0027s or marketplace entry\u0027s \u0060logo\u0060 field. Public, so a plain \u0060\u003Cimg\u003E\u0060 can load it; the hash is the capability and only logos are served. Proxied unchanged from make-ai-agents-api, which marks the response immutable and sandboxed.\n",
+        "operationId": "GetImgAiAgentsPluginLogosByHash",
+        "parameters": [
+          {
+            "name": "hash",
+            "in": "path",
+            "description": "sha256 of the logo, 64 lowercase hex characters.",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The image (PNG, JPEG, WebP or SVG).",
+            "content": {
+              "image/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetImgAiAgentsPluginLogosByHash200MediaResponseSchema"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified (\u0060If-None-Match\u0060 matched the hash)."
+          },
+          "404": {
+            "description": "Not a sha256, or no plugin uses it as its logo."
+          }
+        },
+        "security": []
+      }
+    },
     "/ai-agents/v1/agents": {
       "post": {
         "tags": [
@@ -31551,7 +31592,7 @@
           "Keys"
         ],
         "summary": "Create a key",
-        "description": "Creates a key in your keychain.\n\n Use the [list of key types](./get--keys--types.md) API call to get a list of available key types for the \u0060typeName\u0060 parameter. Specify additional parameters in the \u0060parameters\u0060 object based on the key type.\n",
+        "description": "Creates a key in your keychain.\n\n Use the [list of key types](./get--keys--types.md) API call to get a list of available key types for the \u0060typeName\u0060 parameter. Specify additional parameters in the \u0060parameters\u0060 object based on the key type.\n\n For the \u0060apikeyauth\u0060 key type, the \u0060restrictToServiceUrls\u0060 parameter is required. Set it to \u0060true\u0060 and specify the HTTPS origins the API key can be sent to in \u0060serviceUrls\u0060. To create a key without this restriction, set \u0060restrictToServiceUrls\u0060 to \u0060false\u0060; you then don\u0027t have to specify \u0060serviceUrls\u0060. You can set these two parameters only when you create the key. You cannot change them later and no API call returns their stored values.\n",
         "operationId": "PostKeys",
         "requestBody": {
           "content": {
@@ -31572,6 +31613,8 @@
                   }
                 },
                 "apikeyauth": {
+                  "summary": "API key restricted to service origins",
+                  "description": "Make sends the API key only to the HTTPS origins listed in \u0060serviceUrls\u0060. Specify origins without paths, queries, or fragments. You cannot change \u0060serviceUrls\u0060 and \u0060restrictToServiceUrls\u0060 after you create the key.",
                   "value": {
                     "teamId": 22,
                     "name": "My API key auth key",
@@ -31579,7 +31622,26 @@
                     "parameters": {
                       "name": "api-key",
                       "key": "your-api-key",
-                      "placement": "header"
+                      "placement": "header",
+                      "restrictToServiceUrls": true,
+                      "serviceUrls": [
+                        "https://api.example.com"
+                      ]
+                    }
+                  }
+                },
+                "apikeyauth-unrestricted": {
+                  "summary": "API key without a restriction",
+                  "description": "With \u0060restrictToServiceUrls\u0060 set to \u0060false\u0060 you don\u0027t have to specify \u0060serviceUrls\u0060 and Make can send the API key to any URL. You cannot turn the restriction on later.",
+                  "value": {
+                    "teamId": 22,
+                    "name": "My unrestricted API key auth key",
+                    "typeName": "apikeyauth",
+                    "parameters": {
+                      "name": "api-key",
+                      "key": "your-api-key",
+                      "placement": "header",
+                      "restrictToServiceUrls": false
                     }
                   }
                 },
@@ -31657,7 +31719,7 @@
             }
           },
           "400": {
-            "description": "The \u0060visibility\u0060 value is invalid (\u0060IM005\u0060), or \u0060visibility: locked\u0060 was sent while the *Locked connections* feature is not enabled for the organization (\u0060IM903\u0060, returned while the \u0060web_api_locked_connections\u0060 feature flag is off).\n"
+            "description": "The \u0060visibility\u0060 value is invalid (\u0060IM005\u0060), or \u0060visibility: locked\u0060 was sent while the *Locked connections* feature is not enabled for the organization (\u0060IM903\u0060, returned while the \u0060web_api_locked_connections\u0060 feature flag is off). Also returned when \u0060parameters\u0060 do not match the key type, for example when an \u0060apikeyauth\u0060 key is created without \u0060serviceUrls\u0060 while \u0060restrictToServiceUrls\u0060 is not \u0060false\u0060 (\u0060IM005\u0060).\n"
           },
           "422": {
             "description": "The access list of a \u0060locked\u0060 key could not be provisioned (\u0060IM016\u0060). The key is not created \u2014 the request can be retried.\n"
@@ -31762,6 +31824,22 @@
                           "type": "text",
                           "default": "X-API-Key",
                           "required": true
+                        },
+                        {
+                          "name": "serviceUrls",
+                          "label": "Allowed service origins",
+                          "type": "array",
+                          "spec": {
+                            "type": "url",
+                            "label": "Service URL"
+                          }
+                        },
+                        {
+                          "name": "restrictToServiceUrls",
+                          "label": "Restrict requests to the allowed service origins",
+                          "type": "boolean",
+                          "required": true,
+                          "default": true
                         }
                       ],
                       "componentType": "key",
@@ -31970,7 +32048,7 @@
           "Keys"
         ],
         "summary": "Update a key",
-        "description": "Updates a key \u0060name\u0060, connection parameters, or both with the data specified in the request body. If you don\u0027t specify a parameter, Make keeps the original value.\n\nUse the \u0060GET /key-types\u0060 API call to find out which parameters you need to specify in the \u0060parameters\u0060 object based on the key type.\n",
+        "description": "Updates a key \u0060name\u0060, connection parameters, or both with the data specified in the request body. If you don\u0027t specify a parameter, Make keeps the original value.\n\nUse the \u0060GET /key-types\u0060 API call to find out which parameters you need to specify in the \u0060parameters\u0060 object based on the key type.\n\nSome parameters can be set only when the key is created, for example \u0060serviceUrls\u0060 and \u0060restrictToServiceUrls\u0060 of the \u0060apikeyauth\u0060 key type. Leave them out of the \u0060parameters\u0060 object. Make keeps their stored values. If you send such a parameter, even with its current value, the request fails.\n",
         "operationId": "PatchKeysByKeyId",
         "parameters": [
           {
@@ -32049,6 +32127,9 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "The \u0060parameters\u0060 object contains a parameter that can be set only when the key is created (\u0060IM005\u0060).\n"
           },
           "403": {
             "description": "The key is restricted to its access list and the caller is not on it with permission to manage it (\u0060IM002\u0060).\n"
@@ -65022,7 +65103,7 @@
                     "summary": "Token that works in every organization of the user",
                     "value": {
                       "apiToken": {
-                        "token": "mku_2b58802d-d95a-4715-acd5-b65acaaef470",
+                        "token": "mku_2b58802dd95a4715acd5b65acaaef4701nJqvq",
                         "tokenHash": "8d4079f1fc8eb07ff27ad649f95daa248d2103bcb758f346b4355788195a8250",
                         "scope": [
                           "apps:read",
@@ -65039,7 +65120,7 @@
                     "summary": "Token scoped to one organization",
                     "value": {
                       "apiToken": {
-                        "token": "mku_0d3a6c6f-9f4b-4f0e-8a51-2c7b1d4e9a10",
+                        "token": "mku_0d3a6c6f9f4b4f0e8a512c7b1d4e9a100Xz6zV",
                         "tokenHash": "7154277980d6e63f49daa6b0b959aab383c6ba68057d60ecca2d56522fe730e6",
                         "scope": [
                           "scenarios:read"
@@ -65055,7 +65136,7 @@
                     "summary": "Token scoped to one organization that stops working at the given time",
                     "value": {
                       "apiToken": {
-                        "token": "mku_3b8f1d52-6c0e-4a7b-9d14-5e2a8c7f0b36",
+                        "token": "mku_3b8f1d526c0e4a7b9d145e2a8c7f0b364AacLT",
                         "tokenHash": "c48fb0fe104fe4719e7b5fe952f90b79e10ff9aee660b1bd2deb5a3705cd13ff",
                         "scope": [
                           "scenarios:read"
@@ -111542,6 +111623,10 @@
       "PutAdminSdkAppsByAppByVersionPublisherLogo413ResponseSchema": {
         "type": "object"
       },
+      "GetImgAiAgentsPluginLogosByHash200MediaResponseSchema": {
+        "type": "string",
+        "format": "binary"
+      },
       "PostAiAgentsV1AgentsByAgentIdRunStream200EventStreamResponseSchema": {
         "description": "Server-Sent Events stream (text/event-stream)",
         "example": "event:step\nid:4ebb9c59-ab75-41d5-8146-7407ce71f484\ndata:{\u0022role\u0022:\u0022system\u0022,\u0022content\u0022:\u0022do what user says\\nCurrent time (ISO): 2025-06-26T01:42:30.080-06:00\u0022,\u0022id\u0022:\u0022445431dd-c20e-4a58-a043-ca9c131d4010\u0022,\u0022agentIterationId\u0022:\u0022a132ced5-4afd-4444-ac9d-330cc99c4986\u0022}\n",
@@ -137913,7 +137998,7 @@
           "token": {
             "type": "string",
             "description": "The API token. Only the response of the create call contains the full value. Every other response (list and update) returns the masked UUID form instead: the first 8 hexadecimal characters followed by asterisks, for example \u00602b58802d-****-****-****-************\u0060. They are the 8 characters after \u0060mku_\u0060 in the created token.",
-            "example": "mku_2b58802d-d95a-4715-acd5-b65acaaef470"
+            "example": "mku_2b58802dd95a4715acd5b65acaaef4701nJqvq"
           },
           "scope": {
             "type": "array",
@@ -137943,7 +138028,7 @@
           },
           "tokenHash": {
             "type": "string",
-            "description": "SHA-256 (hex) of the token\u0027s UUID in its dashed lowercase form, i.e. without the \u0060mku_\u0060 prefix."
+            "description": "SHA-256 (hex) of the token\u0027s UUID in its dashed lowercase form, i.e. without \u0060mku_\u0060 and the checksum and with the dashes restored (8-4-4-4-12)."
           },
           "token_hash": {
             "type": "string",
@@ -207668,6 +207753,10 @@
     },
     "PutAdminSdkAppsByAppByVersionPublisherLogo413Response": {
       "type": "object"
+    },
+    "GetImgAiAgentsPluginLogosByHash200MediaResponse": {
+      "type": "string",
+      "format": "binary"
     },
     "PostAiAgentsV1AgentsByAgentIdRunStream200EventStreamResponse": {
       "description": "Server-Sent Events stream (text/event-stream)",

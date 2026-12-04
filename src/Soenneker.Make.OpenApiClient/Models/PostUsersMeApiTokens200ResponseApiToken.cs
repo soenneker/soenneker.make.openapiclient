@@ -87,7 +87,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public string Token_hash { get => _explicitNullValueToken_hash; set { _explicitNullValueToken_hash = value; AdditionalData?.Remove("token_hash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_hash"); else _explicitNullProperties?.Remove("token_hash"); } }
         private string _explicitNullValueToken_hash = default!;
 #endif
-        /// <summary>SHA-256 (hex) of the token&apos;s UUID in its dashed lowercase form, i.e. without the `mku_` prefix.</summary>
+        /// <summary>SHA-256 (hex) of the token&apos;s UUID in its dashed lowercase form, i.e. without `mku_` and the checksum and with the dashes restored (8-4-4-4-12).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TokenHash { get => _explicitNullValueTokenHash; set { _explicitNullValueTokenHash = value; AdditionalData?.Remove("tokenHash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tokenHash"); else _explicitNullProperties?.Remove("tokenHash"); } }

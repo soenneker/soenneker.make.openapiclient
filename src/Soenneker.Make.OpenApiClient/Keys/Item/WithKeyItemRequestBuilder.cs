@@ -82,7 +82,7 @@ namespace Soenneker.Make.OpenApiClient.Keys.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.GetKeysByKeyId200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.GetKeysByKeyId200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates a key `name`, connection parameters, or both with the data specified in the request body. If you don&apos;t specify a parameter, Make keeps the original value.Use the `GET /key-types` API call to find out which parameters you need to specify in the `parameters` object based on the key type.
+        /// Updates a key `name`, connection parameters, or both with the data specified in the request body. If you don&apos;t specify a parameter, Make keeps the original value.Use the `GET /key-types` API call to find out which parameters you need to specify in the `parameters` object based on the key type.Some parameters can be set only when the key is created, for example `serviceUrls` and `restrictToServiceUrls` of the `apikeyauth` key type. Leave them out of the `parameters` object. Make keeps their stored values. If you send such a parameter, even with its current value, the request fails.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.PatchKeysByKeyId200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -140,7 +140,7 @@ namespace Soenneker.Make.OpenApiClient.Keys.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates a key `name`, connection parameters, or both with the data specified in the request body. If you don&apos;t specify a parameter, Make keeps the original value.Use the `GET /key-types` API call to find out which parameters you need to specify in the `parameters` object based on the key type.
+        /// Updates a key `name`, connection parameters, or both with the data specified in the request body. If you don&apos;t specify a parameter, Make keeps the original value.Use the `GET /key-types` API call to find out which parameters you need to specify in the `parameters` object based on the key type.Some parameters can be set only when the key is created, for example `serviceUrls` and `restrictToServiceUrls` of the `apikeyauth` key type. Leave them out of the `parameters` object. Make keeps their stored values. If you send such a parameter, even with its current value, the request fails.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

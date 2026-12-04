@@ -31,6 +31,7 @@ using Soenneker.Make.OpenApiClient.ExecutionCapacity;
 using Soenneker.Make.OpenApiClient.Functions;
 using Soenneker.Make.OpenApiClient.Hooks;
 using Soenneker.Make.OpenApiClient.Hq;
+using Soenneker.Make.OpenApiClient.Img;
 using Soenneker.Make.OpenApiClient.Imt;
 using Soenneker.Make.OpenApiClient.ImtForms;
 using Soenneker.Make.OpenApiClient.Internal;
@@ -190,6 +191,11 @@ namespace Soenneker.Make.OpenApiClient
         public global::Soenneker.Make.OpenApiClient.Hq.HqRequestBuilder Hq
         {
             get => new global::Soenneker.Make.OpenApiClient.Hq.HqRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The img property</summary>
+        public global::Soenneker.Make.OpenApiClient.Img.ImgRequestBuilder Img
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Img.ImgRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The imt property</summary>
         public global::Soenneker.Make.OpenApiClient.Imt.ImtRequestBuilder Imt
