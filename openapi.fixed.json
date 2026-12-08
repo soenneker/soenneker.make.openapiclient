@@ -22350,7 +22350,7 @@
           "Enums"
         ],
         "summary": "List API token scopes",
-        "description": "Gets the list of all of the existing user API token scopes. For more information about the user API scopes refer to the [Authentication section](../../authentication/api-scopes-overview.md).",
+        "description": "Gets the list of all of the existing user API token scopes, sorted by name. The example shows only a part of the list. For more information about the user API scopes refer to the [Authentication section](../../authentication/api-scopes-overview.md).",
         "operationId": "GetEnumsUserApiTokenScopes",
         "responses": {
           "200": {
@@ -22363,16 +22363,7 @@
                 "example": {
                   "userApiTokenScopes": [
                     {
-                      "name": "accounts:read"
-                    },
-                    {
-                      "name": "accounts:write"
-                    },
-                    {
-                      "name": "admin:read"
-                    },
-                    {
-                      "name": "admin:write"
+                      "name": "api-tokens:read"
                     },
                     {
                       "name": "apps:read"
@@ -22381,22 +22372,22 @@
                       "name": "apps:write"
                     },
                     {
-                      "name": "imt-forms:read"
+                      "name": "connections:read"
                     },
                     {
-                      "name": "imt-forms:write"
+                      "name": "connections:write"
                     },
                     {
-                      "name": "keys:read"
+                      "name": "datastores:read"
                     },
                     {
-                      "name": "keys:write"
+                      "name": "datastores:write"
                     },
                     {
-                      "name": "notifications:read"
+                      "name": "hooks:read"
                     },
                     {
-                      "name": "notifications:write"
+                      "name": "hooks:write"
                     },
                     {
                       "name": "organizations:read"
@@ -22405,34 +22396,25 @@
                       "name": "organizations:write"
                     },
                     {
-                      "name": "packages:read"
-                    },
-                    {
-                      "name": "packages:write"
-                    },
-                    {
                       "name": "scenarios:read"
+                    },
+                    {
+                      "name": "scenarios:run"
                     },
                     {
                       "name": "scenarios:write"
                     },
                     {
-                      "name": "system:read"
+                      "name": "teams:read"
                     },
                     {
-                      "name": "system:write"
+                      "name": "teams:write"
                     },
                     {
-                      "name": "templates:read"
+                      "name": "user:read"
                     },
                     {
-                      "name": "templates:write"
-                    },
-                    {
-                      "name": "udts:read"
-                    },
-                    {
-                      "name": "udts:write"
+                      "name": "user:write"
                     }
                   ]
                 }
@@ -64970,7 +64952,7 @@
           "Users / API Tokens"
         ],
         "summary": "List users API tokens",
-        "description": "Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for their first 8 characters. \u0060organizationId\u0060 shows the organization a token is scoped to, or \u0060null\u0060 for a token that works in every organization of the user. \u0060expiresAt\u0060 shows when a token stops working, or \u0060null\u0060 for a token that never expires. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
+        "description": "Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for their first 8 characters. \u0060organizationId\u0060 shows the organization a token is scoped to, or \u0060null\u0060 for a token that works in every organization of the user. \u0060expiresAt\u0060 shows when a token stops working, or \u0060null\u0060 for a token that never expires. Requires the \u0060api-tokens:read\u0060 scope. Called with an API token or OAuth credential scoped to an organization, the endpoint lists only the tokens scoped to that organization and the tokens that work in every organization.",
         "operationId": "GetUsersMeApiTokens",
         "responses": {
           "200": {
@@ -65012,20 +64994,21 @@
               }
             }
           },
-          "403": {
-            "description": "The request is authenticated with an API token or an OAuth credential instead of a Make web app session.",
+          "401": {
+            "description": "The API token or OAuth credential lacks the \u0060api-tokens:read\u0060 scope (\u0060IM001\u0060).",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GetUsersMeApiTokens403Response"
+                  "$ref": "#/components/schemas/GetUsersMeApiTokens401Response"
                 },
                 "examples": {
-                  "not-a-session": {
-                    "summary": "Called with an API token or an OAuth credential",
+                  "missing-scope": {
+                    "summary": "Missing api-tokens:read scope",
                     "value": {
-                      "message": "Permission denied",
-                      "code": "SC403",
-                      "detail": "This endpoint is only available in the Make web app."
+                      "code": "IM001",
+                      "message": "Access denied",
+                      "detail": "Required scope: api-tokens:read",
+                      "suberrors": []
                     }
                   }
                 }
@@ -65046,7 +65029,7 @@
           "Users / API Tokens"
         ],
         "summary": "Create new API token",
-        "description": "Create a new API token for the currently authenticated user. Specify the API token scopes in the \u0060scope\u0060 array parameter. Optionally pass \u0060organizationId\u0060 to scope the token to one organization the user is an accepted member of; the token then works only within that organization. Omit \u0060organizationId\u0060 or send \u0060null\u0060 for a token that works in every organization of the user. When your account requires expiring tokens, the token must be bound to one organization on a paid plan and must have an \u0060expiresAt\u0060 at most 365 days ahead. Otherwise \u0060expiresAt\u0060 is ignored and the token never expires; check \u0060expiresAt\u0060 in the response. A user can have at most 100 API tokens. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
+        "description": "Create a new API token for the currently authenticated user. Specify the API token scopes in the \u0060scope\u0060 array parameter. Optionally pass \u0060organizationId\u0060 to scope the token to one organization the user is an accepted member of; the token then works only within that organization. Omit \u0060organizationId\u0060 or send \u0060null\u0060 for a token that works in every organization of the user. When your account requires expiring tokens, the token must be bound to one organization whose plan includes API access and must have an \u0060expiresAt\u0060 at most 365 days ahead. Otherwise \u0060expiresAt\u0060 is ignored and the token never expires; check \u0060expiresAt\u0060 in the response. A user can have at most 100 API tokens. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
         "operationId": "PostUsersMeApiTokens",
         "requestBody": {
           "content": {
@@ -65239,15 +65222,15 @@
             }
           },
           "402": {
-            "description": "While your account requires expiring tokens, the organization the token is bound to is not on a paid plan on this Make zone: it is on the free plan, unlicensed, or has no product flags on this zone.",
+            "description": "While your account requires expiring tokens, the plan of the organization the token is bound to does not include API access on this Make zone.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PostUsersMeApiTokens402Response"
                 },
                 "examples": {
-                  "unpaid-organization": {
-                    "summary": "The organization is not on a paid plan",
+                  "no-api-access": {
+                    "summary": "The organization\u0027s plan does not include API access",
                     "value": {
                       "message": "Subscription required",
                       "code": "SC402",
@@ -65286,13 +65269,8 @@
             }
           }
         },
-        "security": [
-          {
-            "token": [
-              "api-tokens:write"
-            ]
-          }
-        ]
+        "security": [],
+        "x-internal": true
       }
     },
     "/users/me/oauth-connections": {
@@ -65477,13 +65455,8 @@
             }
           }
         },
-        "security": [
-          {
-            "token": [
-              "api-tokens:write"
-            ]
-          }
-        ]
+        "security": [],
+        "x-internal": true
       },
       "delete": {
         "tags": [
@@ -65540,13 +65513,8 @@
             }
           }
         },
-        "security": [
-          {
-            "token": [
-              "api-tokens:write"
-            ]
-          }
-        ]
+        "security": [],
+        "x-internal": true
       }
     },
     "/users/{userId}/user-team-roles": {
@@ -109203,17 +109171,30 @@
           }
         }
       },
-      "GetUsersMeApiTokens403Response": {
+      "GetUsersMeApiTokens401Response": {
+        "required": [
+          "code",
+          "message"
+        ],
         "type": "object",
         "properties": {
-          "message": {
-            "type": "string"
-          },
           "code": {
-            "type": "string"
+            "type": "string",
+            "description": "Make API error code, for example \u0060IM001\u0060."
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable error message."
           },
           "detail": {
-            "type": "string"
+            "type": "string",
+            "description": "Additional information about the error, for example the scope the request is missing."
+          },
+          "suberrors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetUsersMeApiTokens401ResponseSuberrorsItem"
+            }
           }
         }
       },
@@ -109242,7 +109223,7 @@
             "maximum": 2147483647,
             "minimum": 1,
             "type": "integer",
-            "description": "ID of the organization to scope the API token to. The user must be an accepted member (not just invited) of the organization, and the organization must not be deleted. Omit or send \u0060null\u0060 for a token that works in every organization of the user. Required (non-null), together with \u0060expiresAt\u0060, when your account requires expiring tokens; the organization must then be on a paid plan (a trial counts as paid).",
+            "description": "ID of the organization to scope the API token to. The user must be an accepted member (not just invited) of the organization, and the organization must not be deleted. Omit or send \u0060null\u0060 for a token that works in every organization of the user. Required (non-null), together with \u0060expiresAt\u0060, when your account requires expiring tokens; the organization\u0027s plan must then include API access.",
             "nullable": true
           },
           "expiresAt": {
@@ -137981,7 +137962,7 @@
           "organizationId": {
             "minimum": 1,
             "type": "integer",
-            "description": "ID of the organization the API token is scoped to. A scoped token works only within that organization: requests that target another organization, or that have no organization context (for example \u0060GET /users/me/api-tokens\u0060 or \u0060/admin\u0060 routes), are rejected. \u0060null\u0060 means the token works in every organization the user belongs to.",
+            "description": "ID of the organization the API token is scoped to. A scoped token works only within that organization: requests that target another organization, or that have no organization context (for example \u0060GET /users/me/organization-invitations\u0060 or \u0060PUT /users/{userId}/attributes/email\u0060), are rejected. \u0060null\u0060 means the token works in every organization the user belongs to.",
             "nullable": true
           },
           "expiresAt": {
@@ -137991,6 +137972,9 @@
             "nullable": true
           }
         }
+      },
+      "GetUsersMeApiTokens401ResponseSuberrorsItem": {
+        "type": "object"
       },
       "PostUsersMeApiTokens200ResponseApiToken": {
         "type": "object",
@@ -138017,7 +138001,7 @@
           "organizationId": {
             "minimum": 1,
             "type": "integer",
-            "description": "ID of the organization the API token is scoped to. A scoped token works only within that organization: requests that target another organization, or that have no organization context (for example \u0060GET /users/me/api-tokens\u0060 or \u0060/admin\u0060 routes), are rejected. \u0060null\u0060 means the token works in every organization the user belongs to.",
+            "description": "ID of the organization the API token is scoped to. A scoped token works only within that organization: requests that target another organization, or that have no organization context (for example \u0060GET /users/me/organization-invitations\u0060 or \u0060PUT /users/{userId}/attributes/email\u0060), are rejected. \u0060null\u0060 means the token works in every organization the user belongs to.",
             "nullable": true
           },
           "expiresAt": {
@@ -138082,7 +138066,7 @@
           "organizationId": {
             "minimum": 1,
             "type": "integer",
-            "description": "ID of the organization the API token is scoped to. A scoped token works only within that organization: requests that target another organization, or that have no organization context (for example \u0060GET /users/me/api-tokens\u0060 or \u0060/admin\u0060 routes), are rejected. \u0060null\u0060 means the token works in every organization the user belongs to.",
+            "description": "ID of the organization the API token is scoped to. A scoped token works only within that organization: requests that target another organization, or that have no organization context (for example \u0060GET /users/me/organization-invitations\u0060 or \u0060PUT /users/{userId}/attributes/email\u0060), are rejected. \u0060null\u0060 means the token works in every organization the user belongs to.",
             "nullable": true
           },
           "expiresAt": {
@@ -186824,7 +186808,7 @@
     },
     {
       "name": "Users / API Tokens",
-      "description": "The following endpoints manage and retrieve data about the API tokens assigned to the currently authenticated user.",
+      "description": "The following endpoints retrieve data about the API tokens assigned to the currently authenticated user. API tokens are created, updated and deleted only in the Make web app.",
       "x-parent": "Users",
       "x-page-title": "API Tokens"
     },
@@ -187274,7 +187258,7 @@
         "organizationId": {
           "minimum": 1,
           "type": "integer",
-          "description": "ID of the organization the API token is scoped to. A scoped token works only within that organization: requests that target another organization, or that have no organization context (for example \u0060GET /users/me/api-tokens\u0060 or \u0060/admin\u0060 routes), are rejected. \u0060null\u0060 means the token works in every organization the user belongs to.",
+          "description": "ID of the organization the API token is scoped to. A scoped token works only within that organization: requests that target another organization, or that have no organization context (for example \u0060GET /users/me/organization-invitations\u0060 or \u0060PUT /users/{userId}/attributes/email\u0060), are rejected. \u0060null\u0060 means the token works in every organization the user belongs to.",
           "nullable": true
         },
         "expiresAt": {

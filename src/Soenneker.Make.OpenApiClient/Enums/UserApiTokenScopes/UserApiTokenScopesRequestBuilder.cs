@@ -34,7 +34,7 @@ namespace Soenneker.Make.OpenApiClient.Enums.UserApiTokenScopes
         {
         }
         /// <summary>
-        /// Gets the list of all of the existing user API token scopes. For more information about the user API scopes refer to the [Authentication section](../../authentication/api-scopes-overview.md).
+        /// Gets the list of all of the existing user API token scopes, sorted by name. The example shows only a part of the list. For more information about the user API scopes refer to the [Authentication section](../../authentication/api-scopes-overview.md).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.GetEnumsUserApiTokenScopes200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.Make.OpenApiClient.Enums.UserApiTokenScopes
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.GetEnumsUserApiTokenScopes200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.GetEnumsUserApiTokenScopes200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets the list of all of the existing user API token scopes. For more information about the user API scopes refer to the [Authentication section](../../authentication/api-scopes-overview.md).
+        /// Gets the list of all of the existing user API token scopes, sorted by name. The example shows only a part of the list. For more information about the user API scopes refer to the [Authentication section](../../authentication/api-scopes-overview.md).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
