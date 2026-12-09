@@ -40246,7 +40246,7 @@
           {
             "name": "systemLabels[]",
             "in": "query",
-            "description": "Returns scenarios that have all of the given system labels. \u0060parent\u0060 \u2014 has at least one sub-scenario;\n\u0060child\u0060 \u2014 is a sub-scenario of another scenario; \u0060bridge\u0060 \u2014 is both a parent and a child (equal to\n\u0060parent\u0060 and \u0060child\u0060 together); \u0060shared\u0060 \u2014 has an enabled public share link; \u0060unsaved\u0060 \u2014 the\nauthenticated user has unsaved changes from the scenario builder (the same as \u0060unsaved=true\u0060, including\nthe \u0060unsaved: true\u0060 in the response when it is applied). Several values combine with AND, and the\nfilter composes with \u0060labelIds[]\u0060 and every other filter using AND. \u0060isParent=false\u0060 and \u0060isChild=false\u0060\ndo not cancel a system label, because \u0060false\u0060 is ignored. Ignored when \u0060deleted\u0060 is set to \u0060true\u0060.\n\u0060parent\u0060, \u0060child\u0060, \u0060bridge\u0060 and \u0060shared\u0060 are also ignored when the labels feature is not enabled, and\n\u0060unsaved\u0060 when scenario recovery is not enabled. An unknown value is still rejected with a 400 in all\nthese cases.\n",
+            "description": "Returns scenarios that have all of the given system labels. \u0060parent\u0060 \u2014 has at least one sub-scenario;\n\u0060child\u0060 \u2014 is a sub-scenario of another scenario; \u0060bridge\u0060 \u2014 is both a parent and a child (equal to\n\u0060parent\u0060 and \u0060child\u0060 together); \u0060shared\u0060 \u2014 has an enabled public share link; \u0060unsaved\u0060 \u2014 the\nauthenticated user has unsaved changes from the scenario builder (the same as \u0060unsaved=true\u0060, including\nthe \u0060unsaved: true\u0060 in the response when it is applied). Several values combine with AND, and the\nfilter composes with \u0060labelIds[]\u0060 and every other filter using AND. \u0060isParent=false\u0060 and \u0060isChild=false\u0060\ndo not cancel a system label, because \u0060false\u0060 is ignored. Ignored when \u0060deleted\u0060 is set to \u0060true\u0060.\n\u0060parent\u0060, \u0060child\u0060, \u0060bridge\u0060 and \u0060shared\u0060 are also ignored when the labels feature is not enabled. An\nunknown value is still rejected with a 400 in all these cases.\n",
             "schema": {
               "type": "array",
               "items": {
@@ -40324,7 +40324,7 @@
           {
             "name": "unsaved",
             "in": "query",
-            "description": "Set this parameter to \u0060true\u0060 to return only scenarios for which the authenticated user has a\nrecovery snapshot \u2014 unsaved changes from the scenario builder that were not yet saved.\nComposes with other filters (e.g. \u0060id[]\u0060, \u0060folderId\u0060) using AND. Like the default listing, it returns\nscenarios only unless \u0060type\u0060 is set to \u0060tool\u0060. When the filter is applied, the response contains\n\u0060unsaved: true\u0060. Ignored when \u0060deleted\u0060 is set to \u0060true\u0060 or when scenario recovery is not enabled.\n",
+            "description": "Set this parameter to \u0060true\u0060 to return only scenarios for which the authenticated user has a\nrecovery snapshot \u2014 unsaved changes from the scenario builder that were not yet saved.\nComposes with other filters (e.g. \u0060id[]\u0060, \u0060folderId\u0060) using AND. Like the default listing, it returns\nscenarios only unless \u0060type\u0060 is set to \u0060tool\u0060. When the filter is applied, the response contains\n\u0060unsaved: true\u0060. Ignored when \u0060deleted\u0060 is set to \u0060true\u0060.\n",
             "schema": {
               "type": "boolean"
             },
@@ -64852,6 +64852,15 @@
                     }
                   }
                 },
+                "dismiss-api-banners": {
+                  "summary": "Remember that the user closed the \u0022Upgrade to keep API access\u0022 and \u0022API tokens are changing\u0022 banners on the API access page. Each is a boolean in the \u0060ui\u0060 namespace; a non-boolean value is rejected with \u0060IM005\u0060.",
+                  "value": {
+                    "ui": {
+                      "apiAccessUpgradeBannerDismissed": true,
+                      "apiTokenChangesBannerDismissed": true
+                    }
+                  }
+                },
                 "delete-ui-theme": {
                   "summary": "Delete a single leaf (RFC 7396 null-on-leaf)",
                   "value": {
@@ -64952,7 +64961,7 @@
           "Users / API Tokens"
         ],
         "summary": "List users API tokens",
-        "description": "Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for their first 8 characters. \u0060organizationId\u0060 shows the organization a token is scoped to, or \u0060null\u0060 for a token that works in every organization of the user. \u0060expiresAt\u0060 shows when a token stops working, or \u0060null\u0060 for a token that never expires. Requires the \u0060api-tokens:read\u0060 scope. Called with an API token or OAuth credential scoped to an organization, the endpoint lists only the tokens scoped to that organization and the tokens that work in every organization.",
+        "description": "Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for the \u0060mku_\u0060 prefix and their first 8 characters. \u0060organizationId\u0060 shows the organization a token is scoped to, or \u0060null\u0060 for a token that works in every organization of the user. \u0060expiresAt\u0060 shows when a token stops working, or \u0060null\u0060 for a token that never expires. Requires the \u0060api-tokens:read\u0060 scope. Called with an API token or OAuth credential scoped to an organization, the endpoint lists only the tokens scoped to that organization and the tokens that work in every organization.",
         "operationId": "GetUsersMeApiTokens",
         "responses": {
           "200": {
@@ -64968,7 +64977,7 @@
                     "value": {
                       "apiTokens": [
                         {
-                          "token": "2544847b-****-****-****-************",
+                          "token": "mku_2544847b******************************",
                           "scope": [
                             "apps:write"
                           ],
@@ -64978,7 +64987,7 @@
                           "expiresAt": "2020-11-04T09:22:31.249Z"
                         },
                         {
-                          "token": "40aff759-****-****-****-************",
+                          "token": "mku_40aff759******************************",
                           "scope": [
                             "apps:read"
                           ],
@@ -65369,7 +65378,7 @@
         },
         "responses": {
           "200": {
-            "description": "Successful response with the updated API token. The token value is masked except for its first 8 characters.",
+            "description": "Successful response with the updated API token. The token value is masked except for the \u0060mku_\u0060 prefix and its first 8 characters.",
             "content": {
               "application/json": {
                 "schema": {
@@ -65380,7 +65389,7 @@
                     "summary": "The token now has read-only access to scenarios",
                     "value": {
                       "apiToken": {
-                        "token": "7615989d-****-****-****-************",
+                        "token": "mku_7615989d******************************",
                         "scope": [
                           "scenarios:read"
                         ],
@@ -65506,6 +65515,1183 @@
                       "message": "Permission denied",
                       "code": "SC403",
                       "detail": "This endpoint is only available in the Make web app."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-internal": true
+      }
+    },
+    "/users/me/2fa": {
+      "post": {
+        "tags": [
+          "Users / Two-factor authentication"
+        ],
+        "summary": "Enable two-factor authentication",
+        "description": "Enables two-factor authentication (an authenticator app) for the authenticated user with the secret that \u0060GET /imt-forms/users/me/2fa/enable\u0060 stored in the session, and returns 6 recovery codes once. The user confirms with the password and the current code from the app. On a zone, HQ may require an MFA change verification first: it answers \u0060IM126\u0060 until the request carries a \u0060verificationToken\u0060 from \u0060POST /users/me/passkeys/verification\u0060 (operation \u0060enableTotp\u0060). All other sessions of the user are signed out. SSO users cannot enable it.",
+        "operationId": "PostUsersMe2Fa",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostUsersMe2FaRequest"
+              },
+              "examples": {
+                "verified": {
+                  "summary": "With the token of an MFA change verification",
+                  "value": {
+                    "tfaCode": "204918",
+                    "password": "my-password",
+                    "verificationToken": "c2b0a7e4f1d94e7a9a3c"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Two-factor authentication is enabled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMe2Fa200Response"
+                },
+                "examples": {
+                  "verified": {
+                    "value": {
+                      "tfaEnabled": true,
+                      "oneTimePasswords": [
+                        "3f9a-71c2-0d4e",
+                        "b21c-9e07-5a3f",
+                        "07d1-c4b8-e219",
+                        "5e6f-2a90-b7c3",
+                        "c8a2-4f1d-9036",
+                        "91be-0c7a-d54f"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body is invalid, for example without \u0060tfaCode\u0060 or \u0060password\u0060.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMe2Fa400Response"
+                },
+                "examples": {
+                  "missing-code": {
+                    "value": {
+                      "message": "Bad Request",
+                      "code": "SC400"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "\u0060IM102\u0060: the password is wrong. \u0060IM198\u0060: the code is wrong or was already used.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMe2Fa401Response"
+                },
+                "examples": {
+                  "wrong-code": {
+                    "value": {
+                      "message": "Invalid two factor authentication code.",
+                      "code": "IM198"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "\u0060IM126\u0060: HQ requires an MFA change verification; \u0060metadata.methods\u0060 lists the methods the user can use. \u0060SC403\u0060: SSO users cannot configure two-factor authentication.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMe2Fa403Response"
+                },
+                "examples": {
+                  "verification-required": {
+                    "value": {
+                      "message": "Verify it\u0027s you before this change.",
+                      "code": "IM126",
+                      "metadata": {
+                        "methods": [
+                          "passkey",
+                          "emailCode"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "\u0060IM199\u0060: two-factor authentication is already enabled. \u0060IM200\u0060: two-factor authentication is switched off on this instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMe2Fa422Response"
+                },
+                "examples": {
+                  "already-enabled": {
+                    "value": {
+                      "message": "Two factor authentication is already enabled",
+                      "code": "IM199"
+                    }
+                  },
+                  "switched-off": {
+                    "value": {
+                      "message": "Two factor authentication not enabled",
+                      "code": "IM200"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": [
+              "user:write"
+            ]
+          }
+        ],
+        "x-internal": true
+      },
+      "delete": {
+        "tags": [
+          "Users / Two-factor authentication"
+        ],
+        "summary": "Disable two-factor authentication",
+        "description": "Disables two-factor authentication for the authenticated user, who confirms with the password and a code from the authenticator app or a recovery code. On a zone, HQ checks them and may also require an MFA change verification: it answers \u0060IM126\u0060 until the request carries a \u0060verificationToken\u0060 from \u0060POST /users/me/passkeys/verification\u0060 (operation \u0060disableTotp\u0060). A member of an organization that enforces two-factor authentication cannot disable it. All other sessions of the user are signed out.",
+        "operationId": "DeleteUsersMe2Fa",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteUsersMe2FaRequest"
+              },
+              "examples": {
+                "verified": {
+                  "summary": "With the token of an MFA change verification",
+                  "value": {
+                    "password": "my-password",
+                    "tfaCode": "204918",
+                    "verificationToken": "c2b0a7e4f1d94e7a9a3c"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Two-factor authentication is disabled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteUsersMe2Fa200Response"
+                },
+                "examples": {
+                  "verified": {
+                    "value": {
+                      "tfaEnabled": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body is invalid, for example a \u0060verificationToken\u0060 that is not a string.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteUsersMe2Fa400Response"
+                },
+                "examples": {
+                  "invalid-token": {
+                    "value": {
+                      "message": "Bad Request",
+                      "code": "SC400"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "\u0060IM102\u0060: the password is wrong. \u0060IM198\u0060: the code is wrong or was already used.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteUsersMe2Fa401Response"
+                },
+                "examples": {
+                  "wrong-password": {
+                    "value": {
+                      "message": "Invalid credentials",
+                      "code": "IM102",
+                      "detail": "Invalid password."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "\u0060IM126\u0060: HQ requires an MFA change verification; \u0060metadata.methods\u0060 lists the methods the user can use. \u0060SC403\u0060: an organization of the user enforces two-factor authentication.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteUsersMe2Fa403Response"
+                },
+                "examples": {
+                  "verification-required": {
+                    "value": {
+                      "message": "Verify it\u0027s you before this change.",
+                      "code": "IM126",
+                      "metadata": {
+                        "methods": [
+                          "passkey",
+                          "totp"
+                        ]
+                      }
+                    }
+                  },
+                  "enforced": {
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "Your account now requires two-factor authentication (2FA) for added security. Only your admin can disable it."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "\u0060IM200\u0060: two-factor authentication is switched off on this instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteUsersMe2Fa422Response"
+                },
+                "examples": {
+                  "switched-off": {
+                    "value": {
+                      "message": "Two factor authentication not enabled",
+                      "code": "IM200"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "\u0060IM011\u0060: too many attempts to verify a code; try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteUsersMe2Fa429Response"
+                },
+                "examples": {
+                  "too-many-attempts": {
+                    "value": {
+                      "message": "Entity limit exceeded.",
+                      "code": "IM011",
+                      "detail": "Limit for verifying 2FA codes has been exceeded."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": [
+              "user:write"
+            ]
+          }
+        ],
+        "x-internal": true
+      }
+    },
+    "/users/me/passkeys": {
+      "get": {
+        "tags": [
+          "Users / Passkeys"
+        ],
+        "summary": "List passkeys",
+        "description": "Returns the passkeys of the authenticated user, the remaining passkey recovery codes (masked) and the methods the user can verify an MFA change with. \u0060enabled: false\u0060 means passkeys are switched off: existing passkeys are still listed (they are still required at sign-in) but cannot be added or changed, and \u0060verificationMethods\u0060 is empty. \u0060canAddPasskey\u0060 is \u0060false\u0060 for SSO users and while passkeys are switched off. Available on zones only. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
+        "operationId": "GetUsersMePasskeys",
+        "responses": {
+          "200": {
+            "description": "The user\u0027s passkeys.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUsersMePasskeys200Response"
+                },
+                "examples": {
+                  "one-passkey": {
+                    "summary": "A user with one passkey",
+                    "value": {
+                      "enabled": true,
+                      "passkeys": [
+                        {
+                          "id": "42",
+                          "credentialId": "KEbWNCc7NgaYnUyrNeFGX9_3Y-8oJ3KwzjnaiD1d1OQ",
+                          "name": "MacBook Pro \u00B7 Chrome",
+                          "provider": "iCloud Keychain",
+                          "synced": true,
+                          "createdAt": "2026-12-01T10:00:00.000Z",
+                          "lastUsedAt": "2026-12-02T08:30:00.000Z"
+                        }
+                      ],
+                      "verificationMethods": [
+                        "passkey"
+                      ],
+                      "recoveryCodes": [
+                        "3f9a-****-****",
+                        "b21c-****-****"
+                      ],
+                      "canAddPasskey": true,
+                      "rpId": "www.make.com"
+                    }
+                  },
+                  "no-passkey": {
+                    "summary": "A user without any second factor",
+                    "value": {
+                      "enabled": true,
+                      "passkeys": [],
+                      "verificationMethods": [
+                        "emailCode"
+                      ],
+                      "recoveryCodes": [],
+                      "canAddPasskey": true,
+                      "rpId": "www.make.com"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "\u0060SC403\u0060: the request is authenticated with an API token or an OAuth credential instead of a Make web app session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUsersMePasskeys403Response"
+                },
+                "examples": {
+                  "not-a-session": {
+                    "summary": "Called with an API token or an OAuth credential",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "This endpoint is only available in the Make web app."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-internal": true
+      },
+      "post": {
+        "tags": [
+          "Users / Passkeys"
+        ],
+        "summary": "Add a passkey",
+        "description": "Stores the passkey the browser created from the options of \u0060POST /users/me/passkeys/options\u0060. The verification token (operation \u0060addPasskey\u0060) is consumed first, so a failed registration needs a new verification. When the user had no passkey yet, the response contains 6 new recovery codes in full; they are never shown in full again. Available on zones only. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060. It is refused with \u0060SC403\u0060 as well in an admin\u0027s \u0022log in as user\u0022 session.",
+        "operationId": "PostUsersMePasskeys",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostUsersMePasskeysRequest"
+              },
+              "examples": {
+                "first-passkey": {
+                  "summary": "The registration response of the browser",
+                  "value": {
+                    "verificationToken": "c2b0a7e4f1d94e7a9a3c",
+                    "name": "MacBook Pro \u00B7 Chrome",
+                    "response": {
+                      "id": "KEbWNCc7NgaYnUyrNeFGX9_3Y-8oJ3KwzjnaiD1d1OQ",
+                      "rawId": "KEbWNCc7NgaYnUyrNeFGX9_3Y-8oJ3KwzjnaiD1d1OQ",
+                      "type": "public-key",
+                      "response": {
+                        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIn0",
+                        "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YQ",
+                        "transports": [
+                          "internal",
+                          "hybrid"
+                        ]
+                      },
+                      "clientExtensionResults": {},
+                      "authenticatorAttachment": "platform"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The new passkey.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMePasskeys200Response"
+                },
+                "examples": {
+                  "first-passkey": {
+                    "summary": "The first passkey of the user",
+                    "value": {
+                      "passkey": {
+                        "id": "42",
+                        "credentialId": "KEbWNCc7NgaYnUyrNeFGX9_3Y-8oJ3KwzjnaiD1d1OQ",
+                        "name": "MacBook Pro \u00B7 Chrome",
+                        "provider": "iCloud Keychain",
+                        "synced": true,
+                        "createdAt": "2026-12-01T10:00:00.000Z",
+                        "lastUsedAt": null
+                      },
+                      "recoveryCodes": [
+                        "3f9a-71c2-0d4e",
+                        "b21c-9e07-5a3f",
+                        "07d1-c4b8-e219",
+                        "5e6f-2a90-b7c3",
+                        "c8a2-4f1d-9036",
+                        "91be-0c7a-d54f"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body is invalid, for example a name longer than 100 characters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMePasskeys400Response"
+                },
+                "examples": {
+                  "long-name": {
+                    "value": {
+                      "message": "Bad Request",
+                      "code": "SC400"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "\u0060IM126\u0060: the verification token is missing, expired or for another operation. \u0060SC403\u0060: the request is not authenticated with a Make web app session, or it is an admin\u0027s \u0022log in as user\u0022 session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMePasskeys403Response"
+                },
+                "examples": {
+                  "no-verification": {
+                    "value": {
+                      "message": "Verify it\u0027s you before this change.",
+                      "code": "IM126"
+                    }
+                  },
+                  "not-a-session": {
+                    "summary": "Called with an API token or an OAuth credential",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "This endpoint is only available in the Make web app."
+                    }
+                  },
+                  "logged-in-as-user": {
+                    "summary": "Called in an admin\u0027s \u0022log in as user\u0022 session",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "Not available while logged in as the user."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "\u0060IM129\u0060: the registration could not be verified (for example a wrong challenge, origin or relying party, or no user verification). Start again with a new verification.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMePasskeys422Response"
+                },
+                "examples": {
+                  "not-verified": {
+                    "value": {
+                      "message": "The passkey couldn\u0027t be verified.",
+                      "code": "IM129"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-internal": true
+      }
+    },
+    "/users/me/passkeys/verification": {
+      "post": {
+        "tags": [
+          "Users / Passkeys"
+        ],
+        "summary": "Verify an MFA change",
+        "description": "Verifies the user before adding, renaming or removing a passkey or enabling or disabling the authenticator app (2FA), and returns a single-use token for that operation, valid for 5 minutes. Use one of the \u0060verificationMethods\u0060 of \u0060GET /users/me/passkeys\u0060; for \u0060passkey\u0060, get the options from \u0060POST /users/me/passkeys/verification/options\u0060 first. When an emailed code is needed (no other factor, removing the last passkey, a recovery code), the first request answers \u0060IM127\u0060 and HQ emails a 6-digit code: send the same verification again with \u0060emailCode\u0060. Available on zones only. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060. It is refused with \u0060SC403\u0060 as well in an admin\u0027s \u0022log in as user\u0022 session.",
+        "operationId": "PostUsersMePasskeysVerification",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequest"
+              },
+              "examples": {
+                "password-then-email-code": {
+                  "summary": "Password and the emailed code (the second request)",
+                  "value": {
+                    "operation": "addPasskey",
+                    "verification": {
+                      "method": "emailCode",
+                      "password": "my-password",
+                      "emailCode": "492817"
+                    }
+                  }
+                },
+                "authenticator-app": {
+                  "summary": "Password and the authenticator app code",
+                  "value": {
+                    "operation": "disableTotp",
+                    "verification": {
+                      "method": "totp",
+                      "password": "my-password",
+                      "tfaCode": "204918"
+                    }
+                  }
+                },
+                "passkey": {
+                  "summary": "An assertion of an existing passkey",
+                  "value": {
+                    "operation": "deletePasskey",
+                    "verification": {
+                      "method": "passkey",
+                      "assertion": {
+                        "id": "KEbWNCc7NgaYnUyrNeFGX9_3Y-8oJ3KwzjnaiD1d1OQ",
+                        "rawId": "KEbWNCc7NgaYnUyrNeFGX9_3Y-8oJ3KwzjnaiD1d1OQ",
+                        "type": "public-key",
+                        "response": {
+                          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0In0",
+                          "authenticatorData": "SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAAAQ",
+                          "signature": "MEUCIQDf0hT5"
+                        },
+                        "clientExtensionResults": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The verification passed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMePasskeysVerification200Response"
+                },
+                "examples": {
+                  "password-then-email-code": {
+                    "value": {
+                      "verificationToken": "c2b0a7e4f1d94e7a9a3c"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body is invalid, for example an unknown method or an extra property.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMePasskeysVerification400Response"
+                },
+                "examples": {
+                  "unknown-method": {
+                    "value": {
+                      "message": "Bad Request",
+                      "code": "SC400"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "\u0060IM127\u0060: HQ has emailed a 6-digit code; repeat the request with \u0060emailCode\u0060. \u0060IM126\u0060: the method is not available for this user; \u0060metadata.methods\u0060 lists the ones that are. \u0060SC403\u0060: the request is not authenticated with a Make web app session, or it is an admin\u0027s \u0022log in as user\u0022 session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMePasskeysVerification403Response"
+                },
+                "examples": {
+                  "email-code-sent": {
+                    "value": {
+                      "message": "We emailed you a verification code.",
+                      "code": "IM127"
+                    }
+                  },
+                  "method-not-available": {
+                    "value": {
+                      "message": "Verify it\u0027s you before this change.",
+                      "code": "IM126",
+                      "metadata": {
+                        "methods": [
+                          "emailCode"
+                        ]
+                      }
+                    }
+                  },
+                  "not-a-session": {
+                    "summary": "Called with an API token or an OAuth credential",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "This endpoint is only available in the Make web app."
+                    }
+                  },
+                  "logged-in-as-user": {
+                    "summary": "Called in an admin\u0027s \u0022log in as user\u0022 session",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "Not available while logged in as the user."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "\u0060IM128\u0060: the emailed code is wrong or expired. \u0060IM129\u0060: the passkey assertion could not be verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMePasskeysVerification422Response"
+                },
+                "examples": {
+                  "wrong-email-code": {
+                    "value": {
+                      "message": "The verification code is invalid or expired.",
+                      "code": "IM128"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-internal": true
+      }
+    },
+    "/users/me/passkeys/verification/options": {
+      "post": {
+        "tags": [
+          "Users / Passkeys"
+        ],
+        "summary": "Get options to verify with a passkey",
+        "description": "Returns WebAuthn authentication options (\u0060PublicKeyCredentialRequestOptionsJSON\u0060) that allow the user\u0027s passkeys. Pass them to the browser (\u0060navigator.credentials.get\u0060, or \u0060startAuthentication\u0060 of \u0060@simplewebauthn/browser\u0060) and send the assertion to \u0060POST /users/me/passkeys/verification\u0060 with method \u0060passkey\u0060. The challenge expires after 5 minutes and works once. Available on zones only. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060. It is refused with \u0060SC403\u0060 as well in an admin\u0027s \u0022log in as user\u0022 session.",
+        "operationId": "PostUsersMePasskeysVerificationOptions",
+        "responses": {
+          "200": {
+            "description": "The authentication options, as HQ created them.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMePasskeysVerificationOptions200ResponseSchema"
+                },
+                "examples": {
+                  "options": {
+                    "value": {
+                      "challenge": "Xb2u5HGM7oGzP0Jr4kAeHw",
+                      "rpId": "www.make.com",
+                      "allowCredentials": [
+                        {
+                          "id": "KEbWNCc7NgaYnUyrNeFGX9_3Y-8oJ3KwzjnaiD1d1OQ",
+                          "type": "public-key"
+                        }
+                      ],
+                      "userVerification": "required",
+                      "timeout": 300000
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "\u0060SC403\u0060: the request is authenticated with an API token or an OAuth credential instead of a Make web app session, or it is an admin\u0027s \u0022log in as user\u0022 session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMePasskeysVerificationOptions403Response"
+                },
+                "examples": {
+                  "not-a-session": {
+                    "summary": "Called with an API token or an OAuth credential",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "This endpoint is only available in the Make web app."
+                    }
+                  },
+                  "logged-in-as-user": {
+                    "summary": "Called in an admin\u0027s \u0022log in as user\u0022 session",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "Not available while logged in as the user."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-internal": true
+      }
+    },
+    "/users/me/passkeys/options": {
+      "post": {
+        "tags": [
+          "Users / Passkeys"
+        ],
+        "summary": "Get options to create a passkey",
+        "description": "Returns WebAuthn registration options (\u0060PublicKeyCredentialCreationOptionsJSON\u0060) for a new passkey of the user. Needs a verification token for the operation \u0060addPasskey\u0060; the token is checked here and consumed by \u0060POST /users/me/passkeys\u0060. Pass the options to the browser (\u0060navigator.credentials.create\u0060, or \u0060startRegistration\u0060 of \u0060@simplewebauthn/browser\u0060). Available on zones only. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060. It is refused with \u0060SC403\u0060 as well in an admin\u0027s \u0022log in as user\u0022 session.",
+        "operationId": "PostUsersMePasskeysOptions",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostUsersMePasskeysOptionsRequest"
+              },
+              "examples": {
+                "options": {
+                  "value": {
+                    "verificationToken": "c2b0a7e4f1d94e7a9a3c"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The registration options, as HQ created them.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMePasskeysOptions200ResponseSchema"
+                },
+                "examples": {
+                  "options": {
+                    "value": {
+                      "challenge": "q9cS2M4hR0ylZb7eGzD1Kw",
+                      "rp": {
+                        "id": "www.make.com",
+                        "name": "Make"
+                      },
+                      "user": {
+                        "id": "b3B0aW9uYWwtdXNlci1oYW5kbGU",
+                        "name": "jane@example.com",
+                        "displayName": "jane@example.com"
+                      },
+                      "pubKeyCredParams": [
+                        {
+                          "type": "public-key",
+                          "alg": -7
+                        }
+                      ],
+                      "excludeCredentials": [],
+                      "authenticatorSelection": {
+                        "residentKey": "required",
+                        "userVerification": "required"
+                      },
+                      "attestation": "none",
+                      "timeout": 300000
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body is invalid, for example without \u0060verificationToken\u0060 or with another property.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMePasskeysOptions400Response"
+                },
+                "examples": {
+                  "missing-token": {
+                    "value": {
+                      "message": "Bad Request",
+                      "code": "SC400"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "\u0060IM126\u0060: the verification token is missing, expired or for another operation. \u0060SC403\u0060: the request is not authenticated with a Make web app session, or it is an admin\u0027s \u0022log in as user\u0022 session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMePasskeysOptions403Response"
+                },
+                "examples": {
+                  "no-verification": {
+                    "value": {
+                      "message": "Verify it\u0027s you before this change.",
+                      "code": "IM126"
+                    }
+                  },
+                  "not-a-session": {
+                    "summary": "Called with an API token or an OAuth credential",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "This endpoint is only available in the Make web app."
+                    }
+                  },
+                  "logged-in-as-user": {
+                    "summary": "Called in an admin\u0027s \u0022log in as user\u0022 session",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "Not available while logged in as the user."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-internal": true
+      }
+    },
+    "/users/me/passkeys/{passkeyId}": {
+      "patch": {
+        "tags": [
+          "Users / Passkeys"
+        ],
+        "summary": "Rename a passkey",
+        "description": "Renames a passkey of the authenticated user. Needs a verification token for the operation \u0060renamePasskey\u0060, which is consumed. Available on zones only. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060. It is refused with \u0060SC403\u0060 as well in an admin\u0027s \u0022log in as user\u0022 session.",
+        "operationId": "PatchUsersMePasskeysByPasskeyId",
+        "parameters": [
+          {
+            "name": "passkeyId",
+            "in": "path",
+            "description": "The ID of the passkey, as returned in \u0060passkeys[].id\u0060 by \u0060GET /users/me/passkeys\u0060.",
+            "required": true,
+            "schema": {
+              "pattern": "^[1-9][0-9]{0,18}$",
+              "type": "string"
+            },
+            "examples": {
+              "passkey": {
+                "value": "42"
+              }
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchUsersMePasskeysByPasskeyIdRequest"
+              },
+              "examples": {
+                "passkey": {
+                  "value": {
+                    "verificationToken": "c2b0a7e4f1d94e7a9a3c",
+                    "name": "Work laptop"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The renamed passkey.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchUsersMePasskeysByPasskeyId200Response"
+                },
+                "examples": {
+                  "passkey": {
+                    "value": {
+                      "passkey": {
+                        "id": "42",
+                        "credentialId": "KEbWNCc7NgaYnUyrNeFGX9_3Y-8oJ3KwzjnaiD1d1OQ",
+                        "name": "Work laptop",
+                        "provider": "iCloud Keychain",
+                        "synced": true,
+                        "createdAt": "2026-12-01T10:00:00.000Z",
+                        "lastUsedAt": "2026-12-02T08:30:00.000Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The passkey ID or the body is invalid, for example an empty name.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchUsersMePasskeysByPasskeyId400Response"
+                },
+                "examples": {
+                  "passkey": {
+                    "value": {
+                      "message": "Bad Request",
+                      "code": "SC400"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "\u0060IM126\u0060: the verification token is missing, expired or for another operation. \u0060SC403\u0060: the request is not authenticated with a Make web app session, or it is an admin\u0027s \u0022log in as user\u0022 session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchUsersMePasskeysByPasskeyId403Response"
+                },
+                "examples": {
+                  "passkey": {
+                    "value": {
+                      "message": "Verify it\u0027s you before this change.",
+                      "code": "IM126"
+                    }
+                  },
+                  "not-a-session": {
+                    "summary": "Called with an API token or an OAuth credential",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "This endpoint is only available in the Make web app."
+                    }
+                  },
+                  "logged-in-as-user": {
+                    "summary": "Called in an admin\u0027s \u0022log in as user\u0022 session",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "Not available while logged in as the user."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The user has no passkey with this ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchUsersMePasskeysByPasskeyId404Response"
+                },
+                "examples": {
+                  "passkey": {
+                    "value": {
+                      "message": "Resource not found",
+                      "code": "SC404"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-internal": true
+      },
+      "delete": {
+        "tags": [
+          "Users / Passkeys"
+        ],
+        "summary": "Remove a passkey",
+        "description": "Removes a passkey of the authenticated user. Needs a verification token for the operation \u0060deletePasskey\u0060, which is consumed; removing the last passkey always needs the emailed code in that verification. The recovery codes are deleted together with the last passkey. Available on zones only. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060. It is refused with \u0060SC403\u0060 as well in an admin\u0027s \u0022log in as user\u0022 session.",
+        "operationId": "DeleteUsersMePasskeysByPasskeyId",
+        "parameters": [
+          {
+            "name": "passkeyId",
+            "in": "path",
+            "description": "The ID of the passkey, as returned in \u0060passkeys[].id\u0060 by \u0060GET /users/me/passkeys\u0060.",
+            "required": true,
+            "schema": {
+              "pattern": "^[1-9][0-9]{0,18}$",
+              "type": "string"
+            },
+            "examples": {
+              "passkey": {
+                "value": "42"
+              }
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteUsersMePasskeysByPasskeyIdRequest"
+              },
+              "examples": {
+                "passkey": {
+                  "value": {
+                    "verificationToken": "c2b0a7e4f1d94e7a9a3c"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The passkey was removed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteUsersMePasskeysByPasskeyId200Response"
+                },
+                "examples": {
+                  "passkey": {
+                    "value": {
+                      "deleted": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The passkey ID or the body is invalid, for example without \u0060verificationToken\u0060.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteUsersMePasskeysByPasskeyId400Response"
+                },
+                "examples": {
+                  "passkey": {
+                    "value": {
+                      "message": "Bad Request",
+                      "code": "SC400"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "\u0060IM126\u0060: the verification token is missing, expired or for another operation. \u0060SC403\u0060: the request is not authenticated with a Make web app session, or it is an admin\u0027s \u0022log in as user\u0022 session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteUsersMePasskeysByPasskeyId403Response"
+                },
+                "examples": {
+                  "passkey": {
+                    "value": {
+                      "message": "Verify it\u0027s you before this change.",
+                      "code": "IM126"
+                    }
+                  },
+                  "not-a-session": {
+                    "summary": "Called with an API token or an OAuth credential",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "This endpoint is only available in the Make web app."
+                    }
+                  },
+                  "logged-in-as-user": {
+                    "summary": "Called in an admin\u0027s \u0022log in as user\u0022 session",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "Not available while logged in as the user."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The user has no passkey with this ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteUsersMePasskeysByPasskeyId404Response"
+                },
+                "examples": {
+                  "passkey": {
+                    "value": {
+                      "message": "Resource not found",
+                      "code": "SC404"
                     }
                   }
                 }
@@ -109406,6 +110592,689 @@
           }
         }
       },
+      "PostUsersMe2FaRequest": {
+        "required": [
+          "tfaCode",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "tfaCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The current code from the authenticator app."
+          },
+          "password": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "verificationToken": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The single-use token returned by \u0060POST /users/me/passkeys/verification\u0060 for this operation. It expires after 5 minutes."
+          }
+        }
+      },
+      "PostUsersMe2Fa200Response": {
+        "required": [
+          "tfaEnabled",
+          "oneTimePasswords"
+        ],
+        "type": "object",
+        "properties": {
+          "tfaEnabled": {
+            "$ref": "#/components/schemas/PostUsersMe2Fa200ResponseTfaEnabled"
+          },
+          "oneTimePasswords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The recovery codes, shown only once."
+          }
+        }
+      },
+      "PostUsersMe2Fa400Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PostUsersMe2Fa400ResponseMetadata"
+          }
+        }
+      },
+      "PostUsersMe2Fa401Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PostUsersMe2Fa401ResponseMetadata"
+          }
+        }
+      },
+      "PostUsersMe2Fa403Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PostUsersMe2Fa403ResponseMetadata"
+          }
+        }
+      },
+      "PostUsersMe2Fa422Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PostUsersMe2Fa422ResponseMetadata"
+          }
+        }
+      },
+      "DeleteUsersMe2FaRequest": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": "string"
+          },
+          "tfaCode": {
+            "type": "string",
+            "description": "The current code from the authenticator app, or a recovery code."
+          },
+          "verificationToken": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The single-use token returned by \u0060POST /users/me/passkeys/verification\u0060 for this operation. It expires after 5 minutes."
+          }
+        }
+      },
+      "DeleteUsersMe2Fa200Response": {
+        "required": [
+          "tfaEnabled"
+        ],
+        "type": "object",
+        "properties": {
+          "tfaEnabled": {
+            "$ref": "#/components/schemas/DeleteUsersMe2Fa200ResponseTfaEnabled"
+          }
+        }
+      },
+      "DeleteUsersMe2Fa400Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/DeleteUsersMe2Fa400ResponseMetadata"
+          }
+        }
+      },
+      "DeleteUsersMe2Fa401Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/DeleteUsersMe2Fa401ResponseMetadata"
+          }
+        }
+      },
+      "DeleteUsersMe2Fa403Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/DeleteUsersMe2Fa403ResponseMetadata"
+          }
+        }
+      },
+      "DeleteUsersMe2Fa422Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/DeleteUsersMe2Fa422ResponseMetadata"
+          }
+        }
+      },
+      "DeleteUsersMe2Fa429Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/DeleteUsersMe2Fa429ResponseMetadata"
+          }
+        }
+      },
+      "GetUsersMePasskeys200Response": {
+        "required": [
+          "enabled",
+          "passkeys",
+          "verificationMethods",
+          "recoveryCodes",
+          "canAddPasskey",
+          "rpId"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "passkeys": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetUsersMePasskeys200ResponsePasskeysItem"
+            }
+          },
+          "verificationMethods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetUsersMePasskeys200ResponseVerificationMethodsItem"
+            }
+          },
+          "recoveryCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The remaining recovery codes, masked."
+          },
+          "canAddPasskey": {
+            "type": "boolean"
+          },
+          "rpId": {
+            "type": "string",
+            "description": "The WebAuthn relying party ID of the passkeys (for example \u0060www.make.com\u0060), for \u0060PublicKeyCredential.signalUnknownCredential\u0060 after a removal.",
+            "nullable": true
+          }
+        }
+      },
+      "GetUsersMePasskeys403Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/GetUsersMePasskeys403ResponseMetadata"
+          }
+        }
+      },
+      "PostUsersMePasskeysRequest": {
+        "required": [
+          "verificationToken",
+          "name",
+          "response"
+        ],
+        "type": "object",
+        "properties": {
+          "verificationToken": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The single-use token returned by \u0060POST /users/me/passkeys/verification\u0060 for this operation. It expires after 5 minutes."
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the passkey shown in the user\u0027s profile, for example the device and the browser."
+          },
+          "response": {
+            "$ref": "#/components/schemas/PostUsersMePasskeysRequestResponse"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostUsersMePasskeys200Response": {
+        "required": [
+          "passkey",
+          "recoveryCodes"
+        ],
+        "type": "object",
+        "properties": {
+          "passkey": {
+            "$ref": "#/components/schemas/PostUsersMePasskeys200ResponsePasskey"
+          },
+          "recoveryCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The new recovery codes in full when the user had no passkey before, otherwise \u0060null\u0060.",
+            "nullable": true
+          }
+        }
+      },
+      "PostUsersMePasskeys400Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PostUsersMePasskeys400ResponseMetadata"
+          }
+        }
+      },
+      "PostUsersMePasskeys403Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PostUsersMePasskeys403ResponseMetadata"
+          }
+        }
+      },
+      "PostUsersMePasskeys422Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PostUsersMePasskeys422ResponseMetadata"
+          }
+        }
+      },
+      "PostUsersMePasskeysVerificationRequest": {
+        "required": [
+          "operation",
+          "verification"
+        ],
+        "type": "object",
+        "properties": {
+          "operation": {
+            "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestOperation"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerification"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostUsersMePasskeysVerification200Response": {
+        "required": [
+          "verificationToken"
+        ],
+        "type": "object",
+        "properties": {
+          "verificationToken": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The single-use token returned by \u0060POST /users/me/passkeys/verification\u0060 for this operation. It expires after 5 minutes."
+          }
+        }
+      },
+      "PostUsersMePasskeysVerification400Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PostUsersMePasskeysVerification400ResponseMetadata"
+          }
+        }
+      },
+      "PostUsersMePasskeysVerification403Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PostUsersMePasskeysVerification403ResponseMetadata"
+          }
+        }
+      },
+      "PostUsersMePasskeysVerification422Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PostUsersMePasskeysVerification422ResponseMetadata"
+          }
+        }
+      },
+      "PostUsersMePasskeysVerificationOptions403Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PostUsersMePasskeysVerificationOptions403ResponseMetadata"
+          }
+        }
+      },
+      "PostUsersMePasskeysOptionsRequest": {
+        "required": [
+          "verificationToken"
+        ],
+        "type": "object",
+        "properties": {
+          "verificationToken": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The single-use token returned by \u0060POST /users/me/passkeys/verification\u0060 for this operation. It expires after 5 minutes."
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostUsersMePasskeysOptions400Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PostUsersMePasskeysOptions400ResponseMetadata"
+          }
+        }
+      },
+      "PostUsersMePasskeysOptions403Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PostUsersMePasskeysOptions403ResponseMetadata"
+          }
+        }
+      },
+      "PatchUsersMePasskeysByPasskeyIdRequest": {
+        "required": [
+          "verificationToken",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "verificationToken": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The single-use token returned by \u0060POST /users/me/passkeys/verification\u0060 for this operation. It expires after 5 minutes."
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the passkey shown in the user\u0027s profile, for example the device and the browser."
+          }
+        },
+        "additionalProperties": false
+      },
+      "PatchUsersMePasskeysByPasskeyId200Response": {
+        "required": [
+          "passkey"
+        ],
+        "type": "object",
+        "properties": {
+          "passkey": {
+            "$ref": "#/components/schemas/PatchUsersMePasskeysByPasskeyId200ResponsePasskey"
+          }
+        }
+      },
+      "PatchUsersMePasskeysByPasskeyId400Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PatchUsersMePasskeysByPasskeyId400ResponseMetadata"
+          }
+        }
+      },
+      "PatchUsersMePasskeysByPasskeyId403Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PatchUsersMePasskeysByPasskeyId403ResponseMetadata"
+          }
+        }
+      },
+      "PatchUsersMePasskeysByPasskeyId404Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PatchUsersMePasskeysByPasskeyId404ResponseMetadata"
+          }
+        }
+      },
+      "DeleteUsersMePasskeysByPasskeyIdRequest": {
+        "required": [
+          "verificationToken"
+        ],
+        "type": "object",
+        "properties": {
+          "verificationToken": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The single-use token returned by \u0060POST /users/me/passkeys/verification\u0060 for this operation. It expires after 5 minutes."
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeleteUsersMePasskeysByPasskeyId200Response": {
+        "required": [
+          "deleted"
+        ],
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "$ref": "#/components/schemas/DeleteUsersMePasskeysByPasskeyId200ResponseDeleted"
+          }
+        }
+      },
+      "DeleteUsersMePasskeysByPasskeyId400Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/DeleteUsersMePasskeysByPasskeyId400ResponseMetadata"
+          }
+        }
+      },
+      "DeleteUsersMePasskeysByPasskeyId403Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/DeleteUsersMePasskeysByPasskeyId403ResponseMetadata"
+          }
+        }
+      },
+      "DeleteUsersMePasskeysByPasskeyId404Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/DeleteUsersMePasskeysByPasskeyId404ResponseMetadata"
+          }
+        }
+      },
       "GetUsersByUserIdUserTeamRoles200Response": {
         "type": "object",
         "properties": {
@@ -112007,6 +113876,12 @@
           "$ref": "#/components/schemas/PatchUsersMePreferencesRequestRequestBodyAdditionalProperties"
         },
         "description": "\u0060{ [namespace]: value | null }\u0060. Each non-\u0060null\u0060 value must match the namespace\u0027s schema.\n"
+      },
+      "PostUsersMePasskeysVerificationOptions200ResponseSchema": {
+        "type": "object"
+      },
+      "PostUsersMePasskeysOptions200ResponseSchema": {
+        "type": "object"
       },
       "PutAdminSdkAppReviewCategoriesRequestItemSubcategoriesItem": {
         "oneOf": [
@@ -115330,6 +117205,53 @@
           {
             "$ref": "#/components/schemas/GetTeamsByTeamIdVariablesByVariableNameHistory200ResponseTeamVariableHistoryItemOneOf2"
           }
+        ]
+      },
+      "PostUsersMePasskeysVerificationRequestVerification": {
+        "description": "One of the methods listed in \u0060verificationMethods\u0060 of \u0060GET /users/me/passkeys\u0060. When HQ answers \u0060IM127\u0060, it has emailed the user a 6-digit code: send the same verification again with \u0060emailCode\u0060.",
+        "discriminator": {
+          "propertyName": "method",
+          "mapping": {
+            "passkey": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationPasskeyVariant",
+            "totp": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationTotpVariant",
+            "recoveryCode": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationRecoveryCodeVariant",
+            "emailCode": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationEmailCodeVariant"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationPasskey"
+            },
+            {
+              "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationTotp"
+            },
+            {
+              "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationRecoveryCode"
+            },
+            {
+              "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationEmailCode"
+            }
+          ],
+          "description": "One of the methods listed in \u0060verificationMethods\u0060 of \u0060GET /users/me/passkeys\u0060. When HQ answers \u0060IM127\u0060, it has emailed the user a 6-digit code: send the same verification again with \u0060emailCode\u0060.",
+          "discriminator": {
+            "propertyName": "method",
+            "mapping": {
+              "passkey": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationPasskey",
+              "totp": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationTotp",
+              "recoveryCode": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationRecoveryCode",
+              "emailCode": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationEmailCode"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "method"
         ]
       },
       "CreateEventSubscriptionRequestEvents": {
@@ -137943,7 +139865,7 @@
         "properties": {
           "token": {
             "type": "string",
-            "description": "The API token. Only the response of the create call contains the full value. Every other response (list and update) returns the masked UUID form instead: the first 8 hexadecimal characters followed by asterisks, for example \u00602b58802d-****-****-****-************\u0060. They are the 8 characters after \u0060mku_\u0060 in the created token."
+            "description": "The API token. Only the response of the create call contains the full value. Every other response (list and update) returns it masked: the \u0060mku_\u0060 prefix, the first 8 hexadecimal characters of the token, then 30 asterisks, for example \u0060mku_2b58802d******************************\u0060. The 8 characters are the first ones after \u0060mku_\u0060 in the created token."
           },
           "scope": {
             "type": "array",
@@ -137981,7 +139903,7 @@
         "properties": {
           "token": {
             "type": "string",
-            "description": "The API token. Only the response of the create call contains the full value. Every other response (list and update) returns the masked UUID form instead: the first 8 hexadecimal characters followed by asterisks, for example \u00602b58802d-****-****-****-************\u0060. They are the 8 characters after \u0060mku_\u0060 in the created token.",
+            "description": "The API token. Only the response of the create call contains the full value. Every other response (list and update) returns it masked: the \u0060mku_\u0060 prefix, the first 8 hexadecimal characters of the token, then 30 asterisks, for example \u0060mku_2b58802d******************************\u0060. The 8 characters are the first ones after \u0060mku_\u0060 in the created token.",
             "example": "mku_2b58802dd95a4715acd5b65acaaef4701nJqvq"
           },
           "scope": {
@@ -138047,7 +139969,7 @@
         "properties": {
           "token": {
             "type": "string",
-            "description": "The API token. Only the response of the create call contains the full value. Every other response (list and update) returns the masked UUID form instead: the first 8 hexadecimal characters followed by asterisks, for example \u00602b58802d-****-****-****-************\u0060. They are the 8 characters after \u0060mku_\u0060 in the created token."
+            "description": "The API token. Only the response of the create call contains the full value. Every other response (list and update) returns it masked: the \u0060mku_\u0060 prefix, the first 8 hexadecimal characters of the token, then 30 asterisks, for example \u0060mku_2b58802d******************************\u0060. The 8 characters are the first ones after \u0060mku_\u0060 in the created token."
           },
           "scope": {
             "type": "array",
@@ -138076,6 +139998,469 @@
             "nullable": true
           }
         }
+      },
+      "PostUsersMe2Fa400ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostUsersMe2Fa400ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PostUsersMe2Fa401ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostUsersMe2Fa401ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PostUsersMe2Fa403ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostUsersMe2Fa403ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PostUsersMe2Fa422ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostUsersMe2Fa422ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "DeleteUsersMe2Fa400ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeleteUsersMe2Fa400ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "DeleteUsersMe2Fa401ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeleteUsersMe2Fa401ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "DeleteUsersMe2Fa403ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeleteUsersMe2Fa403ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "DeleteUsersMe2Fa422ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeleteUsersMe2Fa422ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "DeleteUsersMe2Fa429ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeleteUsersMe2Fa429ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "GetUsersMePasskeys200ResponsePasskeysItem": {
+        "required": [
+          "id",
+          "credentialId",
+          "name",
+          "provider",
+          "synced",
+          "createdAt",
+          "lastUsedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the passkey."
+          },
+          "credentialId": {
+            "type": "string",
+            "description": "The credential ID, base64url-encoded. The web app passes it to \u0060PublicKeyCredential.signalUnknownCredential\u0060 after a removal."
+          },
+          "name": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string",
+            "description": "The passkey provider (for example \u0060iCloud Keychain\u0060), when HQ knows the authenticator.",
+            "nullable": true
+          },
+          "synced": {
+            "type": "boolean",
+            "description": "Whether the passkey is synced across the user\u0027s devices."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastUsedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "GetUsersMePasskeys403ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetUsersMePasskeys403ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PostUsersMePasskeysRequestResponse": {
+        "required": [
+          "id",
+          "rawId",
+          "type",
+          "response",
+          "clientExtensionResults"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The credential ID, base64url-encoded."
+          },
+          "rawId": {
+            "type": "string",
+            "description": "The credential ID, base64url-encoded."
+          },
+          "type": {
+            "$ref": "#/components/schemas/PublicKeyType"
+          },
+          "response": {
+            "$ref": "#/components/schemas/PostUsersMePasskeysRequestResponseResponse"
+          },
+          "clientExtensionResults": {
+            "$ref": "#/components/schemas/PostUsersMePasskeysRequestResponseClientExtensionResults"
+          },
+          "authenticatorAttachment": {
+            "type": "string",
+            "description": "\u0060platform\u0060 or \u0060cross-platform\u0060."
+          }
+        },
+        "description": "The \u0060PublicKeyCredential\u0060 the browser returned, serialized to JSON (for example by \u0060@simplewebauthn/browser\u0060). HQ validates its content."
+      },
+      "PostUsersMePasskeys200ResponsePasskey": {
+        "required": [
+          "id",
+          "credentialId",
+          "name",
+          "provider",
+          "synced",
+          "createdAt",
+          "lastUsedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the passkey."
+          },
+          "credentialId": {
+            "type": "string",
+            "description": "The credential ID, base64url-encoded. The web app passes it to \u0060PublicKeyCredential.signalUnknownCredential\u0060 after a removal."
+          },
+          "name": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string",
+            "description": "The passkey provider (for example \u0060iCloud Keychain\u0060), when HQ knows the authenticator.",
+            "nullable": true
+          },
+          "synced": {
+            "type": "boolean",
+            "description": "Whether the passkey is synced across the user\u0027s devices."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastUsedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "PostUsersMePasskeys400ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostUsersMePasskeys400ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PostUsersMePasskeys403ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostUsersMePasskeys403ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PostUsersMePasskeys422ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostUsersMePasskeys422ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PostUsersMePasskeysVerification400ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostUsersMePasskeysVerification400ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PostUsersMePasskeysVerification403ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostUsersMePasskeysVerification403ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PostUsersMePasskeysVerification422ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostUsersMePasskeysVerification422ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PostUsersMePasskeysVerificationOptions403ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostUsersMePasskeysVerificationOptions403ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PostUsersMePasskeysOptions400ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostUsersMePasskeysOptions400ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PostUsersMePasskeysOptions403ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostUsersMePasskeysOptions403ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PatchUsersMePasskeysByPasskeyId200ResponsePasskey": {
+        "required": [
+          "id",
+          "credentialId",
+          "name",
+          "provider",
+          "synced",
+          "createdAt",
+          "lastUsedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the passkey."
+          },
+          "credentialId": {
+            "type": "string",
+            "description": "The credential ID, base64url-encoded. The web app passes it to \u0060PublicKeyCredential.signalUnknownCredential\u0060 after a removal."
+          },
+          "name": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string",
+            "description": "The passkey provider (for example \u0060iCloud Keychain\u0060), when HQ knows the authenticator.",
+            "nullable": true
+          },
+          "synced": {
+            "type": "boolean",
+            "description": "Whether the passkey is synced across the user\u0027s devices."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastUsedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "PatchUsersMePasskeysByPasskeyId400ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchUsersMePasskeysByPasskeyId400ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PatchUsersMePasskeysByPasskeyId403ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchUsersMePasskeysByPasskeyId403ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "PatchUsersMePasskeysByPasskeyId404ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchUsersMePasskeysByPasskeyId404ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "DeleteUsersMePasskeysByPasskeyId400ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeleteUsersMePasskeysByPasskeyId400ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "DeleteUsersMePasskeysByPasskeyId403ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeleteUsersMePasskeysByPasskeyId403ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
+      },
+      "DeleteUsersMePasskeysByPasskeyId404ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeleteUsersMePasskeysByPasskeyId404ResponseMetadataMethodsItem"
+            }
+          }
+        },
+        "description": "For \u0060IM126\u0060, \u0060methods\u0060 lists the verification methods the user can use."
       },
       "GetUsersByUserIdUserTeamRoles200ResponseUserTeamRolesItem": {
         "type": "object",
@@ -140041,6 +142426,40 @@
             "type": "integer"
           }
         }
+      },
+      "PostUsersMePasskeysVerificationRequestVerificationPasskeyAssertion": {
+        "required": [
+          "id",
+          "rawId",
+          "type",
+          "response",
+          "clientExtensionResults"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The credential ID, base64url-encoded."
+          },
+          "rawId": {
+            "type": "string",
+            "description": "The credential ID, base64url-encoded."
+          },
+          "type": {
+            "$ref": "#/components/schemas/PublicKeyType"
+          },
+          "response": {
+            "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationPasskeyAssertionResponse"
+          },
+          "clientExtensionResults": {
+            "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationPasskeyAssertionClientExtensionResults"
+          },
+          "authenticatorAttachment": {
+            "type": "string",
+            "description": "\u0060platform\u0060 or \u0060cross-platform\u0060."
+          }
+        },
+        "description": "The \u0060PublicKeyCredential\u0060 the browser returned, serialized to JSON (for example by \u0060@simplewebauthn/browser\u0060). HQ validates its content."
       },
       "PostAiAgentsV1AgentsRequestOutputParserFormatOneOf2SchemaItemSpecOneOf2Item": {
         "type": "object",
@@ -149101,6 +151520,13 @@
         "description": "The user\u0027s personal private space in the organization. Only returned when explicitly requested via cols[]=privateSpace with organizationId on a public instance.",
         "nullable": true
       },
+      "PostUsersMePasskeysRequestResponseResponse": {
+        "type": "object",
+        "description": "The authenticator response (attestation for a registration, assertion for a verification)."
+      },
+      "PostUsersMePasskeysRequestResponseClientExtensionResults": {
+        "type": "object"
+      },
       "PostUsersCustomRoles200ResponseRolePermissionsItem": {
         "type": "object",
         "properties": {
@@ -149847,6 +152273,13 @@
             "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionIdP200ResponseBundlesAdditionalPropertiesItemOneOf2AgentAgentStepsItemTokens"
           }
         }
+      },
+      "PostUsersMePasskeysVerificationRequestVerificationPasskeyAssertionResponse": {
+        "type": "object",
+        "description": "The authenticator response (attestation for a registration, assertion for a verification)."
+      },
+      "PostUsersMePasskeysVerificationRequestVerificationPasskeyAssertionClientExtensionResults": {
+        "type": "object"
       },
       "GetAdminFunctionsV2Trash200ResponseFunctionsItemLatestVersionInputSchema": {
         "maxProperties": 64,
@@ -162158,6 +164591,92 @@
           ]
         }
       },
+      "PostUsersMe2Fa200ResponseTfaEnabled": {
+        "enum": [
+          true
+        ],
+        "type": "boolean"
+      },
+      "DeleteUsersMe2Fa200ResponseTfaEnabled": {
+        "enum": [
+          false
+        ],
+        "type": "boolean"
+      },
+      "GetUsersMePasskeys200ResponseVerificationMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetUsersMePasskeys200ResponseVerificationMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PostUsersMePasskeysVerificationRequestOperation": {
+        "enum": [
+          "addPasskey",
+          "renamePasskey",
+          "deletePasskey",
+          "enableTotp",
+          "disableTotp"
+        ],
+        "type": "string",
+        "description": "The change the verification is for. A token works only for its operation.",
+        "x-ms-enum": {
+          "name": "PostUsersMePasskeysVerificationRequestOperation",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "addPasskey",
+              "name": "AddPasskey"
+            },
+            {
+              "value": "renamePasskey",
+              "name": "RenamePasskey"
+            },
+            {
+              "value": "deletePasskey",
+              "name": "DeletePasskey"
+            },
+            {
+              "value": "enableTotp",
+              "name": "EnableTotp"
+            },
+            {
+              "value": "disableTotp",
+              "name": "DisableTotp"
+            }
+          ]
+        }
+      },
+      "DeleteUsersMePasskeysByPasskeyId200ResponseDeleted": {
+        "enum": [
+          true
+        ],
+        "type": "boolean"
+      },
       "PostUsersCustomRolesRequestCategory": {
         "enum": [
           "organization",
@@ -163750,6 +166269,70 @@
             {
               "value": "paid",
               "name": "Paid"
+            }
+          ]
+        }
+      },
+      "PasskeyMethod": {
+        "enum": [
+          "passkey"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PasskeyMethod",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            }
+          ]
+        }
+      },
+      "TotpMethod": {
+        "enum": [
+          "totp"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "TotpMethod",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "totp",
+              "name": "Totp"
+            }
+          ]
+        }
+      },
+      "RecoveryCodeMethod": {
+        "enum": [
+          "recoveryCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "RecoveryCodeMethod",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            }
+          ]
+        }
+      },
+      "EmailCodeMethod": {
+        "enum": [
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "EmailCodeMethod",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
             }
           ]
         }
@@ -170152,6 +172735,797 @@
           1
         ],
         "type": "number"
+      },
+      "PostUsersMe2Fa400ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostUsersMe2Fa400ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PostUsersMe2Fa401ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostUsersMe2Fa401ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PostUsersMe2Fa403ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostUsersMe2Fa403ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PostUsersMe2Fa422ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostUsersMe2Fa422ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "DeleteUsersMe2Fa400ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DeleteUsersMe2Fa400ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "DeleteUsersMe2Fa401ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DeleteUsersMe2Fa401ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "DeleteUsersMe2Fa403ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DeleteUsersMe2Fa403ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "DeleteUsersMe2Fa422ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DeleteUsersMe2Fa422ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "DeleteUsersMe2Fa429ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DeleteUsersMe2Fa429ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "GetUsersMePasskeys403ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetUsersMePasskeys403ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PublicKeyType": {
+        "enum": [
+          "public-key"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PublicKeyType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "public-key",
+              "name": "PublicKey"
+            }
+          ]
+        }
+      },
+      "PostUsersMePasskeys400ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostUsersMePasskeys400ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PostUsersMePasskeys403ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostUsersMePasskeys403ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PostUsersMePasskeys422ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostUsersMePasskeys422ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PostUsersMePasskeysVerification400ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostUsersMePasskeysVerification400ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PostUsersMePasskeysVerification403ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostUsersMePasskeysVerification403ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PostUsersMePasskeysVerification422ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostUsersMePasskeysVerification422ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PostUsersMePasskeysVerificationOptions403ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostUsersMePasskeysVerificationOptions403ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PostUsersMePasskeysOptions400ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostUsersMePasskeysOptions400ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PostUsersMePasskeysOptions403ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostUsersMePasskeysOptions403ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PatchUsersMePasskeysByPasskeyId400ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PatchUsersMePasskeysByPasskeyId400ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PatchUsersMePasskeysByPasskeyId403ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PatchUsersMePasskeysByPasskeyId403ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "PatchUsersMePasskeysByPasskeyId404ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PatchUsersMePasskeysByPasskeyId404ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "DeleteUsersMePasskeysByPasskeyId400ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DeleteUsersMePasskeysByPasskeyId400ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "DeleteUsersMePasskeysByPasskeyId403ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DeleteUsersMePasskeysByPasskeyId403ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
+      },
+      "DeleteUsersMePasskeysByPasskeyId404ResponseMetadataMethodsItem": {
+        "enum": [
+          "passkey",
+          "totp",
+          "recoveryCode",
+          "emailCode"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DeleteUsersMePasskeysByPasskeyId404ResponseMetadataMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recoveryCode",
+              "name": "RecoveryCode"
+            },
+            {
+              "value": "emailCode",
+              "name": "EmailCode"
+            }
+          ]
+        }
       },
       "GetUsersByPermission200ResponseUsersItemInvitationStatus": {
         "enum": [
@@ -185999,6 +189373,132 @@
           }
         ]
       },
+      "PostUsersMePasskeysVerificationRequestVerificationPasskeyVariant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerification"
+          },
+          {
+            "title": "passkey",
+            "required": [
+              "method",
+              "assertion"
+            ],
+            "type": "object",
+            "properties": {
+              "method": {
+                "$ref": "#/components/schemas/PasskeyMethod"
+              },
+              "assertion": {
+                "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationPasskeyAssertion"
+              },
+              "emailCode": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "PostUsersMePasskeysVerificationRequestVerificationTotpVariant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerification"
+          },
+          {
+            "title": "totp",
+            "required": [
+              "method",
+              "password",
+              "tfaCode"
+            ],
+            "type": "object",
+            "properties": {
+              "method": {
+                "$ref": "#/components/schemas/TotpMethod"
+              },
+              "password": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "tfaCode": {
+                "minLength": 1,
+                "type": "string",
+                "description": "The current code from the authenticator app."
+              },
+              "emailCode": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "PostUsersMePasskeysVerificationRequestVerificationRecoveryCodeVariant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerification"
+          },
+          {
+            "title": "recoveryCode",
+            "required": [
+              "method",
+              "recoveryCode"
+            ],
+            "type": "object",
+            "properties": {
+              "method": {
+                "$ref": "#/components/schemas/RecoveryCodeMethod"
+              },
+              "password": {
+                "minLength": 1,
+                "type": "string",
+                "description": "Required when the account has a password."
+              },
+              "recoveryCode": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "emailCode": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "PostUsersMePasskeysVerificationRequestVerificationEmailCodeVariant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerification"
+          },
+          {
+            "title": "emailCode",
+            "required": [
+              "method"
+            ],
+            "type": "object",
+            "properties": {
+              "method": {
+                "$ref": "#/components/schemas/EmailCodeMethod"
+              },
+              "password": {
+                "minLength": 1,
+                "type": "string",
+                "description": "Required when the account has a password."
+              },
+              "emailCode": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
       "CreateEventSubscriptionRequestEventsOneOf1Variant": {
         "allOf": [
           {
@@ -187239,7 +190739,7 @@
       "properties": {
         "token": {
           "type": "string",
-          "description": "The API token. Only the response of the create call contains the full value. Every other response (list and update) returns the masked UUID form instead: the first 8 hexadecimal characters followed by asterisks, for example \u00602b58802d-****-****-****-************\u0060. They are the 8 characters after \u0060mku_\u0060 in the created token."
+          "description": "The API token. Only the response of the create call contains the full value. Every other response (list and update) returns it masked: the \u0060mku_\u0060 prefix, the first 8 hexadecimal characters of the token, then 30 asterisks, for example \u0060mku_2b58802d******************************\u0060. The 8 characters are the first ones after \u0060mku_\u0060 in the created token."
         },
         "scope": {
           "type": "array",
@@ -208088,6 +211588,12 @@
       },
       "description": "\u0060{ [namespace]: value | null }\u0060. Each non-\u0060null\u0060 value must match the namespace\u0027s schema.\n"
     },
+    "PostUsersMePasskeysVerificationOptions200Response": {
+      "type": "object"
+    },
+    "PostUsersMePasskeysOptions200Response": {
+      "type": "object"
+    },
     "ExamplePayload": {
       "type": "object",
       "description": "Placeholder schema for path example refs"
@@ -213275,6 +216781,104 @@
       },
       "additionalProperties": false,
       "description": "The new review form. Every field is optional \u2014 any partial state is a valid auto-save; completeness is enforced by the client before submitting, not by the server. Link formats are checked when submitting: documentation links must be \u0060http(s)\u0060 URLs and scenario links must point at a scenario of this zone (\u0060https://\u003Czone web domain\u003E/\u003CteamId\u003E/scenarios/\u003CscenarioId\u003E/edit\u0060)."
+    },
+    "PostUsersMePasskeysVerificationRequestVerificationPasskey": {
+      "title": "passkey",
+      "required": [
+        "method",
+        "assertion"
+      ],
+      "type": "object",
+      "properties": {
+        "method": {
+          "$ref": "#/components/schemas/PasskeyMethod"
+        },
+        "assertion": {
+          "$ref": "#/components/schemas/PostUsersMePasskeysVerificationRequestVerificationPasskeyAssertion"
+        },
+        "emailCode": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PostUsersMePasskeysVerificationRequestVerificationTotp": {
+      "title": "totp",
+      "required": [
+        "method",
+        "password",
+        "tfaCode"
+      ],
+      "type": "object",
+      "properties": {
+        "method": {
+          "$ref": "#/components/schemas/TotpMethod"
+        },
+        "password": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "tfaCode": {
+          "minLength": 1,
+          "type": "string",
+          "description": "The current code from the authenticator app."
+        },
+        "emailCode": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PostUsersMePasskeysVerificationRequestVerificationRecoveryCode": {
+      "title": "recoveryCode",
+      "required": [
+        "method",
+        "recoveryCode"
+      ],
+      "type": "object",
+      "properties": {
+        "method": {
+          "$ref": "#/components/schemas/RecoveryCodeMethod"
+        },
+        "password": {
+          "minLength": 1,
+          "type": "string",
+          "description": "Required when the account has a password."
+        },
+        "recoveryCode": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "emailCode": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PostUsersMePasskeysVerificationRequestVerificationEmailCode": {
+      "title": "emailCode",
+      "required": [
+        "method"
+      ],
+      "type": "object",
+      "properties": {
+        "method": {
+          "$ref": "#/components/schemas/EmailCodeMethod"
+        },
+        "password": {
+          "minLength": 1,
+          "type": "string",
+          "description": "Required when the account has a password."
+        },
+        "emailCode": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     },
     "CreateEventSubscriptionRequestEventsOneOf1": {
       "required": [

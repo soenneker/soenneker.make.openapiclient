@@ -303,7 +303,7 @@ namespace Soenneker.Make.OpenApiClient.Scenarios
             [QueryParameter("search")]
             public string Search { get; set; }
 #endif
-            /// <summary>Returns scenarios that have all of the given system labels. `parent` — has at least one sub-scenario;`child` — is a sub-scenario of another scenario; `bridge` — is both a parent and a child (equal to`parent` and `child` together); `shared` — has an enabled public share link; `unsaved` — theauthenticated user has unsaved changes from the scenario builder (the same as `unsaved=true`, includingthe `unsaved: true` in the response when it is applied). Several values combine with AND, and thefilter composes with `labelIds[]` and every other filter using AND. `isParent=false` and `isChild=false`do not cancel a system label, because `false` is ignored. Ignored when `deleted` is set to `true`.`parent`, `child`, `bridge` and `shared` are also ignored when the labels feature is not enabled, and`unsaved` when scenario recovery is not enabled. An unknown value is still rejected with a 400 in allthese cases.</summary>
+            /// <summary>Returns scenarios that have all of the given system labels. `parent` — has at least one sub-scenario;`child` — is a sub-scenario of another scenario; `bridge` — is both a parent and a child (equal to`parent` and `child` together); `shared` — has an enabled public share link; `unsaved` — theauthenticated user has unsaved changes from the scenario builder (the same as `unsaved=true`, includingthe `unsaved: true` in the response when it is applied). Several values combine with AND, and thefilter composes with `labelIds[]` and every other filter using AND. `isParent=false` and `isChild=false`do not cancel a system label, because `false` is ignored. Ignored when `deleted` is set to `true`.`parent`, `child`, `bridge` and `shared` are also ignored when the labels feature is not enabled. Anunknown value is still rejected with a 400 in all these cases.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("systemLabels%5B%5D")]
@@ -319,7 +319,7 @@ namespace Soenneker.Make.OpenApiClient.Scenarios
             /// <summary>Limits the type of scenarios to be retrieved.</summary>
             [QueryParameter("type")]
             public global::Soenneker.Make.OpenApiClient.Models.GetScenariosTypeParameter? Type { get; set; }
-            /// <summary>Set this parameter to `true` to return only scenarios for which the authenticated user has arecovery snapshot — unsaved changes from the scenario builder that were not yet saved.Composes with other filters (e.g. `id[]`, `folderId`) using AND. Like the default listing, it returnsscenarios only unless `type` is set to `tool`. When the filter is applied, the response contains`unsaved: true`. Ignored when `deleted` is set to `true` or when scenario recovery is not enabled.</summary>
+            /// <summary>Set this parameter to `true` to return only scenarios for which the authenticated user has arecovery snapshot — unsaved changes from the scenario builder that were not yet saved.Composes with other filters (e.g. `id[]`, `folderId`) using AND. Like the default listing, it returnsscenarios only unless `type` is set to `tool`. When the filter is applied, the response contains`unsaved: true`. Ignored when `deleted` is set to `true`.</summary>
             [QueryParameter("unsaved")]
             public bool? Unsaved { get; set; }
             /// <summary>Filters scenarios by the name of the user who last updated them.</summary>

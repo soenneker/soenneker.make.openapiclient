@@ -47,7 +47,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Me.ApiTokens
         {
         }
         /// <summary>
-        /// Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for their first 8 characters. `organizationId` shows the organization a token is scoped to, or `null` for a token that works in every organization of the user. `expiresAt` shows when a token stops working, or `null` for a token that never expires. Requires the `api-tokens:read` scope. Called with an API token or OAuth credential scoped to an organization, the endpoint lists only the tokens scoped to that organization and the tokens that work in every organization.
+        /// Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for the `mku_` prefix and their first 8 characters. `organizationId` shows the organization a token is scoped to, or `null` for a token that works in every organization of the user. `expiresAt` shows when a token stops working, or `null` for a token that never expires. Requires the `api-tokens:read` scope. Called with an API token or OAuth credential scoped to an organization, the endpoint lists only the tokens scoped to that organization and the tokens that work in every organization.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.GetUsersMeApiTokens200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -105,7 +105,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Me.ApiTokens
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for their first 8 characters. `organizationId` shows the organization a token is scoped to, or `null` for a token that works in every organization of the user. `expiresAt` shows when a token stops working, or `null` for a token that never expires. Requires the `api-tokens:read` scope. Called with an API token or OAuth credential scoped to an organization, the endpoint lists only the tokens scoped to that organization and the tokens that work in every organization.
+        /// Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for the `mku_` prefix and their first 8 characters. `organizationId` shows the organization a token is scoped to, or `null` for a token that works in every organization of the user. `expiresAt` shows when a token stops working, or `null` for a token that never expires. Requires the `api-tokens:read` scope. Called with an API token or OAuth credential scoped to an organization, the endpoint lists only the tokens scoped to that organization and the tokens that work in every organization.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

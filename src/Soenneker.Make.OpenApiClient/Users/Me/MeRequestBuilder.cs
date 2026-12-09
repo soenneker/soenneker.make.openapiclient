@@ -9,8 +9,10 @@ using Soenneker.Make.OpenApiClient.Users.Me.CurrentAuthorization;
 using Soenneker.Make.OpenApiClient.Users.Me.OauthConnections;
 using Soenneker.Make.OpenApiClient.Users.Me.OnboardingSurvey;
 using Soenneker.Make.OpenApiClient.Users.Me.OrganizationInvitations;
+using Soenneker.Make.OpenApiClient.Users.Me.Passkeys;
 using Soenneker.Make.OpenApiClient.Users.Me.PinnedApps;
 using Soenneker.Make.OpenApiClient.Users.Me.Preferences;
+using Soenneker.Make.OpenApiClient.Users.Me.Twofa;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -49,6 +51,11 @@ namespace Soenneker.Make.OpenApiClient.Users.Me
         {
             get => new global::Soenneker.Make.OpenApiClient.Users.Me.OrganizationInvitations.OrganizationInvitationsRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The passkeys property</summary>
+        public global::Soenneker.Make.OpenApiClient.Users.Me.Passkeys.PasskeysRequestBuilder Passkeys
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Users.Me.Passkeys.PasskeysRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The pinnedApps property</summary>
         public global::Soenneker.Make.OpenApiClient.Users.Me.PinnedApps.PinnedAppsRequestBuilder PinnedApps
         {
@@ -58,6 +65,11 @@ namespace Soenneker.Make.OpenApiClient.Users.Me
         public global::Soenneker.Make.OpenApiClient.Users.Me.Preferences.PreferencesRequestBuilder Preferences
         {
             get => new global::Soenneker.Make.OpenApiClient.Users.Me.Preferences.PreferencesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The Twofa property</summary>
+        public global::Soenneker.Make.OpenApiClient.Users.Me.Twofa.TwofaRequestBuilder Twofa
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Users.Me.Twofa.TwofaRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Make.OpenApiClient.Users.Me.MeRequestBuilder"/> and sets the default values.
