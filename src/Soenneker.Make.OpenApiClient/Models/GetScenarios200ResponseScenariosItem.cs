@@ -147,10 +147,10 @@ namespace Soenneker.Make.OpenApiClient.Models
         public global::Soenneker.Make.OpenApiClient.Models.GetScenarios200ResponseScenariosItemCustomProperties CustomProperties { get => _explicitNullValueCustomProperties; set { _explicitNullValueCustomProperties = value; AdditionalData?.Remove("customProperties"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("customProperties"); else _explicitNullProperties?.Remove("customProperties"); } }
         private global::Soenneker.Make.OpenApiClient.Models.GetScenarios200ResponseScenariosItemCustomProperties _explicitNullValueCustomProperties = default!;
 #endif
-        /// <summary>Whether the scenario is currently soft-deleted (in the trash). Returned only when requested via `cols[]`.</summary>
+        /// <summary>Whether the scenario is currently soft-deleted (in the trash). Returned when requested via `cols[]` or when the public scenario list is requested with `deleted=true`.</summary>
         public bool? Deleted { get => _explicitNullValueDeleted; set { _explicitNullValueDeleted = value; AdditionalData?.Remove("deleted"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deleted"); else _explicitNullProperties?.Remove("deleted"); } }
         private bool? _explicitNullValueDeleted = default!;
-        /// <summary>When the scenario was moved to the trash, or `null` if it is not deleted. Returned only when requested via `cols[]`.</summary>
+        /// <summary>When the scenario was moved to the trash, or `null` if it is not deleted. Returned when requested via `cols[]` or when the public scenario list is requested with `deleted=true`.</summary>
         public DateTimeOffset? DeletedAt { get => _explicitNullValueDeletedAt; set { _explicitNullValueDeletedAt = value; AdditionalData?.Remove("deletedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deletedAt"); else _explicitNullProperties?.Remove("deletedAt"); } }
         private DateTimeOffset? _explicitNullValueDeletedAt = default!;
         /// <summary>The description property</summary>
@@ -238,7 +238,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <summary>The iswaiting property</summary>
         public bool? Iswaiting { get => _explicitNullValueIswaiting; set { _explicitNullValueIswaiting = value; AdditionalData?.Remove("iswaiting"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("iswaiting"); else _explicitNullProperties?.Remove("iswaiting"); } }
         private bool? _explicitNullValueIswaiting = default!;
-        /// <summary>Team labels assigned to the scenario, sorted by label name case-insensitively. Available when scenario labels are enabled: the scenario list endpoint returns them by default, while the scenario detail endpoint returns them only when requested via `cols[]`.</summary>
+        /// <summary>Team labels assigned to the scenario, sorted by label name case-insensitively. Scenario lists include labels by default. Scenario detail responses include labels only when requested via `cols[]`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Make.OpenApiClient.Models.GetScenarios200ResponseScenariosItemLabelsItem>? Labels { get => _explicitNullValueLabels; set { _explicitNullValueLabels = value; AdditionalData?.Remove("labels"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("labels"); else _explicitNullProperties?.Remove("labels"); } }

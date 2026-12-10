@@ -242,7 +242,7 @@ namespace Soenneker.Make.OpenApiClient.Scenarios
             /// <summary>Set this parameter to `true` to get only active scenarios in the response.</summary>
             [QueryParameter("isActive")]
             public bool? IsActive { get; set; }
-            /// <summary>Set this parameter to `true` to return only child scenarios — scenarios that are a sub-scenarioof another scenario. A scenario that is both a parent and a child (a bridge) is included. Only`true` filters; `false` is ignored. Combines with every other filter, including `isParent` and`labelIds`, using AND (`isParent` and `isChild` together return only bridges). Ignored when`deleted` is set to `true` or when the labels feature is not enabled.</summary>
+            /// <summary>Set this parameter to `true` to return only child scenarios — scenarios that are a sub-scenarioof another scenario. A scenario that is both a parent and a child (a bridge) is included. Only`true` filters; `false` is ignored. Combines with every other filter, including `isParent` and`labelIds`, using AND (`isParent` and `isChild` together return only bridges). Ignored when`deleted` is set to `true`.</summary>
             [QueryParameter("isChild")]
             public bool? IsChild { get; set; }
             /// <summary>Set to `true` to return only invalid scenarios (those whose blueprint failed validation), or `false` to return only valid ones.</summary>
@@ -255,7 +255,7 @@ namespace Soenneker.Make.OpenApiClient.Scenarios
             /// <summary>Set to `true` to return only locked scenarios, or `false` to return only unlocked ones.</summary>
             [QueryParameter("islocked")]
             public bool? Islocked { get; set; }
-            /// <summary>Set this parameter to `true` to return only parent scenarios — scenarios with at least onesub-scenario. A scenario that is both a parent and a child (a bridge) is included. Only `true`filters; `false` is ignored. Combines with every other filter, including `isChild` and `labelIds`,using AND. Ignored when `deleted` is set to `true` or when the labels feature is not enabled.</summary>
+            /// <summary>Set this parameter to `true` to return only parent scenarios — scenarios with at least onesub-scenario. A scenario that is both a parent and a child (a bridge) is included. Only `true`filters; `false` is ignored. Combines with every other filter, including `isChild` and `labelIds`,using AND. Ignored when `deleted` is set to `true`.</summary>
             [QueryParameter("isParent")]
             public bool? IsParent { get; set; }
             /// <summary>Returns scenarios carrying **all** of the given labels (AND semantics) — a scenario is includedonly if it has every listed label (extra labels are allowed; duplicate ids count once). Composes with other filters (e.g. `folderId`,`name`) using AND. Omit this parameter, or pass an empty array, to skip label filtering.Ignored when `deleted` is set to `true`.</summary>
@@ -303,7 +303,7 @@ namespace Soenneker.Make.OpenApiClient.Scenarios
             [QueryParameter("search")]
             public string Search { get; set; }
 #endif
-            /// <summary>Returns scenarios that have all of the given system labels. `parent` — has at least one sub-scenario;`child` — is a sub-scenario of another scenario; `bridge` — is both a parent and a child (equal to`parent` and `child` together); `shared` — has an enabled public share link; `unsaved` — theauthenticated user has unsaved changes from the scenario builder (the same as `unsaved=true`, includingthe `unsaved: true` in the response when it is applied). Several values combine with AND, and thefilter composes with `labelIds[]` and every other filter using AND. `isParent=false` and `isChild=false`do not cancel a system label, because `false` is ignored. Ignored when `deleted` is set to `true`.`parent`, `child`, `bridge` and `shared` are also ignored when the labels feature is not enabled. Anunknown value is still rejected with a 400 in all these cases.</summary>
+            /// <summary>Returns scenarios that have all of the given system labels. `parent` — has at least one sub-scenario;`child` — is a sub-scenario of another scenario; `bridge` — is both a parent and a child (equal to`parent` and `child` together); `shared` — has an enabled public share link; `unsaved` — theauthenticated user has unsaved changes from the scenario builder (the same as `unsaved=true`, includingthe `unsaved: true` in the response when it is applied). Several values combine with AND, and thefilter composes with `labelIds[]` and every other filter using AND. `isParent=false` and `isChild=false`do not cancel a system label, because `false` is ignored. Ignored when `deleted` is set to `true`. Anunknown value is still rejected with a 400 even when ignored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("systemLabels%5B%5D")]

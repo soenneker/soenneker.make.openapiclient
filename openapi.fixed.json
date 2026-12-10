@@ -28664,8 +28664,7 @@
           {
             "name": "organizationId",
             "in": "query",
-            "description": "Organization context for filtering custom (SDK) apps and resolving feature controls.",
-            "required": true,
+            "description": "Organization context for filtering custom (SDK) apps and resolving feature controls.\nRequired, except with an API token or OAuth token bound to an organization: when omitted, the token\u0027s organization is used.\nA bound token can\u0027t name another organization (\u0060401\u0060).\n",
             "schema": {
               "minimum": 1,
               "type": "integer"
@@ -28787,7 +28786,7 @@
           {
             "name": "organizationId",
             "in": "query",
-            "description": "If set, return custom apps only from given organizationid, still returning all verified apps\nHas no effect if skipSdkApps is set to true\n",
+            "description": "If set, the custom apps also include the apps installed into this organization, still returning all verified apps.\nWith an API token or OAuth token bound to an organization, the token\u0027s organization is used when omitted, and another\norganization can\u0027t be named (\u0060401\u0060).\nHas no effect if skipSdkApps is set to true\n",
             "schema": {
               "type": "integer"
             }
@@ -35426,7 +35425,8 @@
               "example": {
                 "name": "Organization 10",
                 "countryId": 1,
-                "timezoneId": 113
+                "timezoneId": 113,
+                "securityContact": "security@example.com"
               }
             }
           }
@@ -35444,6 +35444,7 @@
                     "name": "Organization 10",
                     "countryId": 1,
                     "timezoneId": 113,
+                    "securityContact": "security@example.com",
                     "license": {
                       "apps": "T2",
                       "users": 50,
@@ -39573,6 +39574,97 @@
         ]
       }
     },
+    "/organizations/{organizationId}/security-contact": {
+      "get": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "Get the organization\u0027s security contact",
+        "description": "Returns the email address Make uses to notify the organization about security incidents, such as data breaches.\n\n- \u0060email\u0060 is the security contact set explicitly for the organization, or \u0060null\u0060 when none is set.\n- \u0060ownerEmail\u0060 is the email of the organization owner. Make uses it as the security contact while \u0060email\u0060 is \u0060null\u0060.\n\nSet or clear the security contact with \u0060PATCH /organizations/{organizationId}\u0060 and the \u0060securityContact\u0060 body parameter.\n\nRequires the organization edit permission. Only available when the security contact feature is enabled for the organization; otherwise the endpoint responds with \u0060404\u0060.\n",
+        "operationId": "GetOrganizationsByOrganizationIdSecurityContact",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "description": "The ID of the organization.",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 11
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetOrganizationsByOrganizationIdSecurityContact200Response"
+                },
+                "examples": {
+                  "explicit-contact": {
+                    "summary": "A security contact is set",
+                    "value": {
+                      "securityContact": {
+                        "email": "security@example.com",
+                        "ownerEmail": "owner@example.com"
+                      }
+                    }
+                  },
+                  "owner-fallback": {
+                    "summary": "No security contact is set; the owner\u0027s email is used",
+                    "value": {
+                      "securityContact": {
+                        "email": null,
+                        "ownerEmail": "owner@example.com"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The user does not have the organization edit permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetOrganizationsByOrganizationIdSecurityContact403Response"
+                },
+                "example": {
+                  "message": "Access denied.",
+                  "code": "IM002"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The security contact feature is not enabled for the organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetOrganizationsByOrganizationIdSecurityContact404Response"
+                },
+                "example": {
+                  "message": "Feature not available.",
+                  "code": "SC404"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": [
+              "organizations:read"
+            ]
+          }
+        ]
+      }
+    },
     "/organizations/{organizationId}/affiliate-partners": {
       "get": {
         "tags": [
@@ -40246,7 +40338,7 @@
           {
             "name": "systemLabels[]",
             "in": "query",
-            "description": "Returns scenarios that have all of the given system labels. \u0060parent\u0060 \u2014 has at least one sub-scenario;\n\u0060child\u0060 \u2014 is a sub-scenario of another scenario; \u0060bridge\u0060 \u2014 is both a parent and a child (equal to\n\u0060parent\u0060 and \u0060child\u0060 together); \u0060shared\u0060 \u2014 has an enabled public share link; \u0060unsaved\u0060 \u2014 the\nauthenticated user has unsaved changes from the scenario builder (the same as \u0060unsaved=true\u0060, including\nthe \u0060unsaved: true\u0060 in the response when it is applied). Several values combine with AND, and the\nfilter composes with \u0060labelIds[]\u0060 and every other filter using AND. \u0060isParent=false\u0060 and \u0060isChild=false\u0060\ndo not cancel a system label, because \u0060false\u0060 is ignored. Ignored when \u0060deleted\u0060 is set to \u0060true\u0060.\n\u0060parent\u0060, \u0060child\u0060, \u0060bridge\u0060 and \u0060shared\u0060 are also ignored when the labels feature is not enabled. An\nunknown value is still rejected with a 400 in all these cases.\n",
+            "description": "Returns scenarios that have all of the given system labels. \u0060parent\u0060 \u2014 has at least one sub-scenario;\n\u0060child\u0060 \u2014 is a sub-scenario of another scenario; \u0060bridge\u0060 \u2014 is both a parent and a child (equal to\n\u0060parent\u0060 and \u0060child\u0060 together); \u0060shared\u0060 \u2014 has an enabled public share link; \u0060unsaved\u0060 \u2014 the\nauthenticated user has unsaved changes from the scenario builder (the same as \u0060unsaved=true\u0060, including\nthe \u0060unsaved: true\u0060 in the response when it is applied). Several values combine with AND, and the\nfilter composes with \u0060labelIds[]\u0060 and every other filter using AND. \u0060isParent=false\u0060 and \u0060isChild=false\u0060\ndo not cancel a system label, because \u0060false\u0060 is ignored. Ignored when \u0060deleted\u0060 is set to \u0060true\u0060. An\nunknown value is still rejected with a 400 even when ignored.\n",
             "schema": {
               "type": "array",
               "items": {
@@ -40260,7 +40352,7 @@
           {
             "name": "isParent",
             "in": "query",
-            "description": "Set this parameter to \u0060true\u0060 to return only parent scenarios \u2014 scenarios with at least one\nsub-scenario. A scenario that is both a parent and a child (a bridge) is included. Only \u0060true\u0060\nfilters; \u0060false\u0060 is ignored. Combines with every other filter, including \u0060isChild\u0060 and \u0060labelIds\u0060,\nusing AND. Ignored when \u0060deleted\u0060 is set to \u0060true\u0060 or when the labels feature is not enabled.\n",
+            "description": "Set this parameter to \u0060true\u0060 to return only parent scenarios \u2014 scenarios with at least one\nsub-scenario. A scenario that is both a parent and a child (a bridge) is included. Only \u0060true\u0060\nfilters; \u0060false\u0060 is ignored. Combines with every other filter, including \u0060isChild\u0060 and \u0060labelIds\u0060,\nusing AND. Ignored when \u0060deleted\u0060 is set to \u0060true\u0060.\n",
             "schema": {
               "type": "boolean"
             },
@@ -40269,7 +40361,7 @@
           {
             "name": "isChild",
             "in": "query",
-            "description": "Set this parameter to \u0060true\u0060 to return only child scenarios \u2014 scenarios that are a sub-scenario\nof another scenario. A scenario that is both a parent and a child (a bridge) is included. Only\n\u0060true\u0060 filters; \u0060false\u0060 is ignored. Combines with every other filter, including \u0060isParent\u0060 and\n\u0060labelIds\u0060, using AND (\u0060isParent\u0060 and \u0060isChild\u0060 together return only bridges). Ignored when\n\u0060deleted\u0060 is set to \u0060true\u0060 or when the labels feature is not enabled.\n",
+            "description": "Set this parameter to \u0060true\u0060 to return only child scenarios \u2014 scenarios that are a sub-scenario\nof another scenario. A scenario that is both a parent and a child (a bridge) is included. Only\n\u0060true\u0060 filters; \u0060false\u0060 is ignored. Combines with every other filter, including \u0060isParent\u0060 and\n\u0060labelIds\u0060, using AND (\u0060isParent\u0060 and \u0060isChild\u0060 together return only bridges). Ignored when\n\u0060deleted\u0060 is set to \u0060true\u0060.\n",
             "schema": {
               "type": "boolean"
             },
@@ -40780,7 +40872,7 @@
             }
           },
           "400": {
-            "description": "The body is invalid (\u0060SC400\u0060: missing team, empty or duplicate ids, more than 1,000 ids; unknown properties are ignored), or scenario trash is not enabled on this environment (\u0060IM903\u0060, returned while the \u0060is_scenarios_trash_enabled\u0060 feature flag is off).\n",
+            "description": "The body is invalid (\u0060SC400\u0060: missing team, empty or duplicate ids, more than 1,000 ids; unknown properties are ignored).\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -41518,7 +41610,7 @@
             }
           },
           "400": {
-            "description": "\u0060scenarioId\u0060 is not a positive integer (\u0060SC400\u0060, the message names the offending path parameter), or scenario trash is not enabled on this environment (\u0060IM903\u0060, returned while the \u0060is_scenarios_trash_enabled\u0060 feature flag is off). Also returned for a scenario whose team holds locked connections or keys when the structure of its stored blueprint cannot be parsed (\u0060IM007\u0060), because which locked entities it places \u2014 and therefore which of them must be cleared \u2014 cannot be determined. The scenario stays in trash. An individual connection or key parameter the blueprint grammar rejects does not fail the restore: it can place no entity, so it is left as it is and the restore continues.\n"
+            "description": "\u0060scenarioId\u0060 is not a positive integer (\u0060SC400\u0060, the message names the offending path parameter). Also returned for a scenario whose team holds locked connections or keys when the structure of its stored blueprint cannot be parsed (\u0060IM007\u0060), because which locked entities it places \u2014 and therefore which of them must be cleared \u2014 cannot be determined. The scenario stays in trash. An individual connection or key parameter the blueprint grammar rejects does not fail the restore: it can place no entity, so it is left as it is and the restore continues.\n"
           },
           "403": {
             "description": "The user does not have the \u0060scenario edit\u0060 permission for this scenario (\u0060IM002\u0060). Also returned when a locked connection or key the user may not use could not be cleared from the blueprint (\u0060IM002\u0060) \u2014 the scenario stays in trash.\n"
@@ -41929,70 +42021,6 @@
                 }
               }
             }
-          },
-          "403": {
-            "description": "403 Forbidden - the call was not made with a user session (\u0060SC403\u0060)"
-          }
-        },
-        "security": [
-          {
-            "token": [
-              "scenarios:run"
-            ]
-          }
-        ],
-        "x-internal": true
-      }
-    },
-    "/scenarios/{scenarioId}/run/{executionId}/stop": {
-      "post": {
-        "tags": [
-          "Scenarios"
-        ],
-        "summary": "Stop a canvas run",
-        "description": "Stops a scenario run started from the canvas. Only a user session is accepted. A call authenticated with an API token is rejected with \u0060403\u0060 (\u0060SC403\u0060).\n\n\u0060command\u0060 is \u0060stop\u0060 or \u0060force stop\u0060. The response is \u0060204\u0060 when the stop reached the waiting webhook or the engine. It is \u0060202\u0060 when the run is not accepted yet and the stop is stored until it is.\n",
-        "operationId": "PostScenariosByScenarioIdRunByExecutionIdStop",
-        "parameters": [
-          {
-            "name": "scenarioId",
-            "in": "path",
-            "description": "The ID of the scenario. You can get the \u0060scenarioId\u0060 with the [List scenarios](/api-reference/scenarios/get--scenarios.md) API call.",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            },
-            "example": 112
-          },
-          {
-            "name": "executionId",
-            "in": "path",
-            "description": "The unique ID of the scenario execution. It can be retrieved from the [List scenario logs](/api-reference/scenarios/logs/get--scenarios--scenarioid--logs.md) endpoint under the ID key.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "cc1c49323b344687a324888762206003"
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PostScenariosByScenarioIdRunByExecutionIdStopRequest"
-              },
-              "example": {
-                "command": "stop"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "202": {
-            "description": "The run is not accepted yet. The stop is stored and sent when it is."
-          },
-          "204": {
-            "description": "The stop reached the waiting webhook or the engine."
           },
           "403": {
             "description": "403 Forbidden - the call was not made with a user session (\u0060SC403\u0060)"
@@ -43504,7 +43532,7 @@
           "Scenarios / Logs"
         ],
         "summary": "Stop scenario execution",
-        "description": "Stops a running execution. Use \u0060force: true\u0060 to immediately terminate the execution without waiting for the current module to finish. The execution must belong to the scenario; otherwise the request fails with \u0060404\u0060 (\u0060IM312\u0060).",
+        "description": "Stops an execution of the scenario in any state: running, parked, queued, or not started yet. Use \u0060force: true\u0060 to immediately terminate a running execution without waiting for the current module to finish. An execution that is not running yet is stopped before its first module when it starts, and the request returns \u0060202\u0060. No retry is needed.",
         "operationId": "PostScenariosByScenarioIdExecutionsByExecutionIdStop",
         "parameters": [
           {
@@ -43535,32 +43563,64 @@
                 "$ref": "#/components/schemas/PostScenariosByScenarioIdExecutionsByExecutionIdStopRequest"
               },
               "example": {
-                "force": true
+                "force": true,
+                "stopReason": "Planned maintenance"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Successful response",
+            "description": "Successful response - the execution was stopped",
             "content": {
               "application/json": {
                 "schema": {
+                  "$ref": "#/components/schemas/PostScenariosByScenarioIdExecutionsByExecutionIdStopSuccessResponse"
+                },
+                "x-client-original-success-schema": {
                   "$ref": "#/components/schemas/PostScenariosByScenarioIdExecutionsByExecutionIdStop200ResponseSchema"
                 }
               }
             }
           },
+          "202": {
+            "description": "Accepted - the execution is not running yet; it is stopped before its first module when it starts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostScenariosByScenarioIdExecutionsByExecutionIdStopSuccessResponse"
+                },
+                "example": {
+                  "success": true
+                },
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/PostScenariosByScenarioIdExecutionsByExecutionIdStop202Response"
+                }
+              }
+            }
+          },
           "404": {
-            "description": "Not found - the execution does not exist or does not belong to the scenario",
+            "description": "Not found - the stop could not be recorded and nothing runs the execution",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PostScenariosByScenarioIdExecutionsByExecutionIdStop404Response"
                 },
                 "example": {
-                  "message": "Execution doesn\u0027t exist",
-                  "code": "IM312"
+                  "message": "Execution not found"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone - the execution already finished",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostScenariosByScenarioIdExecutionsByExecutionIdStop410Response"
+                },
+                "example": {
+                  "message": "Execution already finished"
                 }
               }
             }
@@ -47922,7 +47982,7 @@
             }
           },
           "400": {
-            "description": "The body is invalid, or scenario labels are disabled (\u0060IM903\u0060).",
+            "description": "The body is invalid.",
             "content": {
               "application/json": {
                 "schema": {
@@ -48085,7 +48145,7 @@
             }
           },
           "400": {
-            "description": "The body is invalid, or scenario labels are disabled (\u0060IM903\u0060).",
+            "description": "The body is invalid.",
             "content": {
               "application/json": {
                 "schema": {
@@ -64961,7 +65021,7 @@
           "Users / API Tokens"
         ],
         "summary": "List users API tokens",
-        "description": "Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for the \u0060mku_\u0060 prefix and their first 8 characters. \u0060organizationId\u0060 shows the organization a token is scoped to, or \u0060null\u0060 for a token that works in every organization of the user. \u0060expiresAt\u0060 shows when a token stops working, or \u0060null\u0060 for a token that never expires. Requires the \u0060api-tokens:read\u0060 scope. Called with an API token or OAuth credential scoped to an organization, the endpoint lists only the tokens scoped to that organization and the tokens that work in every organization.",
+        "description": "Gets the API tokens of the currently authenticated user, newest first. The token values are masked except for the \u0060mku_\u0060 prefix and their first 8 characters. \u0060organizationId\u0060 shows the organization a token is scoped to, or \u0060null\u0060 for a token that works in every organization of the user. \u0060expiresAt\u0060 shows when a token stops working, or \u0060null\u0060 for a token that never expires. \u0060trackingId\u0060 is the public identifier of a token, safe to show and log, or \u0060null\u0060 for a token that has not received one yet. Requires the \u0060api-tokens:read\u0060 scope. Called with an API token or OAuth credential scoped to an organization, the endpoint lists only the tokens scoped to that organization and the tokens that work in every organization.",
         "operationId": "GetUsersMeApiTokens",
         "responses": {
           "200": {
@@ -64984,7 +65044,8 @@
                           "created": "2019-11-05T09:22:31.249Z",
                           "label": "token dva write",
                           "organizationId": 12,
-                          "expiresAt": "2020-11-04T09:22:31.249Z"
+                          "expiresAt": "2020-11-04T09:22:31.249Z",
+                          "trackingId": "apikey_7Dk9TRPieorLApR4nmiuTJ"
                         },
                         {
                           "token": "mku_40aff759******************************",
@@ -64994,7 +65055,8 @@
                           "created": "2019-11-05T09:22:22.615Z",
                           "label": "token one read",
                           "organizationId": null,
-                          "expiresAt": null
+                          "expiresAt": null,
+                          "trackingId": null
                         }
                       ]
                     }
@@ -65104,7 +65166,8 @@
                         "created": "2019-11-06T14:37:51.493Z",
                         "label": "example token",
                         "organizationId": null,
-                        "expiresAt": null
+                        "expiresAt": null,
+                        "trackingId": "apikey_Hq3vXz8nWb5YtRc2mKpLfa"
                       }
                     }
                   },
@@ -65120,7 +65183,8 @@
                         "created": "2019-11-06T14:40:12.108Z",
                         "label": "example scoped token",
                         "organizationId": 12,
-                        "expiresAt": null
+                        "expiresAt": null,
+                        "trackingId": "apikey_Jn4RwZ7cTb2KxMq9PfYdGe"
                       }
                     }
                   },
@@ -65136,7 +65200,8 @@
                         "created": "2026-12-01T10:15:00.000Z",
                         "label": "example expiring token",
                         "organizationId": 12,
-                        "expiresAt": "2027-06-01T12:00:00.000Z"
+                        "expiresAt": "2027-06-01T12:00:00.000Z",
+                        "trackingId": "apikey_Ue4Jd6sNgVy9BtQw3xZkPm"
                       }
                     }
                   }
@@ -65342,7 +65407,7 @@
           "Users / API Tokens"
         ],
         "summary": "Update API token scopes",
-        "description": "Replaces the scopes of the currently authenticated user\u0027s API token with the specified creation timestamp. The \u0060scope\u0060 array replaces the token\u0027s current scopes completely; it is not merged with them. The token value, its \u0060label\u0060, its \u0060organizationId\u0060 and its \u0060expiresAt\u0060 stay unchanged (only \u0060scope\u0060 can change), and requests authenticated with the token use the new scopes right away. Get the API token creation timestamp with the API call \u0060GET /users/me/api-tokens\u0060 in the parameter value \u0060created\u0060 and copy it to the API call path. The token is matched with a precision of one second. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
+        "description": "Replaces the scopes of the currently authenticated user\u0027s API token with the specified creation timestamp. The \u0060scope\u0060 array replaces the token\u0027s current scopes completely; it is not merged with them. The token value, its \u0060label\u0060, its \u0060organizationId\u0060, its \u0060expiresAt\u0060 and its \u0060trackingId\u0060 stay unchanged (only \u0060scope\u0060 can change), and requests authenticated with the token use the new scopes right away. Get the API token creation timestamp with the API call \u0060GET /users/me/api-tokens\u0060 in the parameter value \u0060created\u0060 and copy it to the API call path. The token is matched with a precision of one second. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
         "operationId": "PatchUsersMeApiTokensByApiTokenTimestamp",
         "parameters": [
           {
@@ -65396,7 +65461,8 @@
                         "created": "2020-03-27T05:53:27.368Z",
                         "label": "example token",
                         "organizationId": null,
-                        "expiresAt": null
+                        "expiresAt": null,
+                        "trackingId": "apikey_Gx5MvT9pQb2NwDk8RfYtLc"
                       }
                     }
                   }
@@ -101347,6 +101413,13 @@
           "timezoneId": {
             "type": "integer",
             "description": "The ID of the timezone associated with the organization. Get the \u0060timezoneId\u0060 values with the API call \u0060GET /enums/timezones\u0060."
+          },
+          "securityContact": {
+            "maxLength": 60,
+            "type": "string",
+            "description": "The email address Make uses to notify the organization about security incidents. Send \u0060null\u0060 or an empty string to clear it; the organization owner\u0027s email is then used. Requires the organization edit permission. Only available when the security contact feature is enabled for the organization; otherwise the parameter is ignored.",
+            "nullable": true,
+            "x-client-original-format": "email"
           }
         }
       },
@@ -103169,6 +103242,39 @@
           }
         }
       },
+      "GetOrganizationsByOrganizationIdSecurityContact200Response": {
+        "required": [
+          "securityContact"
+        ],
+        "type": "object",
+        "properties": {
+          "securityContact": {
+            "$ref": "#/components/schemas/GetOrganizationsByOrganizationIdSecurityContact200ResponseSecurityContact"
+          }
+        }
+      },
+      "GetOrganizationsByOrganizationIdSecurityContact403Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "GetOrganizationsByOrganizationIdSecurityContact404Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
       "GetOrganizationsByOrganizationIdAffiliatePartners200Response": {
         "required": [
           "affiliatePartners"
@@ -103833,17 +103939,6 @@
           }
         }
       },
-      "PostScenariosByScenarioIdRunByExecutionIdStopRequest": {
-        "required": [
-          "command"
-        ],
-        "type": "object",
-        "properties": {
-          "command": {
-            "$ref": "#/components/schemas/PostScenariosByScenarioIdRunByExecutionIdStopRequestCommand"
-          }
-        }
-      },
       "PostScenariosByScenarioIdReplayRequest": {
         "required": [
           "executionIds"
@@ -104093,6 +104188,19 @@
             "type": "boolean",
             "description": "If set to \u0060true\u0060, the execution is terminated immediately. If set to \u0060false\u0060 or omitted, the execution stops after the current module finishes.",
             "default": false
+          },
+          "stopReason": {
+            "maxLength": 1000,
+            "type": "string",
+            "description": "Why the execution is stopped. Shown with the stop in the execution\u0027s log when the stopped execution was waiting (for example on a timed Wait)."
+          }
+        }
+      },
+      "PostScenariosByScenarioIdExecutionsByExecutionIdStop202Response": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
           }
         }
       },
@@ -104101,8 +104209,13 @@
         "properties": {
           "message": {
             "type": "string"
-          },
-          "code": {
+          }
+        }
+      },
+      "PostScenariosByScenarioIdExecutionsByExecutionIdStop410Response": {
+        "type": "object",
+        "properties": {
+          "message": {
             "type": "string"
           }
         }
@@ -130037,6 +130150,12 @@
           },
           "productFlags": {
             "$ref": "#/components/schemas/PatchOrganizationsByOrganizationId200ResponseOrganizationProductFlags"
+          },
+          "securityContact": {
+            "type": "string",
+            "description": "The stored security contact email, or \u0060null\u0060 when none is set. Returned only when the request body contains \u0060securityContact\u0060.",
+            "nullable": true,
+            "x-client-original-format": "email"
           }
         }
       },
@@ -131078,6 +131197,27 @@
           }
         }
       },
+      "GetOrganizationsByOrganizationIdSecurityContact200ResponseSecurityContact": {
+        "required": [
+          "email",
+          "ownerEmail"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "The security contact set explicitly for the organization, or \u0060null\u0060 when none is set.",
+            "nullable": true,
+            "x-client-original-format": "email"
+          },
+          "ownerEmail": {
+            "type": "string",
+            "description": "The email of the organization owner, used as the security contact while \u0060email\u0060 is \u0060null\u0060.",
+            "nullable": true,
+            "x-client-original-format": "email"
+          }
+        }
+      },
       "GetOrganizationsByOrganizationIdAffiliatePartners200ResponseAffiliatePartnersItem": {
         "required": [
           "partnerCode",
@@ -131347,11 +131487,11 @@
           },
           "deleted": {
             "type": "boolean",
-            "description": "Whether the scenario is currently soft-deleted (in the trash). Returned only when requested via \u0060cols[]\u0060."
+            "description": "Whether the scenario is currently soft-deleted (in the trash). Returned when requested via \u0060cols[]\u0060 or when the public scenario list is requested with \u0060deleted=true\u0060."
           },
           "deletedAt": {
             "type": "string",
-            "description": "When the scenario was moved to the trash, or \u0060null\u0060 if it is not deleted. Returned only when requested via \u0060cols[]\u0060.",
+            "description": "When the scenario was moved to the trash, or \u0060null\u0060 if it is not deleted. Returned when requested via \u0060cols[]\u0060 or when the public scenario list is requested with \u0060deleted=true\u0060.",
             "format": "date-time",
             "nullable": true
           },
@@ -131360,7 +131500,7 @@
             "items": {
               "$ref": "#/components/schemas/GetScenarios200ResponseScenariosItemLabelsItem"
             },
-            "description": "Team labels assigned to the scenario, sorted by label name case-insensitively. Available when scenario labels are enabled: the scenario list endpoint returns them by default, while the scenario detail endpoint returns them only when requested via \u0060cols[]\u0060."
+            "description": "Team labels assigned to the scenario, sorted by label name case-insensitively. Scenario lists include labels by default. Scenario detail responses include labels only when requested via \u0060cols[]\u0060."
           }
         }
       },
@@ -131565,11 +131705,11 @@
           },
           "deleted": {
             "type": "boolean",
-            "description": "Whether the scenario is currently soft-deleted (in the trash). Returned only when requested via \u0060cols[]\u0060."
+            "description": "Whether the scenario is currently soft-deleted (in the trash). Returned when requested via \u0060cols[]\u0060 or when the public scenario list is requested with \u0060deleted=true\u0060."
           },
           "deletedAt": {
             "type": "string",
-            "description": "When the scenario was moved to the trash, or \u0060null\u0060 if it is not deleted. Returned only when requested via \u0060cols[]\u0060.",
+            "description": "When the scenario was moved to the trash, or \u0060null\u0060 if it is not deleted. Returned when requested via \u0060cols[]\u0060 or when the public scenario list is requested with \u0060deleted=true\u0060.",
             "format": "date-time",
             "nullable": true
           },
@@ -131578,7 +131718,7 @@
             "items": {
               "$ref": "#/components/schemas/PostScenarios200ResponseScenarioLabelsItem"
             },
-            "description": "Team labels assigned to the scenario, sorted by label name case-insensitively. Available when scenario labels are enabled: the scenario list endpoint returns them by default, while the scenario detail endpoint returns them only when requested via \u0060cols[]\u0060."
+            "description": "Team labels assigned to the scenario, sorted by label name case-insensitively. Scenario lists include labels by default. Scenario detail responses include labels only when requested via \u0060cols[]\u0060."
           }
         }
       },
@@ -131830,11 +131970,11 @@
           },
           "deleted": {
             "type": "boolean",
-            "description": "Whether the scenario is currently soft-deleted (in the trash). Returned only when requested via \u0060cols[]\u0060."
+            "description": "Whether the scenario is currently soft-deleted (in the trash). Returned when requested via \u0060cols[]\u0060 or when the public scenario list is requested with \u0060deleted=true\u0060."
           },
           "deletedAt": {
             "type": "string",
-            "description": "When the scenario was moved to the trash, or \u0060null\u0060 if it is not deleted. Returned only when requested via \u0060cols[]\u0060.",
+            "description": "When the scenario was moved to the trash, or \u0060null\u0060 if it is not deleted. Returned when requested via \u0060cols[]\u0060 or when the public scenario list is requested with \u0060deleted=true\u0060.",
             "format": "date-time",
             "nullable": true
           },
@@ -131843,7 +131983,7 @@
             "items": {
               "$ref": "#/components/schemas/GetScenariosByScenarioId200ResponseScenarioLabelsItem"
             },
-            "description": "Team labels assigned to the scenario, sorted by label name case-insensitively. Available when scenario labels are enabled: the scenario list endpoint returns them by default, while the scenario detail endpoint returns them only when requested via \u0060cols[]\u0060."
+            "description": "Team labels assigned to the scenario, sorted by label name case-insensitively. Scenario lists include labels by default. Scenario detail responses include labels only when requested via \u0060cols[]\u0060."
           }
         }
       },
@@ -131999,11 +132139,11 @@
           },
           "deleted": {
             "type": "boolean",
-            "description": "Whether the scenario is currently soft-deleted (in the trash). Returned only when requested via \u0060cols[]\u0060."
+            "description": "Whether the scenario is currently soft-deleted (in the trash). Returned when requested via \u0060cols[]\u0060 or when the public scenario list is requested with \u0060deleted=true\u0060."
           },
           "deletedAt": {
             "type": "string",
-            "description": "When the scenario was moved to the trash, or \u0060null\u0060 if it is not deleted. Returned only when requested via \u0060cols[]\u0060.",
+            "description": "When the scenario was moved to the trash, or \u0060null\u0060 if it is not deleted. Returned when requested via \u0060cols[]\u0060 or when the public scenario list is requested with \u0060deleted=true\u0060.",
             "format": "date-time",
             "nullable": true
           },
@@ -132012,7 +132152,7 @@
             "items": {
               "$ref": "#/components/schemas/PatchScenariosByScenarioId200ResponseScenarioLabelsItem"
             },
-            "description": "Team labels assigned to the scenario, sorted by label name case-insensitively. Available when scenario labels are enabled: the scenario list endpoint returns them by default, while the scenario detail endpoint returns them only when requested via \u0060cols[]\u0060."
+            "description": "Team labels assigned to the scenario, sorted by label name case-insensitively. Scenario lists include labels by default. Scenario detail responses include labels only when requested via \u0060cols[]\u0060."
           }
         }
       },
@@ -132239,11 +132379,11 @@
           },
           "deleted": {
             "type": "boolean",
-            "description": "Whether the scenario is currently soft-deleted (in the trash). Returned only when requested via \u0060cols[]\u0060."
+            "description": "Whether the scenario is currently soft-deleted (in the trash). Returned when requested via \u0060cols[]\u0060 or when the public scenario list is requested with \u0060deleted=true\u0060."
           },
           "deletedAt": {
             "type": "string",
-            "description": "When the scenario was moved to the trash, or \u0060null\u0060 if it is not deleted. Returned only when requested via \u0060cols[]\u0060.",
+            "description": "When the scenario was moved to the trash, or \u0060null\u0060 if it is not deleted. Returned when requested via \u0060cols[]\u0060 or when the public scenario list is requested with \u0060deleted=true\u0060.",
             "format": "date-time",
             "nullable": true
           },
@@ -132252,7 +132392,7 @@
             "items": {
               "$ref": "#/components/schemas/PostScenariosByScenarioIdClone200ResponseScenarioLabelsItem"
             },
-            "description": "Team labels assigned to the scenario, sorted by label name case-insensitively. Available when scenario labels are enabled: the scenario list endpoint returns them by default, while the scenario detail endpoint returns them only when requested via \u0060cols[]\u0060."
+            "description": "Team labels assigned to the scenario, sorted by label name case-insensitively. Scenario lists include labels by default. Scenario detail responses include labels only when requested via \u0060cols[]\u0060."
           }
         }
       },
@@ -139892,6 +140032,13 @@
             "description": "When the token stops working. null = never expires.",
             "format": "date-time",
             "nullable": true
+          },
+          "trackingId": {
+            "pattern": "^apikey_[1-9A-HJ-NP-Za-km-z]{22}$",
+            "type": "string",
+            "description": "Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. \u0060null\u0060 for a token that has not received one yet. Master (on-premise) only in the responses of the create and update calls: on a Make zone they omit \u0060trackingId\u0060 until synchronization of tracking ids from master ships.",
+            "nullable": true,
+            "example": "apikey_7Dk9TRPieorLApR4nmiuTJ"
           }
         }
       },
@@ -139931,6 +140078,13 @@
             "description": "When the token stops working. null = never expires.",
             "format": "date-time",
             "nullable": true
+          },
+          "trackingId": {
+            "pattern": "^apikey_[1-9A-HJ-NP-Za-km-z]{22}$",
+            "type": "string",
+            "description": "Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. \u0060null\u0060 for a token that has not received one yet. Master (on-premise) only in the responses of the create and update calls: on a Make zone they omit \u0060trackingId\u0060 until synchronization of tracking ids from master ships.",
+            "nullable": true,
+            "example": "apikey_7Dk9TRPieorLApR4nmiuTJ"
           },
           "tokenHash": {
             "type": "string",
@@ -139996,6 +140150,13 @@
             "description": "When the token stops working. null = never expires.",
             "format": "date-time",
             "nullable": true
+          },
+          "trackingId": {
+            "pattern": "^apikey_[1-9A-HJ-NP-Za-km-z]{22}$",
+            "type": "string",
+            "description": "Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. \u0060null\u0060 for a token that has not received one yet. Master (on-premise) only in the responses of the create and update calls: on a Make zone they omit \u0060trackingId\u0060 until synchronization of tracking ids from master ships.",
+            "nullable": true,
+            "example": "apikey_7Dk9TRPieorLApR4nmiuTJ"
           }
         }
       },
@@ -164026,27 +164187,6 @@
           ]
         }
       },
-      "PostScenariosByScenarioIdRunByExecutionIdStopRequestCommand": {
-        "enum": [
-          "stop",
-          "force stop"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PostScenariosByScenarioIdRunByExecutionIdStopRequestCommand",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "stop",
-              "name": "Stop"
-            },
-            {
-              "value": "force stop",
-              "name": "ForceStop"
-            }
-          ]
-        }
-      },
       "GetScenariosByScenarioIdExecutionsByExecutionId200ResponseStatus": {
         "enum": [
           "RUNNING",
@@ -187236,6 +187376,16 @@
           }
         ]
       },
+      "PostScenariosByScenarioIdExecutionsByExecutionIdStopSuccessResponse": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PostScenariosByScenarioIdExecutionsByExecutionIdStop200ResponseSchema"
+          },
+          {
+            "$ref": "#/components/schemas/PostScenariosByScenarioIdExecutionsByExecutionIdStop202Response"
+          }
+        ]
+      },
       "PostAiAgentsV1AgentsRequestOutputParserFormatOneOf1Variant": {
         "allOf": [
           {
@@ -190766,6 +190916,13 @@
           "description": "When the token stops working. null = never expires.",
           "format": "date-time",
           "nullable": true
+        },
+        "trackingId": {
+          "pattern": "^apikey_[1-9A-HJ-NP-Za-km-z]{22}$",
+          "type": "string",
+          "description": "Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. \u0060null\u0060 for a token that has not received one yet. Master (on-premise) only in the responses of the create and update calls: on a Make zone they omit \u0060trackingId\u0060 until synchronization of tracking ids from master ships.",
+          "nullable": true,
+          "example": "apikey_7Dk9TRPieorLApR4nmiuTJ"
         }
       }
     },

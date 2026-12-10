@@ -35,7 +35,7 @@ namespace Soenneker.Make.OpenApiClient.Imt.Apps
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AppsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/imt/apps?organizationId={organizationId}{&scoredSearch*,supportsEndpoints*,teamId*}", pathParameters)
+        public AppsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/imt/apps{?organizationId*,scoredSearch*,supportsEndpoints*,teamId*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.Make.OpenApiClient.Imt.Apps
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AppsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/imt/apps?organizationId={organizationId}{&scoredSearch*,supportsEndpoints*,teamId*}", rawUrl)
+        public AppsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/imt/apps{?organizationId*,scoredSearch*,supportsEndpoints*,teamId*}", rawUrl)
         {
         }
         /// <summary>
@@ -98,7 +98,7 @@ namespace Soenneker.Make.OpenApiClient.Imt.Apps
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AppsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Organization context for filtering custom (SDK) apps and resolving feature controls.</summary>
+            /// <summary>Organization context for filtering custom (SDK) apps and resolving feature controls.Required, except with an API token or OAuth token bound to an organization: when omitted, the token&apos;s organization is used.A bound token can&apos;t name another organization (`401`).</summary>
             [QueryParameter("organizationId")]
             public int? OrganizationId { get; set; }
             /// <summary>If `true`, the response is enriched with scoring (zone + team usage) and modules areaggregated per version. Requires `teamId`. When omitted, a non-scored shape is returned.</summary>

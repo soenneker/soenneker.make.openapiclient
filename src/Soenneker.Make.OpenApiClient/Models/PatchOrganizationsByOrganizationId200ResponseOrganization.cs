@@ -47,6 +47,8 @@ namespace Soenneker.Make.OpenApiClient.Models
             else if (parseNode.GetChildNode("productName") is { } nullNodeProductName && nullNodeProductName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProductName = null;
             if (parseNode.GetChildNode("scenarios") is null) { _explicitNullValueScenarios = default!; _explicitNullProperties?.Remove("scenarios"); }
             else if (parseNode.GetChildNode("scenarios") is { } nullNodeScenarios && nullNodeScenarios.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Scenarios = null;
+            if (parseNode.GetChildNode("securityContact") is null) { _explicitNullValueSecurityContact = default!; _explicitNullProperties?.Remove("securityContact"); }
+            else if (parseNode.GetChildNode("securityContact") is { } nullNodeSecurityContact && nullNodeSecurityContact.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SecurityContact = null;
             if (parseNode.GetChildNode("serviceName") is null) { _explicitNullValueServiceName = default!; _explicitNullProperties?.Remove("serviceName"); }
             else if (parseNode.GetChildNode("serviceName") is { } nullNodeServiceName && nullNodeServiceName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ServiceName = null;
             if (parseNode.GetChildNode("ssoType") is null) { _explicitNullValueSsoType = default!; _explicitNullProperties?.Remove("ssoType"); }
@@ -152,6 +154,16 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <summary>The scenarios property</summary>
         public int? Scenarios { get => _explicitNullValueScenarios; set { _explicitNullValueScenarios = value; AdditionalData?.Remove("scenarios"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scenarios"); else _explicitNullProperties?.Remove("scenarios"); } }
         private int? _explicitNullValueScenarios = default!;
+        /// <summary>The stored security contact email, or `null` when none is set. Returned only when the request body contains `securityContact`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SecurityContact { get => _explicitNullValueSecurityContact; set { _explicitNullValueSecurityContact = value; AdditionalData?.Remove("securityContact"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("securityContact"); else _explicitNullProperties?.Remove("securityContact"); } }
+        private string? _explicitNullValueSecurityContact = default!;
+#nullable restore
+#else
+        public string SecurityContact { get => _explicitNullValueSecurityContact; set { _explicitNullValueSecurityContact = value; AdditionalData?.Remove("securityContact"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("securityContact"); else _explicitNullProperties?.Remove("securityContact"); } }
+        private string _explicitNullValueSecurityContact = default!;
+#endif
         /// <summary>The serviceName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -224,7 +236,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "activeScenarios", n => { ActiveScenarios = n.GetIntValue(); } },
                 { "countryId", n => { CountryId = n.GetIntValue(); } },
@@ -241,6 +253,7 @@ namespace Soenneker.Make.OpenApiClient.Models
                 { "productFlags", n => { ProductFlags = n.GetObjectValue<global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationProductFlags>(global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationProductFlags.CreateFromDiscriminatorValue); } },
                 { "productName", n => { ProductName = n.GetStringValue(); } },
                 { "scenarios", n => { Scenarios = n.GetIntValue(); } },
+                { "securityContact", n => { SecurityContact = n.GetStringValue(); } },
                 { "serviceName", n => { ServiceName = n.GetStringValue(); } },
                 { "ssoType", n => { SsoType = n.GetStringValue(); } },
                 { "teams", n => { Teams = n.GetCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationTeamsItem>(global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationTeamsItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -272,6 +285,7 @@ namespace Soenneker.Make.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationProductFlags>("productFlags", ProductFlags);
             writer.WriteStringValue("productName", ProductName);
             writer.WriteIntValue("scenarios", Scenarios);
+            writer.WriteStringValue("securityContact", SecurityContact);
             writer.WriteStringValue("serviceName", ServiceName);
             writer.WriteStringValue("ssoType", SsoType);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.PatchOrganizationsByOrganizationId200ResponseOrganizationTeamsItem>("teams", Teams);

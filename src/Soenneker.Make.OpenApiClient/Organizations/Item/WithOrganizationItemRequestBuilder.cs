@@ -18,6 +18,7 @@ using Soenneker.Make.OpenApiClient.Organizations.Item.Payments;
 using Soenneker.Make.OpenApiClient.Organizations.Item.Policies;
 using Soenneker.Make.OpenApiClient.Organizations.Item.PrivateSpacesSettings;
 using Soenneker.Make.OpenApiClient.Organizations.Item.Scenarios;
+using Soenneker.Make.OpenApiClient.Organizations.Item.SecurityContact;
 using Soenneker.Make.OpenApiClient.Organizations.Item.SsoCertificates;
 using Soenneker.Make.OpenApiClient.Organizations.Item.Subscription;
 using Soenneker.Make.OpenApiClient.Organizations.Item.SubscriptionFree;
@@ -110,6 +111,11 @@ namespace Soenneker.Make.OpenApiClient.Organizations.Item
         public global::Soenneker.Make.OpenApiClient.Organizations.Item.Scenarios.ScenariosRequestBuilder Scenarios
         {
             get => new global::Soenneker.Make.OpenApiClient.Organizations.Item.Scenarios.ScenariosRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The securityContact property</summary>
+        public global::Soenneker.Make.OpenApiClient.Organizations.Item.SecurityContact.SecurityContactRequestBuilder SecurityContact
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Organizations.Item.SecurityContact.SecurityContactRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The ssoCertificates property</summary>
         public global::Soenneker.Make.OpenApiClient.Organizations.Item.SsoCertificates.SsoCertificatesRequestBuilder SsoCertificates

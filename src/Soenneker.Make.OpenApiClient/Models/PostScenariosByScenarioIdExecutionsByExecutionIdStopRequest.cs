@@ -19,6 +19,8 @@ namespace Soenneker.Make.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("force") is null) { _explicitNullValueForce = default!; _explicitNullProperties?.Remove("force"); }
             else if (parseNode.GetChildNode("force") is { } nullNodeForce && nullNodeForce.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Force = null;
+            if (parseNode.GetChildNode("stopReason") is null) { _explicitNullValueStopReason = default!; _explicitNullProperties?.Remove("stopReason"); }
+            else if (parseNode.GetChildNode("stopReason") is { } nullNodeStopReason && nullNodeStopReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StopReason = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -26,6 +28,16 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <summary>If set to `true`, the execution is terminated immediately. If set to `false` or omitted, the execution stops after the current module finishes.</summary>
         public bool? Force { get => _explicitNullValueForce; set { _explicitNullValueForce = value; AdditionalData?.Remove("force"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("force"); else _explicitNullProperties?.Remove("force"); } }
         private bool? _explicitNullValueForce = default!;
+        /// <summary>Why the execution is stopped. Shown with the stop in the execution&apos;s log when the stopped execution was waiting (for example on a timed Wait).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? StopReason { get => _explicitNullValueStopReason; set { _explicitNullValueStopReason = value; AdditionalData?.Remove("stopReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stopReason"); else _explicitNullProperties?.Remove("stopReason"); } }
+        private string? _explicitNullValueStopReason = default!;
+#nullable restore
+#else
+        public string StopReason { get => _explicitNullValueStopReason; set { _explicitNullValueStopReason = value; AdditionalData?.Remove("stopReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stopReason"); else _explicitNullProperties?.Remove("stopReason"); } }
+        private string _explicitNullValueStopReason = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Make.OpenApiClient.Models.PostScenariosByScenarioIdExecutionsByExecutionIdStopRequest"/> and sets the default values.
         /// </summary>
@@ -53,6 +65,7 @@ namespace Soenneker.Make.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "force", n => { Force = n.GetBoolValue(); } },
+                { "stopReason", n => { StopReason = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -63,6 +76,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("force", Force);
+            writer.WriteStringValue("stopReason", StopReason);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

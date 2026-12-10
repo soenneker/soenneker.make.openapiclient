@@ -21,6 +21,8 @@ namespace Soenneker.Make.OpenApiClient.Models
             else if (parseNode.GetChildNode("countryId") is { } nullNodeCountryId && nullNodeCountryId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CountryId = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("securityContact") is null) { _explicitNullValueSecurityContact = default!; _explicitNullProperties?.Remove("securityContact"); }
+            else if (parseNode.GetChildNode("securityContact") is { } nullNodeSecurityContact && nullNodeSecurityContact.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SecurityContact = null;
             if (parseNode.GetChildNode("timezoneId") is null) { _explicitNullValueTimezoneId = default!; _explicitNullProperties?.Remove("timezoneId"); }
             else if (parseNode.GetChildNode("timezoneId") is { } nullNodeTimezoneId && nullNodeTimezoneId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TimezoneId = null;
         }
@@ -39,6 +41,16 @@ namespace Soenneker.Make.OpenApiClient.Models
 #else
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
+#endif
+        /// <summary>The email address Make uses to notify the organization about security incidents. Send `null` or an empty string to clear it; the organization owner&apos;s email is then used. Requires the organization edit permission. Only available when the security contact feature is enabled for the organization; otherwise the parameter is ignored.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SecurityContact { get => _explicitNullValueSecurityContact; set { _explicitNullValueSecurityContact = value; AdditionalData?.Remove("securityContact"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("securityContact"); else _explicitNullProperties?.Remove("securityContact"); } }
+        private string? _explicitNullValueSecurityContact = default!;
+#nullable restore
+#else
+        public string SecurityContact { get => _explicitNullValueSecurityContact; set { _explicitNullValueSecurityContact = value; AdditionalData?.Remove("securityContact"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("securityContact"); else _explicitNullProperties?.Remove("securityContact"); } }
+        private string _explicitNullValueSecurityContact = default!;
 #endif
         /// <summary>The ID of the timezone associated with the organization. Get the `timezoneId` values with the API call `GET /enums/timezones`.</summary>
         public int? TimezoneId { get => _explicitNullValueTimezoneId; set { _explicitNullValueTimezoneId = value; AdditionalData?.Remove("timezoneId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("timezoneId"); else _explicitNullProperties?.Remove("timezoneId"); } }
@@ -66,10 +78,11 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "countryId", n => { CountryId = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "securityContact", n => { SecurityContact = n.GetStringValue(); } },
                 { "timezoneId", n => { TimezoneId = n.GetIntValue(); } },
             };
         }
@@ -82,6 +95,7 @@ namespace Soenneker.Make.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("countryId", CountryId);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("securityContact", SecurityContact);
             writer.WriteIntValue("timezoneId", TimezoneId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
