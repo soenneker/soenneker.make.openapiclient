@@ -52,7 +52,7 @@ namespace Soenneker.Make.OpenApiClient.Affiliate.PartnerRegister
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartnerRegister200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartnerRegister200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Registers the user as a partner in the affiliate program. Send the variant matching the `payoutMethod` returned by`GET /affiliate/partner-register`.A `wise` partner sends the Wise payout details. A `stripe` partner sends a country instead; a Stripe recipientaccount is created with the partner. Request the link to Stripe onboarding with`POST /affiliate/recipient/onboarding-link`.
+        /// Registers the user as a partner in the affiliate program. Send the variant matching the `payoutMethod` returned by`GET /affiliate/partner-register`.A `wise` partner sends the Wise payout details. A `stripe` partner sends a country instead; a Stripe recipientaccount is created with the partner. Request the link to Stripe onboarding with`POST /affiliate/recipient/account-link`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.PostAffiliatePartnerRegister200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -91,7 +91,7 @@ namespace Soenneker.Make.OpenApiClient.Affiliate.PartnerRegister
             return requestInfo;
         }
         /// <summary>
-        /// Registers the user as a partner in the affiliate program. Send the variant matching the `payoutMethod` returned by`GET /affiliate/partner-register`.A `wise` partner sends the Wise payout details. A `stripe` partner sends a country instead; a Stripe recipientaccount is created with the partner. Request the link to Stripe onboarding with`POST /affiliate/recipient/onboarding-link`.
+        /// Registers the user as a partner in the affiliate program. Send the variant matching the `payoutMethod` returned by`GET /affiliate/partner-register`.A `wise` partner sends the Wise payout details. A `stripe` partner sends a country instead; a Stripe recipientaccount is created with the partner. Request the link to Stripe onboarding with`POST /affiliate/recipient/account-link`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

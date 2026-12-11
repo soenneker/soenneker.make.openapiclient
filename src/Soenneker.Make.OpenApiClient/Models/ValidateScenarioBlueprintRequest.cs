@@ -23,7 +23,7 @@ namespace Soenneker.Make.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The blueprint to scan, as a JSON object. Unlike the create and update scenario endpoints, which take the blueprint as a string, this route takes the parsed object, so parse a blueprint string first. Omit it, or send `null`, to scan the stored blueprint.</summary>
+        /// <summary>The blueprint to validate, as a JSON object. Unlike the create and update scenario endpoints, which take the blueprint as a string, this route takes the parsed object, so parse a blueprint string first. Omit it, or send `null`, to validate the stored blueprint.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprintRequestBlueprint? Blueprint { get => _explicitNullValueBlueprint; set { _explicitNullValueBlueprint = value; AdditionalData?.Remove("blueprint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("blueprint"); else _explicitNullProperties?.Remove("blueprint"); } }

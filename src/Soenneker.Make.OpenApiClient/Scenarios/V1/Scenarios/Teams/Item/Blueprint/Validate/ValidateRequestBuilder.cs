@@ -34,7 +34,7 @@ namespace Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios.Teams.Item.Bluepri
         {
         }
         /// <summary>
-        /// The same scan as `validateScenarioBlueprint`, for a scenario that has no id yet because it was never saved. The blueprint is scanned under the team it will be saved in.There is no stored blueprint to fall back to, so `blueprint` is required.A finding names the place (`pointer`, `moduleId`, `fieldName`) and what to do instead. It never contains the secret itself.
+        /// Runs the same validation as `validateScenarioBlueprint` (structure, team-scoped reference, and plan checks plus plain-text secret scanning) for a scenario that has no id yet because it was never saved. The blueprint is validated under the team it will be saved in.There is no stored blueprint to fall back to, so `blueprint` is required.A finding names the place (`pointer`, `moduleId`, `fieldName` — a key name, never a secret value) and what to do instead.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.ValidateTeamBlueprint200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -54,7 +54,7 @@ namespace Soenneker.Make.OpenApiClient.Scenarios.V1.Scenarios.Teams.Item.Bluepri
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.ValidateTeamBlueprint200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.ValidateTeamBlueprint200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The same scan as `validateScenarioBlueprint`, for a scenario that has no id yet because it was never saved. The blueprint is scanned under the team it will be saved in.There is no stored blueprint to fall back to, so `blueprint` is required.A finding names the place (`pointer`, `moduleId`, `fieldName`) and what to do instead. It never contains the secret itself.
+        /// Runs the same validation as `validateScenarioBlueprint` (structure, team-scoped reference, and plan checks plus plain-text secret scanning) for a scenario that has no id yet because it was never saved. The blueprint is validated under the team it will be saved in.There is no stored blueprint to fall back to, so `blueprint` is required.A finding names the place (`pointer`, `moduleId`, `fieldName` — a key name, never a secret value) and what to do instead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

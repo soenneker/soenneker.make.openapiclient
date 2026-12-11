@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Make.OpenApiClient.Models
 {
     /// <summary>
-    /// The blueprint to scan, as a JSON object. Unlike the create and update scenario endpoints, which take the blueprint as a string, this route takes the parsed object, so parse a blueprint string first. Omit it, or send `null`, to scan the stored blueprint.
+    /// The blueprint to validate, as a JSON object. Unlike the create and update scenario endpoints, which take the blueprint as a string, this route takes the parsed object, so parse a blueprint string first. Omit it, or send `null`, to validate the stored blueprint.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ValidateScenarioBlueprintRequestBlueprint : IAdditionalDataHolder, IParsable

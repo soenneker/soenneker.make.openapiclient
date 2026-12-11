@@ -19,13 +19,15 @@ namespace Soenneker.Make.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("findings") is null) { _explicitNullValueFindings = default!; _explicitNullProperties?.Remove("findings"); }
             else if (parseNode.GetChildNode("findings") is { } nullNodeFindings && nullNodeFindings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Findings = null;
+            if (parseNode.GetChildNode("referenceChecks") is null) { _explicitNullValueReferenceChecks = default!; _explicitNullProperties?.Remove("referenceChecks"); }
+            else if (parseNode.GetChildNode("referenceChecks") is { } nullNodeReferenceChecks && nullNodeReferenceChecks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReferenceChecks = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Most serious first, then in blueprint order. At most 500 are returned.</summary>
+        /// <summary>Structure, reference, and entitlement findings first, then secret warnings — highest severity first, then in blueprint order. At most 500 of each kind are returned.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseFindingsItem>? Findings { get => _explicitNullValueFindings; set { _explicitNullValueFindings = value; AdditionalData?.Remove("findings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("findings"); else _explicitNullProperties?.Remove("findings"); } }
@@ -35,7 +37,10 @@ namespace Soenneker.Make.OpenApiClient.Models
         public List<global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseFindingsItem> Findings { get => _explicitNullValueFindings; set { _explicitNullValueFindings = value; AdditionalData?.Remove("findings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("findings"); else _explicitNullProperties?.Remove("findings"); } }
         private List<global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseFindingsItem> _explicitNullValueFindings = default!;
 #endif
-        /// <summary>The blueprint itself: `valid` unless it is structurally broken. Secret findings never change it, so this is `valid` for now.</summary>
+        /// <summary>`performed` when all reference checks ran; `skipped` when the blueprint exceeded the module or nesting limit (always accompanied by a `blueprint-too-large` finding and `status: invalid`); `failed` when reading reference tables failed; `partial` when one or more IML strings could not be parsed or exceeded the IML size budget, or (unsaved scenarios only) the NUL-byte scan hit its node limit.</summary>
+        public global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseReferenceChecks? ReferenceChecks { get => _explicitNullValueReferenceChecks; set { _explicitNullValueReferenceChecks = value; AdditionalData?.Remove("referenceChecks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("referenceChecks"); else _explicitNullProperties?.Remove("referenceChecks"); } }
+        private global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseReferenceChecks? _explicitNullValueReferenceChecks = default!;
+        /// <summary>`invalid` when any non-`secret` finding is present (including `blueprint-too-large`, which also sets `referenceChecks: skipped`). `valid` when no non-`secret` finding was found and all reference checks ran (`referenceChecks: performed`), even if `secret` warnings were found. `incomplete` when no non-`secret` finding was found in the checks that ran, but `referenceChecks` was `failed` or `partial`.</summary>
         public global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseStatus? _explicitNullValueStatus = default!;
         /// <summary>
@@ -64,6 +69,7 @@ namespace Soenneker.Make.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "findings", n => { Findings = n.GetCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseFindingsItem>(global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseFindingsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "referenceChecks", n => { var parsed = n.GetEnumValue<global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseReferenceChecks>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueReferenceChecks = default; _explicitNullProperties?.Remove("referenceChecks"); AdditionalData["referenceChecks"] = unknown; } else { ReferenceChecks = parsed; AdditionalData.Remove("referenceChecks"); } } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
             };
         }
@@ -75,6 +81,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseFindingsItem>("findings", Findings);
+            writer.WriteEnumValue<global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseReferenceChecks>("referenceChecks", ReferenceChecks);
             writer.WriteEnumValue<global::Soenneker.Make.OpenApiClient.Models.ValidateScenarioBlueprint200ResponseStatus>("status", Status);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

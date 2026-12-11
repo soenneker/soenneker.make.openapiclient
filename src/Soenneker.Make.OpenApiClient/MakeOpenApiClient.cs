@@ -43,6 +43,7 @@ using Soenneker.Make.OpenApiClient.Modules;
 using Soenneker.Make.OpenApiClient.Notifications;
 using Soenneker.Make.OpenApiClient.Oauth;
 using Soenneker.Make.OpenApiClient.Organizations;
+using Soenneker.Make.OpenApiClient.Pages;
 using Soenneker.Make.OpenApiClient.Ping;
 using Soenneker.Make.OpenApiClient.PrivateSpaces;
 using Soenneker.Make.OpenApiClient.Rpcs;
@@ -251,6 +252,11 @@ namespace Soenneker.Make.OpenApiClient
         public global::Soenneker.Make.OpenApiClient.Organizations.OrganizationsRequestBuilder Organizations
         {
             get => new global::Soenneker.Make.OpenApiClient.Organizations.OrganizationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The pages property</summary>
+        public global::Soenneker.Make.OpenApiClient.Pages.PagesRequestBuilder Pages
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Pages.PagesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The ping property</summary>
         public global::Soenneker.Make.OpenApiClient.Ping.PingRequestBuilder Ping

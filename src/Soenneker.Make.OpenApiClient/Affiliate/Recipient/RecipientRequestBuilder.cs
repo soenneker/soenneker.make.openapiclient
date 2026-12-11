@@ -2,7 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
-using Soenneker.Make.OpenApiClient.Affiliate.Recipient.OnboardingLink;
+using Soenneker.Make.OpenApiClient.Affiliate.Recipient.AccountLink;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -15,10 +15,10 @@ namespace Soenneker.Make.OpenApiClient.Affiliate.Recipient
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RecipientRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>The onboardingLink property</summary>
-        public global::Soenneker.Make.OpenApiClient.Affiliate.Recipient.OnboardingLink.OnboardingLinkRequestBuilder OnboardingLink
+        /// <summary>The accountLink property</summary>
+        public global::Soenneker.Make.OpenApiClient.Affiliate.Recipient.AccountLink.AccountLinkRequestBuilder AccountLink
         {
-            get => new global::Soenneker.Make.OpenApiClient.Affiliate.Recipient.OnboardingLink.OnboardingLinkRequestBuilder(PathParameters, RequestAdapter);
+            get => new global::Soenneker.Make.OpenApiClient.Affiliate.Recipient.AccountLink.AccountLinkRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Make.OpenApiClient.Affiliate.Recipient.RecipientRequestBuilder"/> and sets the default values.

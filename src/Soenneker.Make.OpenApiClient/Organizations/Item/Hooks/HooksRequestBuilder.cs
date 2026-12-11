@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Make.OpenApiClient.Models;
+using Soenneker.Make.OpenApiClient.Organizations.Item.Hooks.Report;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,6 +18,11 @@ namespace Soenneker.Make.OpenApiClient.Organizations.Item.Hooks
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class HooksRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The report property</summary>
+        public global::Soenneker.Make.OpenApiClient.Organizations.Item.Hooks.Report.ReportRequestBuilder Report
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Organizations.Item.Hooks.Report.ReportRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Make.OpenApiClient.Organizations.Item.Hooks.HooksRequestBuilder"/> and sets the default values.
         /// </summary>

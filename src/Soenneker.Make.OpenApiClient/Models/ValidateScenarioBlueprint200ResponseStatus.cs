@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Make.OpenApiClient.Models
 {
-    /// <summary>The blueprint itself: `valid` unless it is structurally broken. Secret findings never change it, so this is `valid` for now.</summary>
+    /// <summary>`invalid` when any non-`secret` finding is present (including `blueprint-too-large`, which also sets `referenceChecks: skipped`). `valid` when no non-`secret` finding was found and all reference checks ran (`referenceChecks: performed`), even if `secret` warnings were found. `incomplete` when no non-`secret` finding was found in the checks that ran, but `referenceChecks` was `failed` or `partial`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ValidateScenarioBlueprint200ResponseStatus
     {
@@ -14,6 +14,10 @@ namespace Soenneker.Make.OpenApiClient.Models
         [EnumMember(Value = "invalid")]
         #pragma warning disable CS1591
         Invalid,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "incomplete")]
+        #pragma warning disable CS1591
+        Incomplete,
         #pragma warning restore CS1591
     }
 }

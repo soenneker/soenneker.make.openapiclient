@@ -85,7 +85,7 @@ namespace Soenneker.Make.OpenApiClient.Imt.AppsMeta
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AppsMetaRequestBuilderGetQueryParameters 
         {
-            /// <summary>If set, the custom apps also include the apps installed into this organization, still returning all verified apps.With an API token or OAuth token bound to an organization, the token&apos;s organization is used when omitted, and anotherorganization can&apos;t be named (`401`).Has no effect if skipSdkApps is set to true</summary>
+            /// <summary>If set, the custom apps also include the apps installed into this organization, still returning all verified apps.An API token or OAuth token bound to an organization can&apos;t name another organization (`401`). When omitted, such atoken&apos;s requests are rate-limited by its organization, and the response has no organization&apos;s installed apps.Has no effect if skipSdkApps is set to true</summary>
             [QueryParameter("organizationId")]
             public int? OrganizationId { get; set; }
             /// <summary>If set to true, custom apps will be excluded from response. These are either apps developed by the requesters organisationor installed from a shared link</summary>

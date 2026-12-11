@@ -34,7 +34,7 @@ namespace Soenneker.Make.OpenApiClient.Affiliate.Partner
         {
         }
         /// <summary>
-        /// Returns the user&apos;s affiliate partner, mainly the status of its Stripe payout recipient. Fields the partner hasnot filled in are left out.For `stripe` partners, `stripeRecipientStatus` is the state of the Stripe payout recipient; payout details aremanaged in Stripe, see `POST /affiliate/recipient/onboarding-link`.
+        /// Returns the user&apos;s affiliate partner, mainly the status of its Stripe payout recipient. Fields the partner hasnot filled in are left out.For `stripe` partners, `stripeRecipientStatus` is the state of the Stripe payout recipient; payout details aremanaged in Stripe, see `POST /affiliate/recipient/account-link`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartner200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Make.OpenApiClient.Affiliate.Partner
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartner200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartner200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the user&apos;s affiliate partner, mainly the status of its Stripe payout recipient. Fields the partner hasnot filled in are left out.For `stripe` partners, `stripeRecipientStatus` is the state of the Stripe payout recipient; payout details aremanaged in Stripe, see `POST /affiliate/recipient/onboarding-link`.
+        /// Returns the user&apos;s affiliate partner, mainly the status of its Stripe payout recipient. Fields the partner hasnot filled in are left out.For `stripe` partners, `stripeRecipientStatus` is the state of the Stripe payout recipient; payout details aremanaged in Stripe, see `POST /affiliate/recipient/account-link`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

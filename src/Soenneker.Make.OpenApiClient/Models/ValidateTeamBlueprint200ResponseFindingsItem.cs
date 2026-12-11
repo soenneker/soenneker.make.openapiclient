@@ -17,6 +17,8 @@ namespace Soenneker.Make.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("category") is null) { _explicitNullValueCategory = default!; _explicitNullProperties?.Remove("category"); }
+            else if (parseNode.GetChildNode("category") is { } nullNodeCategory && nullNodeCategory.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Category = null;
             if (parseNode.GetChildNode("docsUrl") is null) { _explicitNullValueDocsUrl = default!; _explicitNullProperties?.Remove("docsUrl"); }
             else if (parseNode.GetChildNode("docsUrl") is { } nullNodeDocsUrl && nullNodeDocsUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DocsUrl = null;
             if (parseNode.GetChildNode("fieldName") is null) { _explicitNullValueFieldName = default!; _explicitNullProperties?.Remove("fieldName"); }
@@ -39,6 +41,16 @@ namespace Soenneker.Make.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Kind of finding. Known values: `secret` (plain-text credential warning; never makes `status` `invalid`), `structure`, `reference`, and `entitlement` (non-secret findings that make `status` `invalid`; `blueprint-too-large` uses `structure` even though it indicates the blueprint exceeded validation limits rather than being guaranteed save-blocking). New categories may be added over time.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Category { get => _explicitNullValueCategory; set { _explicitNullValueCategory = value; AdditionalData?.Remove("category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("category"); else _explicitNullProperties?.Remove("category"); } }
+        private string? _explicitNullValueCategory = default!;
+#nullable restore
+#else
+        public string Category { get => _explicitNullValueCategory; set { _explicitNullValueCategory = value; AdditionalData?.Remove("category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("category"); else _explicitNullProperties?.Remove("category"); } }
+        private string _explicitNullValueCategory = default!;
+#endif
         /// <summary>The docsUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -49,7 +61,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public string DocsUrl { get => _explicitNullValueDocsUrl; set { _explicitNullValueDocsUrl = value; AdditionalData?.Remove("docsUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("docsUrl"); else _explicitNullProperties?.Remove("docsUrl"); } }
         private string _explicitNullValueDocsUrl = default!;
 #endif
-        /// <summary>The header, parameter or field to look for. Never the secret.</summary>
+        /// <summary>The header, parameter, or field key name to look for. Never contains a secret value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FieldName { get => _explicitNullValueFieldName; set { _explicitNullValueFieldName = value; AdditionalData?.Remove("fieldName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fieldName"); else _explicitNullProperties?.Remove("fieldName"); } }
@@ -69,7 +81,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public string Message { get => _explicitNullValueMessage; set { _explicitNullValueMessage = value; AdditionalData?.Remove("message"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("message"); else _explicitNullProperties?.Remove("message"); } }
         private string _explicitNullValueMessage = default!;
 #endif
-        /// <summary>The module the string sits in. Absent for a string outside any module.</summary>
+        /// <summary>The module the finding sits in. Absent for a finding outside any module.</summary>
         public int? ModuleId { get => _explicitNullValueModuleId; set { _explicitNullValueModuleId = value; AdditionalData?.Remove("moduleId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("moduleId"); else _explicitNullProperties?.Remove("moduleId"); } }
         private int? _explicitNullValueModuleId = default!;
         /// <summary>The moduleType property</summary>
@@ -82,7 +94,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public string ModuleType { get => _explicitNullValueModuleType; set { _explicitNullValueModuleType = value; AdditionalData?.Remove("moduleType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("moduleType"); else _explicitNullProperties?.Remove("moduleType"); } }
         private string _explicitNullValueModuleType = default!;
 #endif
-        /// <summary>RFC 6901 JSON Pointer from the blueprint root to the string that holds the secret.</summary>
+        /// <summary>RFC 6901 JSON Pointer from the blueprint root to the offending value or module.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Pointer { get => _explicitNullValuePointer; set { _explicitNullValuePointer = value; AdditionalData?.Remove("pointer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pointer"); else _explicitNullProperties?.Remove("pointer"); } }
@@ -102,10 +114,17 @@ namespace Soenneker.Make.OpenApiClient.Models
         public string Remediation { get => _explicitNullValueRemediation; set { _explicitNullValueRemediation = value; AdditionalData?.Remove("remediation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("remediation"); else _explicitNullProperties?.Remove("remediation"); } }
         private string _explicitNullValueRemediation = default!;
 #endif
-        /// <summary>The ruleId property</summary>
-        public global::Soenneker.Make.OpenApiClient.Models.ValidateTeamBlueprint200ResponseFindingsItemRuleId? RuleId { get => _explicitNullValueRuleId; set { _explicitNullValueRuleId = value; AdditionalData?.Remove("ruleId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ruleId"); else _explicitNullProperties?.Remove("ruleId"); } }
-        private global::Soenneker.Make.OpenApiClient.Models.ValidateTeamBlueprint200ResponseFindingsItemRuleId? _explicitNullValueRuleId = default!;
-        /// <summary>The severity property</summary>
+        /// <summary>Identifier of the rule that produced the finding. Known secret rules: `secret-in-header`, `secret-in-query-parameter`, `secret-in-field`, `credentials-in-url`, `known-token-format`. Known structure, reference, and entitlement rules: `blueprint-too-large`, `blueprint-malformed`, `module-id-missing`, `module-id-invalid`, `module-id-duplicate`, `if-else-branch-type-missing`, `if-else-branch-type-invalid`, `if-else-else-has-conditions`, `if-else-multiple-else`, `merge-missing-after-if-else`, `merge-not-adjacent`, `merge-output-count-mismatch`, `merge-filter-count-mismatch`, `merge-without-merged-branches`, `merge-without-if-else`, `merge-output-mappings-empty`, `reference-value-invalid`, `personal-connection-not-allowed`, `device-scope-missing`, `module-not-found`, `connection-not-found`, `connection-not-usable`, `key-not-found`, `device-not-found`, `hook-not-found`, `hook-not-webhook`, `hook-already-assigned`, `device-already-assigned`, `udt-not-found`, `datastore-not-found`, `scenario-not-found`, `variable-not-defined`, `slots-over-license`. New rules may be added over time.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RuleId { get => _explicitNullValueRuleId; set { _explicitNullValueRuleId = value; AdditionalData?.Remove("ruleId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ruleId"); else _explicitNullProperties?.Remove("ruleId"); } }
+        private string? _explicitNullValueRuleId = default!;
+#nullable restore
+#else
+        public string RuleId { get => _explicitNullValueRuleId; set { _explicitNullValueRuleId = value; AdditionalData?.Remove("ruleId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ruleId"); else _explicitNullProperties?.Remove("ruleId"); } }
+        private string _explicitNullValueRuleId = default!;
+#endif
+        /// <summary>Severity of the finding. Structure, reference, and entitlement findings are always `high`; `info` is reserved and not currently emitted.</summary>
         public global::Soenneker.Make.OpenApiClient.Models.ValidateTeamBlueprint200ResponseFindingsItemSeverity? Severity { get => _explicitNullValueSeverity; set { _explicitNullValueSeverity = value; AdditionalData?.Remove("severity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("severity"); else _explicitNullProperties?.Remove("severity"); } }
         private global::Soenneker.Make.OpenApiClient.Models.ValidateTeamBlueprint200ResponseFindingsItemSeverity? _explicitNullValueSeverity = default!;
         /// <summary>
@@ -131,8 +150,9 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
+                { "category", n => { Category = n.GetStringValue(); } },
                 { "docsUrl", n => { DocsUrl = n.GetStringValue(); } },
                 { "fieldName", n => { FieldName = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
@@ -140,7 +160,7 @@ namespace Soenneker.Make.OpenApiClient.Models
                 { "moduleType", n => { ModuleType = n.GetStringValue(); } },
                 { "pointer", n => { Pointer = n.GetStringValue(); } },
                 { "remediation", n => { Remediation = n.GetStringValue(); } },
-                { "ruleId", n => { var parsed = n.GetEnumValue<global::Soenneker.Make.OpenApiClient.Models.ValidateTeamBlueprint200ResponseFindingsItemRuleId>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRuleId = default; _explicitNullProperties?.Remove("ruleId"); AdditionalData["ruleId"] = unknown; } else { RuleId = parsed; AdditionalData.Remove("ruleId"); } } },
+                { "ruleId", n => { RuleId = n.GetStringValue(); } },
                 { "severity", n => { var parsed = n.GetEnumValue<global::Soenneker.Make.OpenApiClient.Models.ValidateTeamBlueprint200ResponseFindingsItemSeverity>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSeverity = default; _explicitNullProperties?.Remove("severity"); AdditionalData["severity"] = unknown; } else { Severity = parsed; AdditionalData.Remove("severity"); } } },
             };
         }
@@ -151,6 +171,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("category", Category);
             writer.WriteStringValue("docsUrl", DocsUrl);
             writer.WriteStringValue("fieldName", FieldName);
             writer.WriteStringValue("message", Message);
@@ -158,7 +179,7 @@ namespace Soenneker.Make.OpenApiClient.Models
             writer.WriteStringValue("moduleType", ModuleType);
             writer.WriteStringValue("pointer", Pointer);
             writer.WriteStringValue("remediation", Remediation);
-            writer.WriteEnumValue<global::Soenneker.Make.OpenApiClient.Models.ValidateTeamBlueprint200ResponseFindingsItemRuleId>("ruleId", RuleId);
+            writer.WriteStringValue("ruleId", RuleId);
             writer.WriteEnumValue<global::Soenneker.Make.OpenApiClient.Models.ValidateTeamBlueprint200ResponseFindingsItemSeverity>("severity", Severity);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

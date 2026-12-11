@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Make.OpenApiClient.Models
 {
+    /// <summary>Severity of the finding. Structure, reference, and entitlement findings are always `high`; `info` is reserved and not currently emitted.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum ValidateTeamBlueprint200ResponseFindingsItemSeverity
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "high")]
         #pragma warning disable CS1591
