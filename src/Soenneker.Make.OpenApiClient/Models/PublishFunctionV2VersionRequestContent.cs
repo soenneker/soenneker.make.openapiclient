@@ -49,7 +49,8 @@ namespace Soenneker.Make.OpenApiClient.Models
         public List<global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2VersionRequestContentEndpointsItem> Endpoints { get => _explicitNullValueEndpoints; set { _explicitNullValueEndpoints = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("endpoints"); else _explicitNullProperties?.Remove("endpoints"); } }
         private List<global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2VersionRequestContentEndpointsItem> _explicitNullValueEndpoints = default!;
 #endif
-        /// <summary>Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft2020-12. `{}` is the explicit permissive schema. Each side is limited to 64 KiB canonicalUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total compositionbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.Remote, dynamic, recursive, and non-fragment references are rejected.</summary>
+        /// <summary>Optional compatibility assertion. Omit this field; the server derives the input contractfrom source. A supplied schema must exactly match the generated schema, including descriptions.A mismatch returns HTTP 400 with code SC400 and a schema-mismatch diagnostic in details.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2VersionRequestContentInputSchema? InputSchema { get => _explicitNullValueInputSchema; set { _explicitNullValueInputSchema = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inputSchema"); else _explicitNullProperties?.Remove("inputSchema"); } }
@@ -59,7 +60,8 @@ namespace Soenneker.Make.OpenApiClient.Models
         public global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2VersionRequestContentInputSchema InputSchema { get => _explicitNullValueInputSchema; set { _explicitNullValueInputSchema = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inputSchema"); else _explicitNullProperties?.Remove("inputSchema"); } }
         private global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2VersionRequestContentInputSchema _explicitNullValueInputSchema = default!;
 #endif
-        /// <summary>Optional authoritative output contract. Omission is equivalent to `{}` and is normalizedbefore validation, hashing, persistence, declaration generation, and execution.</summary>
+        /// <summary>Optional compatibility assertion. Omit this field; the server derives the output contractfrom source. A supplied schema must exactly match the generated schema, including descriptions.A mismatch returns HTTP 400 with code SC400 and a schema-mismatch diagnostic in details.Promise&lt;void&gt; produces an unconstrained output schema. Stored versions retain their schemas.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2VersionRequestContentOutputSchema? OutputSchema { get => _explicitNullValueOutputSchema; set { _explicitNullValueOutputSchema = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outputSchema"); else _explicitNullProperties?.Remove("outputSchema"); } }
@@ -69,7 +71,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2VersionRequestContentOutputSchema OutputSchema { get => _explicitNullValueOutputSchema; set { _explicitNullValueOutputSchema = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outputSchema"); else _explicitNullProperties?.Remove("outputSchema"); } }
         private global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2VersionRequestContentOutputSchema _explicitNullValueOutputSchema = default!;
 #endif
-        /// <summary>UTF-8 TypeScript source. The server enforces the documented source byte limit.</summary>
+        /// <summary>Complete UTF-8 TypeScript source with locally declared types for main&apos;s input and return value.The request is subject to the configured request-body size limit. The server generatesinputSchema and outputSchema from these types. Leading documentation comments (/** description */)on fields become descriptions, with leading // comments used when no JSDoc description is present.Nullable unions retain null; optional fields may be omitted. Define executable fallback values in code.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }

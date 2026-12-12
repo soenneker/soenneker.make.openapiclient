@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Make.OpenApiClient.Models
 {
     /// <summary>
-    /// Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft2020-12. `{}` is the explicit permissive schema. Each side is limited to 64 KiB canonicalUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total compositionbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.Remote, dynamic, recursive, and non-fragment references are rejected.
+    /// Server-derived JSON Schema contract, or the immutable contract stored with a historicalversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,a supplied schema is an optional assertion of the derived contract. `{}` is the explicitpermissive schema. Each side is limited to 64 KiB canonicalUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total compositionbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.Remote, dynamic, recursive, and non-fragment references are rejected.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GetFunctionV2Version200ResponseFunctionVersionOutputSchema : IAdditionalDataHolder, IParsable

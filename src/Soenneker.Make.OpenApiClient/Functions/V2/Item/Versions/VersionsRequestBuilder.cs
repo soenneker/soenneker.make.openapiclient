@@ -87,7 +87,6 @@ namespace Soenneker.Make.OpenApiClient.Functions.V2.Item.Versions
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2Version403Response">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2Version404Response">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2Version409Response">When receiving a 409 status code</exception>
-        /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2Version422Response">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2Version503Response">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -107,7 +106,6 @@ namespace Soenneker.Make.OpenApiClient.Functions.V2.Item.Versions
                 { "403", global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2Version403Response.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2Version404Response.CreateFromDiscriminatorValue },
                 { "409", global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2Version409Response.CreateFromDiscriminatorValue },
-                { "422", global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2Version422Response.CreateFromDiscriminatorValue },
                 { "503", global::Soenneker.Make.OpenApiClient.Models.PublishFunctionV2Version503Response.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },

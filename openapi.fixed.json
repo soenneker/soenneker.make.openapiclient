@@ -261,9 +261,22 @@
                 "schema": {
                   "$ref": "#/components/schemas/GetAdminFunctionsV2Trash400Response"
                 },
-                "example": {
-                  "code": "IM005",
-                  "message": "teamId must be a positive integer."
+                "examples": {
+                  "invalidTeam": {
+                    "value": {
+                      "code": "IM005",
+                      "message": "teamId must be a positive integer."
+                    }
+                  },
+                  "schemaMismatch": {
+                    "value": {
+                      "code": "SC400",
+                      "message": "Function source does not satisfy the runtime requirements.",
+                      "details": [
+                        "schema-mismatch: inputSchema is generated from main\u0027s types and documentation comments. Omit inputSchema from the request and edit the type in code."
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -22643,9 +22656,22 @@
                 "schema": {
                   "$ref": "#/components/schemas/GetFunctionEndpointCatalog400Response"
                 },
-                "example": {
-                  "code": "IM005",
-                  "message": "teamId must be a positive integer."
+                "examples": {
+                  "invalidTeam": {
+                    "value": {
+                      "code": "IM005",
+                      "message": "teamId must be a positive integer."
+                    }
+                  },
+                  "schemaMismatch": {
+                    "value": {
+                      "code": "SC400",
+                      "message": "Function source does not satisfy the runtime requirements.",
+                      "details": [
+                        "schema-mismatch: inputSchema is generated from main\u0027s types and documentation comments. Omit inputSchema from the request and edit the type in code."
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -22779,9 +22805,22 @@
                 "schema": {
                   "$ref": "#/components/schemas/GetFunctionEndpointTypes400Response"
                 },
-                "example": {
-                  "code": "IM005",
-                  "message": "teamId must be a positive integer."
+                "examples": {
+                  "invalidTeam": {
+                    "value": {
+                      "code": "IM005",
+                      "message": "teamId must be a positive integer."
+                    }
+                  },
+                  "schemaMismatch": {
+                    "value": {
+                      "code": "SC400",
+                      "message": "Function source does not satisfy the runtime requirements.",
+                      "details": [
+                        "schema-mismatch: inputSchema is generated from main\u0027s types and documentation comments. Omit inputSchema from the request and edit the type in code."
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -23007,8 +23046,29 @@
                           "active": true,
                           "latestVersion": {
                             "version": 3,
-                            "inputSchema": {},
-                            "outputSchema": {},
+                            "inputSchema": {
+                              "anyOf": [
+                                {
+                                  "type": "object"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "outputSchema": {
+                              "anyOf": [
+                                {
+                                  "type": "object"
+                                },
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
                             "connections": {
                               "crm": 22019
                             },
@@ -23055,9 +23115,22 @@
                 "schema": {
                   "$ref": "#/components/schemas/ListFunctionsV2400Response"
                 },
-                "example": {
-                  "code": "IM005",
-                  "message": "teamId must be a positive integer."
+                "examples": {
+                  "invalidTeam": {
+                    "value": {
+                      "code": "IM005",
+                      "message": "teamId must be a positive integer."
+                    }
+                  },
+                  "schemaMismatch": {
+                    "value": {
+                      "code": "SC400",
+                      "message": "Function source does not satisfy the runtime requirements.",
+                      "details": [
+                        "schema-mismatch: inputSchema is generated from main\u0027s types and documentation comments. Omit inputSchema from the request and edit the type in code."
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -23151,9 +23224,7 @@
                     "name": "normalizeInvoices",
                     "description": "Normalizes invoice records.",
                     "content": {
-                      "source": "export default async function main(input: Input): Promise\u003COutput\u003E {\n  return input;\n}\n",
-                      "inputSchema": {},
-                      "outputSchema": {},
+                      "source": "type Input = object | null;\ntype Output = object | string | null;\nexport default async function main(input: Input): Promise\u003COutput\u003E {\n  return input;\n}\n",
                       "connections": {
                         "crm": 22019
                       },
@@ -23236,8 +23307,29 @@
                         "active": false,
                         "latestVersion": {
                           "version": 1,
-                          "inputSchema": {},
-                          "outputSchema": {},
+                          "inputSchema": {
+                            "anyOf": [
+                              {
+                                "type": "object"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "outputSchema": {
+                            "anyOf": [
+                              {
+                                "type": "object"
+                              },
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "connections": {
                             "crm": 22019
                           },
@@ -23277,9 +23369,22 @@
                 "schema": {
                   "$ref": "#/components/schemas/CreateFunctionV2400Response"
                 },
-                "example": {
-                  "code": "IM005",
-                  "message": "teamId must be a positive integer."
+                "examples": {
+                  "invalidTeam": {
+                    "value": {
+                      "code": "IM005",
+                      "message": "teamId must be a positive integer."
+                    }
+                  },
+                  "schemaMismatch": {
+                    "value": {
+                      "code": "SC400",
+                      "message": "Function source does not satisfy the runtime requirements.",
+                      "details": [
+                        "schema-mismatch: inputSchema is generated from main\u0027s types and documentation comments. Omit inputSchema from the request and edit the type in code."
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -23353,32 +23458,6 @@
               }
             }
           },
-          "422": {
-            "description": "Static preflight or semantic validation rejected the request.",
-            "headers": {
-              "X-Request-ID": {
-                "description": "Correlation identifier for the request.",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "01J8G4M8Z2KJ5N6Q7R8S9T0VWX"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CreateFunctionV2422Response"
-                },
-                "example": {
-                  "code": "SC422",
-                  "message": "Static preflight rejected the submitted content.",
-                  "detail": {
-                    "reason": "sts_validation_failed"
-                  }
-                }
-              }
-            }
-          },
           "200": {
             "description": "Function and version \u00601\u0060 published.",
             "headers": {
@@ -23440,8 +23519,29 @@
                         "active": false,
                         "latestVersion": {
                           "version": 1,
-                          "inputSchema": {},
-                          "outputSchema": {},
+                          "inputSchema": {
+                            "anyOf": [
+                              {
+                                "type": "object"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "outputSchema": {
+                            "anyOf": [
+                              {
+                                "type": "object"
+                              },
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "connections": {
                             "crm": 22019
                           },
@@ -23540,8 +23640,29 @@
                         "active": true,
                         "latestVersion": {
                           "version": 3,
-                          "inputSchema": {},
-                          "outputSchema": {},
+                          "inputSchema": {
+                            "anyOf": [
+                              {
+                                "type": "object"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "outputSchema": {
+                            "anyOf": [
+                              {
+                                "type": "object"
+                              },
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "connections": {
                             "crm": 22019
                           },
@@ -23736,8 +23857,29 @@
                         "active": true,
                         "latestVersion": {
                           "version": 3,
-                          "inputSchema": {},
-                          "outputSchema": {},
+                          "inputSchema": {
+                            "anyOf": [
+                              {
+                                "type": "object"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "outputSchema": {
+                            "anyOf": [
+                              {
+                                "type": "object"
+                              },
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "connections": {
                             "crm": 22019
                           },
@@ -23777,9 +23919,22 @@
                 "schema": {
                   "$ref": "#/components/schemas/UpdateFunctionV2400Response"
                 },
-                "example": {
-                  "code": "IM005",
-                  "message": "teamId must be a positive integer."
+                "examples": {
+                  "invalidTeam": {
+                    "value": {
+                      "code": "IM005",
+                      "message": "teamId must be a positive integer."
+                    }
+                  },
+                  "schemaMismatch": {
+                    "value": {
+                      "code": "SC400",
+                      "message": "Function source does not satisfy the runtime requirements.",
+                      "details": [
+                        "schema-mismatch: inputSchema is generated from main\u0027s types and documentation comments. Omit inputSchema from the request and edit the type in code."
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -24158,8 +24313,29 @@
                         "active": true,
                         "latestVersion": {
                           "version": 3,
-                          "inputSchema": {},
-                          "outputSchema": {},
+                          "inputSchema": {
+                            "anyOf": [
+                              {
+                                "type": "object"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "outputSchema": {
+                            "anyOf": [
+                              {
+                                "type": "object"
+                              },
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "connections": {
                             "crm": 22019
                           },
@@ -24199,9 +24375,22 @@
                 "schema": {
                   "$ref": "#/components/schemas/ActivateFunctionV2400Response"
                 },
-                "example": {
-                  "code": "IM005",
-                  "message": "teamId must be a positive integer."
+                "examples": {
+                  "invalidTeam": {
+                    "value": {
+                      "code": "IM005",
+                      "message": "teamId must be a positive integer."
+                    }
+                  },
+                  "schemaMismatch": {
+                    "value": {
+                      "code": "SC400",
+                      "message": "Function source does not satisfy the runtime requirements.",
+                      "details": [
+                        "schema-mismatch: inputSchema is generated from main\u0027s types and documentation comments. Omit inputSchema from the request and edit the type in code."
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -24463,9 +24652,22 @@
                 "schema": {
                   "$ref": "#/components/schemas/DeactivateFunctionV2400Response"
                 },
-                "example": {
-                  "code": "IM005",
-                  "message": "teamId must be a positive integer."
+                "examples": {
+                  "invalidTeam": {
+                    "value": {
+                      "code": "IM005",
+                      "message": "teamId must be a positive integer."
+                    }
+                  },
+                  "schemaMismatch": {
+                    "value": {
+                      "code": "SC400",
+                      "message": "Function source does not satisfy the runtime requirements.",
+                      "details": [
+                        "schema-mismatch: inputSchema is generated from main\u0027s types and documentation comments. Omit inputSchema from the request and edit the type in code."
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -24704,8 +24906,29 @@
                       "versions": [
                         {
                           "version": 3,
-                          "inputSchema": {},
-                          "outputSchema": {},
+                          "inputSchema": {
+                            "anyOf": [
+                              {
+                                "type": "object"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "outputSchema": {
+                            "anyOf": [
+                              {
+                                "type": "object"
+                              },
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "connections": {
                             "crm": 22019
                           },
@@ -24830,9 +25053,7 @@
                   "value": {
                     "expectedLatestVersion": 3,
                     "content": {
-                      "source": "export default async function main(input: Input): Promise\u003COutput\u003E {\n  return input;\n}\n",
-                      "inputSchema": {},
-                      "outputSchema": {},
+                      "source": "type Input = object | null;\ntype Output = object | string | null;\nexport default async function main(input: Input): Promise\u003COutput\u003E {\n  return input;\n}\n",
                       "connections": {
                         "crm": 22019
                       },
@@ -24902,8 +25123,29 @@
                     "value": {
                       "functionVersion": {
                         "version": 3,
-                        "inputSchema": {},
-                        "outputSchema": {},
+                        "inputSchema": {
+                          "anyOf": [
+                            {
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "outputSchema": {
+                          "anyOf": [
+                            {
+                              "type": "object"
+                            },
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "connections": {
                           "crm": 22019
                         },
@@ -24940,9 +25182,22 @@
                 "schema": {
                   "$ref": "#/components/schemas/PublishFunctionV2Version400Response"
                 },
-                "example": {
-                  "code": "IM005",
-                  "message": "teamId must be a positive integer."
+                "examples": {
+                  "invalidTeam": {
+                    "value": {
+                      "code": "IM005",
+                      "message": "teamId must be a positive integer."
+                    }
+                  },
+                  "schemaMismatch": {
+                    "value": {
+                      "code": "SC400",
+                      "message": "Function source does not satisfy the runtime requirements.",
+                      "details": [
+                        "schema-mismatch: inputSchema is generated from main\u0027s types and documentation comments. Omit inputSchema from the request and edit the type in code."
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -25039,32 +25294,6 @@
               }
             }
           },
-          "422": {
-            "description": "Static preflight or semantic validation rejected the request.",
-            "headers": {
-              "X-Request-ID": {
-                "description": "Correlation identifier for the request.",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "01J8G4M8Z2KJ5N6Q7R8S9T0VWX"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PublishFunctionV2Version422Response"
-                },
-                "example": {
-                  "code": "SC422",
-                  "message": "Static preflight rejected the submitted content.",
-                  "detail": {
-                    "reason": "sts_validation_failed"
-                  }
-                }
-              }
-            }
-          },
           "503": {
             "description": "A required downstream dependency is temporarily unavailable.",
             "headers": {
@@ -25136,8 +25365,29 @@
                     "value": {
                       "functionVersion": {
                         "version": 3,
-                        "inputSchema": {},
-                        "outputSchema": {},
+                        "inputSchema": {
+                          "anyOf": [
+                            {
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "outputSchema": {
+                          "anyOf": [
+                            {
+                              "type": "object"
+                            },
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "connections": {
                           "crm": 22019
                         },
@@ -25234,9 +25484,30 @@
                     "value": {
                       "functionVersion": {
                         "version": 3,
-                        "source": "export default async function main(input: Input): Promise\u003COutput\u003E {\n  return input;\n}\n",
-                        "inputSchema": {},
-                        "outputSchema": {},
+                        "source": "type Input = object | null;\ntype Output = object | string | null;\nexport default async function main(input: Input): Promise\u003COutput\u003E {\n  return input;\n}\n",
+                        "inputSchema": {
+                          "anyOf": [
+                            {
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "outputSchema": {
+                          "anyOf": [
+                            {
+                              "type": "object"
+                            },
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "connections": {
                           "crm": 22019
                         },
@@ -25536,9 +25807,22 @@
                 "schema": {
                   "$ref": "#/components/schemas/ListFunctionV2Runs400Response"
                 },
-                "example": {
-                  "code": "IM005",
-                  "message": "teamId must be a positive integer."
+                "examples": {
+                  "invalidTeam": {
+                    "value": {
+                      "code": "IM005",
+                      "message": "teamId must be a positive integer."
+                    }
+                  },
+                  "schemaMismatch": {
+                    "value": {
+                      "code": "SC400",
+                      "message": "Function source does not satisfy the runtime requirements.",
+                      "details": [
+                        "schema-mismatch: inputSchema is generated from main\u0027s types and documentation comments. Omit inputSchema from the request and edit the type in code."
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -25823,9 +26107,22 @@
                 "schema": {
                   "$ref": "#/components/schemas/CreateFunctionV2Run400Response"
                 },
-                "example": {
-                  "code": "IM005",
-                  "message": "teamId must be a positive integer."
+                "examples": {
+                  "invalidTeam": {
+                    "value": {
+                      "code": "IM005",
+                      "message": "teamId must be a positive integer."
+                    }
+                  },
+                  "schemaMismatch": {
+                    "value": {
+                      "code": "SC400",
+                      "message": "Function source does not satisfy the runtime requirements.",
+                      "details": [
+                        "schema-mismatch: inputSchema is generated from main\u0027s types and documentation comments. Omit inputSchema from the request and edit the type in code."
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -25941,32 +26238,6 @@
               }
             }
           },
-          "422": {
-            "description": "Static preflight or semantic validation rejected the request.",
-            "headers": {
-              "X-Request-ID": {
-                "description": "Correlation identifier for the request.",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "01J8G4M8Z2KJ5N6Q7R8S9T0VWX"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CreateFunctionV2Run422Response"
-                },
-                "example": {
-                  "code": "SC422",
-                  "message": "Static preflight rejected the submitted content.",
-                  "detail": {
-                    "reason": "sts_validation_failed"
-                  }
-                }
-              }
-            }
-          },
           "429": {
             "description": "Run admission or event streaming capacity is temporarily exhausted.",
             "headers": {
@@ -26052,7 +26323,7 @@
           "Functions V2 / Runs"
         ],
         "summary": "Create a Run from inline source",
-        "description": "Shared arbitrary-code admission route for authorized browser-session and API-token callers;\nit is not restricted to internal products. API tokens require \u0060functions:write\u0060.\nSession-authenticated mutations require the corresponding product authorization and CSRF.\n\nAdmission creates an immutable, Run-owned snapshot of the submitted source, schemas,\nConnection selections, and Endpoint declarations without publishing a Function version.\nOptional \u0060functionId\u0060 associates the Run with an authorized Function in the requested Team;\nassociated Runs appear in that Function\u0027s history, while unassociated Runs remain accessible\nby Run ID. The server treats all submitted source as hostile and applies authorization,\nsource bounds, and Run-admission quotas.\n",
+        "description": "Shared arbitrary-code admission route for authorized browser-session and API-token callers;\nit is not restricted to internal products. API tokens require \u0060functions:write\u0060.\nSession-authenticated mutations require the corresponding product authorization and CSRF.\n\nAdmission creates an immutable, Run-owned snapshot of the submitted source, server-derived schemas,\nConnection selections, and Endpoint declarations without publishing a Function version.\nOptional \u0060functionId\u0060 associates the Run with an authorized Function in the requested Team;\nassociated Runs appear in that Function\u0027s history, while unassociated Runs remain accessible\nby Run ID. The server treats all submitted source as hostile and applies authorization,\nsource bounds, and Run-admission quotas.\n",
         "operationId": "CreateInlineFunctionV2Run",
         "requestBody": {
           "content": {
@@ -26064,9 +26335,7 @@
                 "unassociated": {
                   "value": {
                     "content": {
-                      "source": "export default async function main(input: Input): Promise\u003COutput\u003E {\n  return input;\n}\n",
-                      "inputSchema": {},
-                      "outputSchema": {},
+                      "source": "type Input = object | null;\ntype Output = object | string | null;\nexport default async function main(input: Input): Promise\u003COutput\u003E {\n  return input;\n}\n",
                       "connections": {},
                       "endpoints": []
                     },
@@ -26082,9 +26351,7 @@
                   "value": {
                     "functionId": 741,
                     "content": {
-                      "source": "export default async function main(input: Input): Promise\u003COutput\u003E {\n  return \u0022ok\u0022;\n}\n",
-                      "inputSchema": {},
-                      "outputSchema": {}
+                      "source": "type Input = object | null;\ntype Output = object | string | null;\nexport default async function main(input: Input): Promise\u003COutput\u003E {\n  return \u0022ok\u0022;\n}\n"
                     }
                   }
                 }
@@ -26263,9 +26530,22 @@
                 "schema": {
                   "$ref": "#/components/schemas/CreateInlineFunctionV2Run400Response"
                 },
-                "example": {
-                  "code": "IM005",
-                  "message": "teamId must be a positive integer."
+                "examples": {
+                  "invalidTeam": {
+                    "value": {
+                      "code": "IM005",
+                      "message": "teamId must be a positive integer."
+                    }
+                  },
+                  "schemaMismatch": {
+                    "value": {
+                      "code": "SC400",
+                      "message": "Function source does not satisfy the runtime requirements.",
+                      "details": [
+                        "schema-mismatch: inputSchema is generated from main\u0027s types and documentation comments. Omit inputSchema from the request and edit the type in code."
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -26335,32 +26615,6 @@
                 "example": {
                   "code": "SC404",
                   "message": "Function resource not found."
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Static preflight or semantic validation rejected the request.",
-            "headers": {
-              "X-Request-ID": {
-                "description": "Correlation identifier for the request.",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "01J8G4M8Z2KJ5N6Q7R8S9T0VWX"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CreateInlineFunctionV2Run422Response"
-                },
-                "example": {
-                  "code": "SC422",
-                  "message": "Static preflight rejected the submitted content.",
-                  "detail": {
-                    "reason": "sts_validation_failed"
-                  }
                 }
               }
             }
@@ -67645,7 +67899,7 @@
           "Users / API Tokens"
         ],
         "summary": "Create new API token",
-        "description": "Create a new API token for the currently authenticated user. Specify the API token scopes in the \u0060scope\u0060 array parameter. Optionally pass \u0060organizationId\u0060 to scope the token to one organization the user is an accepted member of; the token then works only within that organization. Omit \u0060organizationId\u0060 or send \u0060null\u0060 for a token that works in every organization of the user. When your account requires expiring tokens, the token must be bound to one organization whose plan includes API access and must have an \u0060expiresAt\u0060 at most 365 days ahead. Otherwise \u0060expiresAt\u0060 is ignored and the token never expires; check \u0060expiresAt\u0060 in the response. A user can have at most 100 API tokens. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
+        "description": "Create a new API token for the currently authenticated user. Specify the API token scopes in the \u0060scope\u0060 array parameter. Optionally pass \u0060organizationId\u0060 to scope the token to one organization the user is an accepted member of; the token then works only within that organization. Omit \u0060organizationId\u0060 or send \u0060null\u0060 for a token that works in every organization of the user. When your account requires expiring tokens, the token must be bound to one organization whose plan includes API access and must have an \u0060expiresAt\u0060 at most 365 days ahead. Otherwise \u0060expiresAt\u0060 is ignored and the token never expires; check \u0060expiresAt\u0060 in the response. A token cannot be bound to an organization that has turned off API tokens in its feature controls. A user can have at most 100 API tokens. Available only in the Make web app: a request authenticated with an API token or an OAuth credential is rejected with \u0060SC403\u0060.",
         "operationId": "PostUsersMeApiTokens",
         "requestBody": {
           "content": {
@@ -67861,7 +68115,7 @@
             }
           },
           "403": {
-            "description": "The request is authenticated with an API token or an OAuth credential instead of a Make web app session (\u0060SC403\u0060), or, while your account requires expiring tokens, the user cannot view the organization the token is bound to (\u0060IM002\u0060).",
+            "description": "The request is authenticated with an API token or an OAuth credential instead of a Make web app session (\u0060SC403\u0060); the organization the token is bound to has turned off API tokens in its feature controls (\u0060SC403\u0060); or the user cannot view the organization the token is bound to (\u0060IM002\u0060), checked while your account requires expiring tokens or the API-tokens feature control applies to the organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -67874,6 +68128,14 @@
                       "message": "Permission denied",
                       "code": "SC403",
                       "detail": "This endpoint is only available in the Make web app."
+                    }
+                  },
+                  "api-tokens-disabled": {
+                    "summary": "The organization the token is bound to has turned off API tokens",
+                    "value": {
+                      "message": "Permission denied",
+                      "code": "SC403",
+                      "detail": "API tokens are disabled for this organization."
                     }
                   },
                   "organization-not-viewable": {
@@ -92136,6 +92398,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -92160,6 +92429,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -92183,6 +92459,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -92220,6 +92503,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -92244,6 +92534,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -92267,6 +92564,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -98140,6 +98444,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98164,6 +98475,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98187,6 +98505,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -98270,6 +98595,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98294,6 +98626,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98317,6 +98656,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -98361,6 +98707,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98385,6 +98738,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98408,6 +98768,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -98468,6 +98835,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98491,6 +98865,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -98516,6 +98897,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98540,29 +98928,12 @@
           "message": {
             "type": "string"
           },
-          "detail": {
-            "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
-          }
-        },
-        "additionalProperties": false,
-        "example": {
-          "detail": "Function resource not found.",
-          "code": "SC404",
-          "message": "Function resource not found."
-        }
-      },
-      "CreateFunctionV2422Response": {
-        "required": [
-          "code",
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string"
-          },
-          "message": {
-            "type": "string"
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -98600,6 +98971,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98624,6 +99002,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98647,6 +99032,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -98701,6 +99093,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98724,6 +99123,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -98749,6 +99155,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98772,6 +99185,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -98797,6 +99217,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98820,6 +99247,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -98845,6 +99279,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98868,6 +99309,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -98893,6 +99341,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98917,6 +99372,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -98940,6 +99402,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -98977,6 +99446,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99000,6 +99476,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99025,6 +99508,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99048,6 +99538,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99073,6 +99570,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99096,6 +99600,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99133,6 +99644,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99156,6 +99674,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99181,6 +99706,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99204,6 +99736,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99229,6 +99768,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99252,6 +99798,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99296,6 +99849,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99320,6 +99880,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99343,6 +99910,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99398,6 +99972,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99421,6 +100002,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99446,6 +100034,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99469,6 +100064,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99494,29 +100096,12 @@
           "message": {
             "type": "string"
           },
-          "detail": {
-            "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
-          }
-        },
-        "additionalProperties": false,
-        "example": {
-          "detail": "Function resource not found.",
-          "code": "SC404",
-          "message": "Function resource not found."
-        }
-      },
-      "PublishFunctionV2Version422Response": {
-        "required": [
-          "code",
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string"
-          },
-          "message": {
-            "type": "string"
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99541,6 +100126,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99578,6 +100170,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99602,6 +100201,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99625,6 +100231,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99669,6 +100282,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99692,6 +100312,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99717,6 +100344,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99740,6 +100374,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99838,6 +100479,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99861,6 +100509,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99886,6 +100541,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99910,6 +100572,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -99931,30 +100600,6 @@
           }
         ]
       },
-      "CreateFunctionV2Run422Response": {
-        "required": [
-          "code",
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string"
-          },
-          "message": {
-            "type": "string"
-          },
-          "detail": {
-            "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
-          }
-        },
-        "additionalProperties": false,
-        "example": {
-          "detail": "Function resource not found.",
-          "code": "SC404",
-          "message": "Function resource not found."
-        }
-      },
       "CreateFunctionV2Run429Response": {
         "required": [
           "code",
@@ -99967,6 +100612,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -99991,6 +100643,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -100095,6 +100754,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -100118,6 +100784,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -100143,6 +100816,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -100167,29 +100847,12 @@
           "message": {
             "type": "string"
           },
-          "detail": {
-            "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
-          }
-        },
-        "additionalProperties": false,
-        "example": {
-          "detail": "Function resource not found.",
-          "code": "SC404",
-          "message": "Function resource not found."
-        }
-      },
-      "CreateInlineFunctionV2Run422Response": {
-        "required": [
-          "code",
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string"
-          },
-          "message": {
-            "type": "string"
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -100215,6 +100878,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -100238,6 +100908,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -100275,6 +100952,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -100299,6 +100983,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -100322,6 +101013,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -100371,6 +101069,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -100394,6 +101099,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -100419,6 +101131,13 @@
           "message": {
             "type": "string"
           },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
+          },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
           }
@@ -100442,6 +101161,13 @@
           },
           "message": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Diagnostic messages returned by the Function service."
           },
           "detail": {
             "$ref": "#/components/schemas/ActivateFunctionV2400ResponseDetail"
@@ -119328,10 +120054,17 @@
           }
         ]
       },
+      "CreateFunctionV2RequestContentInputSchema": {
+        "maxProperties": 64,
+        "type": "object",
+        "description": "Optional compatibility assertion. Omit this field; the server derives the input contract\nfrom source. A supplied schema must exactly match the generated schema, including descriptions.\nA mismatch returns HTTP 400 with code SC400 and a schema-mismatch diagnostic in details.\n",
+        "deprecated": true
+      },
       "CreateFunctionV2RequestContentOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Optional authoritative output contract. Omission is equivalent to \u0060{}\u0060 and is normalized\nbefore validation, hashing, persistence, declaration generation, and execution.\n"
+        "description": "Optional compatibility assertion. Omit this field; the server derives the output contract\nfrom source. A supplied schema must exactly match the generated schema, including descriptions.\nA mismatch returns HTTP 400 with code SC400 and a schema-mismatch diagnostic in details.\nPromise\u003Cvoid\u003E produces an unconstrained output schema. Stored versions retain their schemas.\n",
+        "deprecated": true
       },
       "ActivateFunctionV2400ResponseDetail": {
         "oneOf": [
@@ -119348,10 +120081,17 @@
         ],
         "description": "Human-readable or structured error details."
       },
+      "PublishFunctionV2VersionRequestContentInputSchema": {
+        "maxProperties": 64,
+        "type": "object",
+        "description": "Optional compatibility assertion. Omit this field; the server derives the input contract\nfrom source. A supplied schema must exactly match the generated schema, including descriptions.\nA mismatch returns HTTP 400 with code SC400 and a schema-mismatch diagnostic in details.\n",
+        "deprecated": true
+      },
       "PublishFunctionV2VersionRequestContentOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Optional authoritative output contract. Omission is equivalent to \u0060{}\u0060 and is normalized\nbefore validation, hashing, persistence, declaration generation, and execution.\n"
+        "description": "Optional compatibility assertion. Omit this field; the server derives the output contract\nfrom source. A supplied schema must exactly match the generated schema, including descriptions.\nA mismatch returns HTTP 400 with code SC400 and a schema-mismatch diagnostic in details.\nPromise\u003Cvoid\u003E produces an unconstrained output schema. Stored versions retain their schemas.\n",
+        "deprecated": true
       },
       "ListFunctionV2Runs200ResponseRunsItemOrigin": {
         "discriminator": {
@@ -119526,10 +120266,17 @@
         },
         "additionalProperties": false
       },
+      "CreateInlineFunctionV2RunRequestContentInputSchema": {
+        "maxProperties": 64,
+        "type": "object",
+        "description": "Optional compatibility assertion. Omit this field; the server derives the input contract\nfrom source. A supplied schema must exactly match the generated schema, including descriptions.\nA mismatch returns HTTP 400 with code SC400 and a schema-mismatch diagnostic in details.\n",
+        "deprecated": true
+      },
       "CreateInlineFunctionV2RunRequestContentOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Optional authoritative output contract. Omission is equivalent to \u0060{}\u0060 and is normalized\nbefore validation, hashing, persistence, declaration generation, and execution.\n"
+        "description": "Optional compatibility assertion. Omit this field; the server derives the output contract\nfrom source. A supplied schema must exactly match the generated schema, including descriptions.\nA mismatch returns HTTP 400 with code SC400 and a schema-mismatch diagnostic in details.\nPromise\u003Cvoid\u003E produces an unconstrained output schema. Stored versions retain their schemas.\n",
+        "deprecated": true
       },
       "CreateInlineFunctionV2RunRequestAllOf1AnyOf1": {
         "required": [
@@ -129509,14 +130256,13 @@
       },
       "CreateFunctionV2RequestContent": {
         "required": [
-          "source",
-          "inputSchema"
+          "source"
         ],
         "type": "object",
         "properties": {
           "source": {
             "type": "string",
-            "description": "UTF-8 TypeScript source. The server enforces the documented source byte limit."
+            "description": "Complete UTF-8 TypeScript source with locally declared types for main\u0027s input and return value.\nThe request is subject to the configured request-body size limit. The server generates\ninputSchema and outputSchema from these types. Leading documentation comments (/** description */)\non fields become descriptions, with leading // comments used when no JSDoc description is present.\nNullable unions retain null; optional fields may be omitted. Define executable fallback values in code.\n"
           },
           "inputSchema": {
             "$ref": "#/components/schemas/CreateFunctionV2RequestContentInputSchema"
@@ -129842,14 +130588,13 @@
       },
       "PublishFunctionV2VersionRequestContent": {
         "required": [
-          "source",
-          "inputSchema"
+          "source"
         ],
         "type": "object",
         "properties": {
           "source": {
             "type": "string",
-            "description": "UTF-8 TypeScript source. The server enforces the documented source byte limit."
+            "description": "Complete UTF-8 TypeScript source with locally declared types for main\u0027s input and return value.\nThe request is subject to the configured request-body size limit. The server generates\ninputSchema and outputSchema from these types. Leading documentation comments (/** description */)\non fields become descriptions, with leading // comments used when no JSDoc description is present.\nNullable unions retain null; optional fields may be omitted. Define executable fallback values in code.\n"
           },
           "inputSchema": {
             "$ref": "#/components/schemas/PublishFunctionV2VersionRequestContentInputSchema"
@@ -130227,14 +130972,13 @@
       },
       "CreateInlineFunctionV2RunRequestContent": {
         "required": [
-          "source",
-          "inputSchema"
+          "source"
         ],
         "type": "object",
         "properties": {
           "source": {
             "type": "string",
-            "description": "UTF-8 TypeScript source. The server enforces the documented source byte limit."
+            "description": "Complete UTF-8 TypeScript source with locally declared types for main\u0027s input and return value.\nThe request is subject to the configured request-body size limit. The server generates\ninputSchema and outputSchema from these types. Leading documentation comments (/** description */)\non fields become descriptions, with leading // comments used when no JSDoc description is present.\nNullable unions retain null; optional fields may be omitted. Define executable fallback values in code.\n"
           },
           "inputSchema": {
             "$ref": "#/components/schemas/CreateInlineFunctionV2RunRequestContentInputSchema"
@@ -150259,11 +151003,6 @@
         },
         "additionalProperties": false
       },
-      "CreateFunctionV2RequestContentInputSchema": {
-        "maxProperties": 64,
-        "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
-      },
       "CreateFunctionV2RequestContentConnections": {
         "maxProperties": 100,
         "type": "object",
@@ -150511,12 +151250,12 @@
       "ListFunctionV2Versions200ResponseVersionsItemInputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "ListFunctionV2Versions200ResponseVersionsItemOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "ListFunctionV2Versions200ResponseVersionsItemConnections": {
         "type": "object",
@@ -150564,11 +151303,6 @@
         },
         "additionalProperties": false,
         "description": "An Endpoint the Function source may call, each one declared once. Code calls it in the\nEndpoints SDK\u0027s shape with a declared connection label, for example\n\u0060make.endpoints.salesforce.v4.getCustomer({ input: { id }, connection: \u0027crm\u0027 })\u0060.\n"
-      },
-      "PublishFunctionV2VersionRequestContentInputSchema": {
-        "maxProperties": 64,
-        "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "PublishFunctionV2VersionRequestContentConnections": {
         "maxProperties": 100,
@@ -150622,12 +151356,12 @@
       "PublishFunctionV2Version201ResponseFunctionVersionInputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "PublishFunctionV2Version201ResponseFunctionVersionOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "PublishFunctionV2Version201ResponseFunctionVersionConnections": {
         "type": "object",
@@ -150679,12 +151413,12 @@
       "GetFunctionV2Version200ResponseFunctionVersionInputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "GetFunctionV2Version200ResponseFunctionVersionOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "GetFunctionV2Version200ResponseFunctionVersionConnections": {
         "type": "object",
@@ -150980,11 +151714,6 @@
           }
         },
         "additionalProperties": false
-      },
-      "CreateInlineFunctionV2RunRequestContentInputSchema": {
-        "maxProperties": 64,
-        "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "CreateInlineFunctionV2RunRequestContentConnections": {
         "maxProperties": 100,
@@ -157462,12 +158191,12 @@
       "GetAdminFunctionsV2Trash200ResponseFunctionsItemLatestVersionInputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "GetAdminFunctionsV2Trash200ResponseFunctionsItemLatestVersionOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "GetAdminFunctionsV2Trash200ResponseFunctionsItemLatestVersionConnections": {
         "type": "object",
@@ -157519,12 +158248,12 @@
       "PostAdminFunctionsV2ByFunctionIdRestore200ResponseFunctionLatestVersionInputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "PostAdminFunctionsV2ByFunctionIdRestore200ResponseFunctionLatestVersionOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "PostAdminFunctionsV2ByFunctionIdRestore200ResponseFunctionLatestVersionConnections": {
         "type": "object",
@@ -157767,12 +158496,12 @@
       "ListFunctionsV2200ResponseFunctionsItemLatestVersionInputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "ListFunctionsV2200ResponseFunctionsItemLatestVersionOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "ListFunctionsV2200ResponseFunctionsItemLatestVersionConnections": {
         "type": "object",
@@ -157824,12 +158553,12 @@
       "CreateFunctionV2201ResponseFunctionLatestVersionInputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "CreateFunctionV2201ResponseFunctionLatestVersionOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "CreateFunctionV2201ResponseFunctionLatestVersionConnections": {
         "type": "object",
@@ -157881,12 +158610,12 @@
       "GetFunctionV2200ResponseFunctionLatestVersionInputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "GetFunctionV2200ResponseFunctionLatestVersionOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "GetFunctionV2200ResponseFunctionLatestVersionConnections": {
         "type": "object",
@@ -157938,12 +158667,12 @@
       "UpdateFunctionV2200ResponseFunctionLatestVersionInputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "UpdateFunctionV2200ResponseFunctionLatestVersionOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "UpdateFunctionV2200ResponseFunctionLatestVersionConnections": {
         "type": "object",
@@ -157995,12 +158724,12 @@
       "ActivateFunctionV2200ResponseFunctionLatestVersionInputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "ActivateFunctionV2200ResponseFunctionLatestVersionOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "ActivateFunctionV2200ResponseFunctionLatestVersionConnections": {
         "type": "object",
@@ -158052,12 +158781,12 @@
       "DeactivateFunctionV2200ResponseFunctionLatestVersionInputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "DeactivateFunctionV2200ResponseFunctionLatestVersionOutputSchema": {
         "maxProperties": 64,
         "type": "object",
-        "description": "Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft\n2020-12. \u0060{}\u0060 is the explicit permissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
+        "description": "Server-derived JSON Schema contract, or the immutable contract stored with a historical\nversion, using the bounded Make Functions subset of Draft 2020-12. In authoring requests,\na supplied schema is an optional assertion of the derived contract. \u0060{}\u0060 is the explicit\npermissive schema. Each side is limited to 64 KiB canonical\nUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total composition\nbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.\nRemote, dynamic, recursive, and non-fragment references are rejected.\n"
       },
       "DeactivateFunctionV2200ResponseFunctionLatestVersionConnections": {
         "type": "object",
@@ -195730,7 +196459,7 @@
     "securitySchemes": {
       "token": {
         "type": "apiKey",
-        "description": "Authorize the API call with your API token in the \u0060Authorization\u0060 header with the value: \u0060Token your-api-token\u0060.\n\nIf you don\u0027t have an API token yet, please refer to the [\u0022Authentication\u0022 section](/api-documentation/authentication) to learn how to create one.\n",
+        "description": "Authorize the API call with your API token in the \u0060Authorization\u0060 header with the value: \u0060Token your-api-token\u0060.\n\nIf you don\u0027t have an API token yet, please refer to the [\u0022Authentication\u0022 section](/api-documentation/authentication) to learn how to create one.\n\nAn organization can turn off API tokens in its feature controls. A token bound to such an organization is then rejected with \u0060403\u0060 and the code \u0060SC403\u0060 on every endpoint of the zone that hosts the organization:\n\n\u0060\u0060\u0060json\n{\n  \u0022message\u0022: \u0022Permission denied\u0022,\n  \u0022code\u0022: \u0022SC403\u0022,\n  \u0022detail\u0022: \u0022API tokens are disabled for this organization.\u0022\n}\n\u0060\u0060\u0060\n",
         "name": "Authorization",
         "in": "header",
         "x-gitbook-prefix": "Token",
@@ -217683,21 +218412,6 @@
       ],
       "description": "Human-readable or structured error details."
     },
-    "CreateFunctionV2422ResponseDetail": {
-      "oneOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "object"
-        },
-        {
-          "type": "array",
-          "items": {}
-        }
-      ],
-      "description": "Human-readable or structured error details."
-    },
     "GetFunctionV2401ResponseDetail": {
       "oneOf": [
         {
@@ -218193,21 +218907,6 @@
       ],
       "description": "Human-readable or structured error details."
     },
-    "PublishFunctionV2Version422ResponseDetail": {
-      "oneOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "object"
-        },
-        {
-          "type": "array",
-          "items": {}
-        }
-      ],
-      "description": "Human-readable or structured error details."
-    },
     "PublishFunctionV2Version503ResponseDetail": {
       "oneOf": [
         {
@@ -218388,21 +219087,6 @@
       ],
       "description": "Human-readable or structured error details."
     },
-    "CreateFunctionV2Run422ResponseDetail": {
-      "oneOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "object"
-        },
-        {
-          "type": "array",
-          "items": {}
-        }
-      ],
-      "description": "Human-readable or structured error details."
-    },
     "CreateFunctionV2Run429ResponseDetail": {
       "oneOf": [
         {
@@ -218479,21 +219163,6 @@
       "description": "Human-readable or structured error details."
     },
     "CreateInlineFunctionV2Run404ResponseDetail": {
-      "oneOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "object"
-        },
-        {
-          "type": "array",
-          "items": {}
-        }
-      ],
-      "description": "Human-readable or structured error details."
-    },
-    "CreateInlineFunctionV2Run422ResponseDetail": {
       "oneOf": [
         {
           "type": "string"

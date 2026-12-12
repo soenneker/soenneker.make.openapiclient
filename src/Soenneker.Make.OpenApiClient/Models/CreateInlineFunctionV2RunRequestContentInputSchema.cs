@@ -8,8 +8,9 @@ using System;
 namespace Soenneker.Make.OpenApiClient.Models
 {
     /// <summary>
-    /// Authoritative client-authored JSON Schema using the bounded Make Functions subset of Draft2020-12. `{}` is the explicit permissive schema. Each side is limited to 64 KiB canonicalUTF-8, 32 expanded levels, 1,000 schema nodes, 500 named properties, 32 total compositionbranches, and 256 enum values. Schema literals are limited to 32 JSON levels and 10,000 JSON nodes.Remote, dynamic, recursive, and non-fragment references are rejected.
+    /// Optional compatibility assertion. Omit this field; the server derives the input contractfrom source. A supplied schema must exactly match the generated schema, including descriptions.A mismatch returns HTTP 400 with code SC400 and a schema-mismatch diagnostic in details.
     /// </summary>
+    [Obsolete("")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateInlineFunctionV2RunRequestContentInputSchema : IAdditionalDataHolder, IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {

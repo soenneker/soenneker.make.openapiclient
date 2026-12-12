@@ -34,7 +34,7 @@ namespace Soenneker.Make.OpenApiClient.Functions.V2.Runs.Inline
         {
         }
         /// <summary>
-        /// Shared arbitrary-code admission route for authorized browser-session and API-token callers;it is not restricted to internal products. API tokens require `functions:write`.Session-authenticated mutations require the corresponding product authorization and CSRF.Admission creates an immutable, Run-owned snapshot of the submitted source, schemas,Connection selections, and Endpoint declarations without publishing a Function version.Optional `functionId` associates the Run with an authorized Function in the requested Team;associated Runs appear in that Function&apos;s history, while unassociated Runs remain accessibleby Run ID. The server treats all submitted source as hostile and applies authorization,source bounds, and Run-admission quotas.
+        /// Shared arbitrary-code admission route for authorized browser-session and API-token callers;it is not restricted to internal products. API tokens require `functions:write`.Session-authenticated mutations require the corresponding product authorization and CSRF.Admission creates an immutable, Run-owned snapshot of the submitted source, server-derived schemas,Connection selections, and Endpoint declarations without publishing a Function version.Optional `functionId` associates the Run with an authorized Function in the requested Team;associated Runs appear in that Function&apos;s history, while unassociated Runs remain accessibleby Run ID. The server treats all submitted source as hostile and applies authorization,source bounds, and Run-admission quotas.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2RunSuccessResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -44,7 +44,6 @@ namespace Soenneker.Make.OpenApiClient.Functions.V2.Runs.Inline
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2Run401Response">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2Run403Response">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2Run404Response">When receiving a 404 status code</exception>
-        /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2Run422Response">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2Run429Response">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2Run503Response">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -64,7 +63,6 @@ namespace Soenneker.Make.OpenApiClient.Functions.V2.Runs.Inline
                 { "401", global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2Run401Response.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2Run403Response.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2Run404Response.CreateFromDiscriminatorValue },
-                { "422", global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2Run422Response.CreateFromDiscriminatorValue },
                 { "429", global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2Run429Response.CreateFromDiscriminatorValue },
                 { "503", global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2Run503Response.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -73,7 +71,7 @@ namespace Soenneker.Make.OpenApiClient.Functions.V2.Runs.Inline
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2RunSuccessResponse>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.CreateInlineFunctionV2RunSuccessResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Shared arbitrary-code admission route for authorized browser-session and API-token callers;it is not restricted to internal products. API tokens require `functions:write`.Session-authenticated mutations require the corresponding product authorization and CSRF.Admission creates an immutable, Run-owned snapshot of the submitted source, schemas,Connection selections, and Endpoint declarations without publishing a Function version.Optional `functionId` associates the Run with an authorized Function in the requested Team;associated Runs appear in that Function&apos;s history, while unassociated Runs remain accessibleby Run ID. The server treats all submitted source as hostile and applies authorization,source bounds, and Run-admission quotas.
+        /// Shared arbitrary-code admission route for authorized browser-session and API-token callers;it is not restricted to internal products. API tokens require `functions:write`.Session-authenticated mutations require the corresponding product authorization and CSRF.Admission creates an immutable, Run-owned snapshot of the submitted source, server-derived schemas,Connection selections, and Endpoint declarations without publishing a Function version.Optional `functionId` associates the Run with an authorized Function in the requested Team;associated Runs appear in that Function&apos;s history, while unassociated Runs remain accessibleby Run ID. The server treats all submitted source as hostile and applies authorization,source bounds, and Run-admission quotas.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -104,7 +102,7 @@ namespace Soenneker.Make.OpenApiClient.Functions.V2.Runs.Inline
             return new global::Soenneker.Make.OpenApiClient.Functions.V2.Runs.Inline.InlineRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Shared arbitrary-code admission route for authorized browser-session and API-token callers;it is not restricted to internal products. API tokens require `functions:write`.Session-authenticated mutations require the corresponding product authorization and CSRF.Admission creates an immutable, Run-owned snapshot of the submitted source, schemas,Connection selections, and Endpoint declarations without publishing a Function version.Optional `functionId` associates the Run with an authorized Function in the requested Team;associated Runs appear in that Function&apos;s history, while unassociated Runs remain accessibleby Run ID. The server treats all submitted source as hostile and applies authorization,source bounds, and Run-admission quotas.
+        /// Shared arbitrary-code admission route for authorized browser-session and API-token callers;it is not restricted to internal products. API tokens require `functions:write`.Session-authenticated mutations require the corresponding product authorization and CSRF.Admission creates an immutable, Run-owned snapshot of the submitted source, server-derived schemas,Connection selections, and Endpoint declarations without publishing a Function version.Optional `functionId` associates the Run with an authorized Function in the requested Team;associated Runs appear in that Function&apos;s history, while unassociated Runs remain accessibleby Run ID. The server treats all submitted source as hostile and applies authorization,source bounds, and Run-admission quotas.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class InlineRequestBuilderPostQueryParameters 
