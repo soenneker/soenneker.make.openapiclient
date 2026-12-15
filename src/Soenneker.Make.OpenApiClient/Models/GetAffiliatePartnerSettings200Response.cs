@@ -53,7 +53,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public string Currency { get => _explicitNullValueCurrency; set { _explicitNullValueCurrency = value; AdditionalData?.Remove("currency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("currency"); else _explicitNullProperties?.Remove("currency"); } }
         private string _explicitNullValueCurrency = default!;
 #endif
-        /// <summary>The partnerType property</summary>
+        /// <summary>Only for `wise`.</summary>
         public global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartnerSettings200ResponsePartnerType? PartnerType { get => _explicitNullValuePartnerType; set { _explicitNullValuePartnerType = value; AdditionalData?.Remove("partnerType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("partnerType"); else _explicitNullProperties?.Remove("partnerType"); } }
         private global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartnerSettings200ResponsePartnerType? _explicitNullValuePartnerType = default!;
         /// <summary>The payoutMethod property</summary>

@@ -69,7 +69,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Me.Twofa
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.DeleteUsersMe2Fa200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.DeleteUsersMe2Fa200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Enables two-factor authentication (an authenticator app) for the authenticated user with the secret that `GET /imt-forms/users/me/2fa/enable` stored in the session, and returns 6 recovery codes once. The user confirms with the password and the current code from the app. On a zone, HQ may require an MFA change verification first: it answers `IM126` until the request carries a `verificationToken` from `POST /users/me/passkeys/verification` (operation `enableTotp`). All other sessions of the user are signed out. SSO users cannot enable it.
+        /// Enables two-factor authentication (an authenticator app) for the authenticated user with the secret that `GET /imt-forms/users/me/2fa/enable` stored in the session, and returns 6 recovery codes once. The user confirms with the current code from the app and the password. On a zone, HQ may require an MFA change verification first: it answers `IM126` until the request carries a `verificationToken` from `POST /users/me/passkeys/verification` (operation `enableTotp`). On a zone with passkeys on, that token replaces the password (HQ checks it and uses it up); master always requires the password. All other sessions of the user are signed out. SSO users cannot enable it.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.PostUsersMe2Fa200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -124,7 +124,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Me.Twofa
             return requestInfo;
         }
         /// <summary>
-        /// Enables two-factor authentication (an authenticator app) for the authenticated user with the secret that `GET /imt-forms/users/me/2fa/enable` stored in the session, and returns 6 recovery codes once. The user confirms with the password and the current code from the app. On a zone, HQ may require an MFA change verification first: it answers `IM126` until the request carries a `verificationToken` from `POST /users/me/passkeys/verification` (operation `enableTotp`). All other sessions of the user are signed out. SSO users cannot enable it.
+        /// Enables two-factor authentication (an authenticator app) for the authenticated user with the secret that `GET /imt-forms/users/me/2fa/enable` stored in the session, and returns 6 recovery codes once. The user confirms with the current code from the app and the password. On a zone, HQ may require an MFA change verification first: it answers `IM126` until the request carries a `verificationToken` from `POST /users/me/passkeys/verification` (operation `enableTotp`). On a zone with passkeys on, that token replaces the password (HQ checks it and uses it up); master always requires the password. All other sessions of the user are signed out. SSO users cannot enable it.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

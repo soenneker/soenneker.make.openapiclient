@@ -101,6 +101,8 @@ namespace Soenneker.Make.OpenApiClient.Models
             else if (parseNode.GetChildNode("usedModules") is { } nullNodeUsedModules && nullNodeUsedModules.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UsedModules = null;
             if (parseNode.GetChildNode("usedPackages") is null) { _explicitNullValueUsedPackages = default!; _explicitNullProperties?.Remove("usedPackages"); }
             else if (parseNode.GetChildNode("usedPackages") is { } nullNodeUsedPackages && nullNodeUsedPackages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UsedPackages = null;
+            if (parseNode.GetChildNode("webhookAuthenticationMissing") is null) { _explicitNullValueWebhookAuthenticationMissing = default!; _explicitNullProperties?.Remove("webhookAuthenticationMissing"); }
+            else if (parseNode.GetChildNode("webhookAuthenticationMissing") is { } nullNodeWebhookAuthenticationMissing && nullNodeWebhookAuthenticationMissing.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebhookAuthenticationMissing = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -332,6 +334,9 @@ namespace Soenneker.Make.OpenApiClient.Models
         public List<string> UsedPackages { get => _explicitNullValueUsedPackages; set { _explicitNullValueUsedPackages = value; AdditionalData?.Remove("usedPackages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usedPackages"); else _explicitNullProperties?.Remove("usedPackages"); } }
         private List<string> _explicitNullValueUsedPackages = default!;
 #endif
+        /// <summary>Present and `true` only when the organization&apos;s webhook authentication policy applies and the scenario&apos;s webhook trigger is a custom webhook without an API key. Such a scenario cannot start, and its webhook requests are rejected.</summary>
+        public bool? WebhookAuthenticationMissing { get => _explicitNullValueWebhookAuthenticationMissing; set { _explicitNullValueWebhookAuthenticationMissing = value; AdditionalData?.Remove("webhookAuthenticationMissing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("webhookAuthenticationMissing"); else _explicitNullProperties?.Remove("webhookAuthenticationMissing"); } }
+        private bool? _explicitNullValueWebhookAuthenticationMissing = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Make.OpenApiClient.Models.GetScenarios200ResponseScenariosItem"/> and sets the default values.
         /// </summary>
@@ -355,7 +360,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(42)
+            return new Dictionary<string, Action<IParseNode>>(43)
             {
                 { "allDlqCount", n => { AllDlqCount = n.GetIntValue(); } },
                 { "centicredits", n => { Centicredits = n.GetIntValue(); } },
@@ -399,6 +404,7 @@ namespace Soenneker.Make.OpenApiClient.Models
                 { "updatedByUser", n => { UpdatedByUser = n.GetObjectValue<global::Soenneker.Make.OpenApiClient.Models.GetScenarios200ResponseScenariosItemUpdatedByUser>(global::Soenneker.Make.OpenApiClient.Models.GetScenarios200ResponseScenariosItemUpdatedByUser.CreateFromDiscriminatorValue); } },
                 { "usedModules", n => { UsedModules = n.GetCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.GetScenarios200ResponseScenariosItemUsedModulesItem>(global::Soenneker.Make.OpenApiClient.Models.GetScenarios200ResponseScenariosItemUsedModulesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "usedPackages", n => { UsedPackages = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "webhookAuthenticationMissing", n => { WebhookAuthenticationMissing = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -450,6 +456,7 @@ namespace Soenneker.Make.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Make.OpenApiClient.Models.GetScenarios200ResponseScenariosItemUpdatedByUser>("updatedByUser", UpdatedByUser);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.GetScenarios200ResponseScenariosItemUsedModulesItem>("usedModules", UsedModules);
             writer.WriteCollectionOfPrimitiveValues<string>("usedPackages", UsedPackages);
+            writer.WriteBoolValue("webhookAuthenticationMissing", WebhookAuthenticationMissing);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

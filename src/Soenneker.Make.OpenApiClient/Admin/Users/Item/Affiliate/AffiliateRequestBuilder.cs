@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.CommissionInfo;
 using Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Commissions;
+using Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Partner;
 using Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Stats;
 using System.Collections.Generic;
 using System.IO;
@@ -26,6 +27,11 @@ namespace Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate
         public global::Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Commissions.CommissionsRequestBuilder Commissions
         {
             get => new global::Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Commissions.CommissionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The partner property</summary>
+        public global::Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Partner.PartnerRequestBuilder Partner
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Partner.PartnerRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The stats property</summary>
         public global::Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Stats.StatsRequestBuilder Stats

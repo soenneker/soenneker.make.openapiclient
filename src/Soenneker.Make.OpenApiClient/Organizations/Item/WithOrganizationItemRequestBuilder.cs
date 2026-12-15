@@ -29,6 +29,7 @@ using Soenneker.Make.OpenApiClient.Organizations.Item.UniversalDiscount;
 using Soenneker.Make.OpenApiClient.Organizations.Item.Usage;
 using Soenneker.Make.OpenApiClient.Organizations.Item.UserOrganizationRoles;
 using Soenneker.Make.OpenApiClient.Organizations.Item.Variables;
+using Soenneker.Make.OpenApiClient.Organizations.Item.WebhookSettings;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -166,6 +167,11 @@ namespace Soenneker.Make.OpenApiClient.Organizations.Item
         public global::Soenneker.Make.OpenApiClient.Organizations.Item.Variables.VariablesRequestBuilder Variables
         {
             get => new global::Soenneker.Make.OpenApiClient.Organizations.Item.Variables.VariablesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The webhookSettings property</summary>
+        public global::Soenneker.Make.OpenApiClient.Organizations.Item.WebhookSettings.WebhookSettingsRequestBuilder WebhookSettings
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Organizations.Item.WebhookSettings.WebhookSettingsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Make.OpenApiClient.Organizations.Item.WithOrganizationItemRequestBuilder"/> and sets the default values.

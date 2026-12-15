@@ -7,16 +7,19 @@ using System.IO;
 using System;
 namespace Soenneker.Make.OpenApiClient.Models
 {
+    /// <summary>
+    /// An affiliate partner. Fields the partner has not filled in are left out. A user who is not an affiliate partnergets only `partnerId: null`.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class GetAffiliatePartner200Response : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("partnerId") is null) { _explicitNullValuePartnerId = default!; _explicitNullProperties?.Remove("partnerId"); }
+            else if (parseNode.GetChildNode("partnerId") is { } nullNodePartnerId && nullNodePartnerId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PartnerId = null;
             if (parseNode.GetChildNode("partnerType") is null) { _explicitNullValuePartnerType = default!; _explicitNullProperties?.Remove("partnerType"); }
             else if (parseNode.GetChildNode("partnerType") is { } nullNodePartnerType && nullNodePartnerType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PartnerType = null;
             if (parseNode.GetChildNode("payoutMethod") is null) { _explicitNullValuePayoutMethod = default!; _explicitNullProperties?.Remove("payoutMethod"); }
@@ -27,7 +30,10 @@ namespace Soenneker.Make.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The partnerType property</summary>
+        /// <summary>ID of the partner, the same as its user&apos;s ID; `null` when the user is not an affiliate partner.</summary>
+        public int? PartnerId { get => _explicitNullValuePartnerId; set { _explicitNullValuePartnerId = value; AdditionalData?.Remove("partnerId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("partnerId"); else _explicitNullProperties?.Remove("partnerId"); } }
+        private int? _explicitNullValuePartnerId = default!;
+        /// <summary>Only for `wise`.</summary>
         public global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartner200ResponsePartnerType? PartnerType { get => _explicitNullValuePartnerType; set { _explicitNullValuePartnerType = value; AdditionalData?.Remove("partnerType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("partnerType"); else _explicitNullProperties?.Remove("partnerType"); } }
         private global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartner200ResponsePartnerType? _explicitNullValuePartnerType = default!;
         /// <summary>The payoutMethod property</summary>
@@ -59,8 +65,9 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "partnerId", n => { PartnerId = n.GetIntValue(); } },
                 { "partnerType", n => { var parsed = n.GetEnumValue<global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartner200ResponsePartnerType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePartnerType = default; _explicitNullProperties?.Remove("partnerType"); AdditionalData["partnerType"] = unknown; } else { PartnerType = parsed; AdditionalData.Remove("partnerType"); } } },
                 { "payoutMethod", n => { var parsed = n.GetEnumValue<global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartner200ResponsePayoutMethod>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePayoutMethod = default; _explicitNullProperties?.Remove("payoutMethod"); AdditionalData["payoutMethod"] = unknown; } else { PayoutMethod = parsed; AdditionalData.Remove("payoutMethod"); } } },
                 { "stripeRecipientStatus", n => { var parsed = n.GetEnumValue<global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartner200ResponseStripeRecipientStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStripeRecipientStatus = default; _explicitNullProperties?.Remove("stripeRecipientStatus"); AdditionalData["stripeRecipientStatus"] = unknown; } else { StripeRecipientStatus = parsed; AdditionalData.Remove("stripeRecipientStatus"); } } },
@@ -73,6 +80,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("partnerId", PartnerId);
             writer.WriteEnumValue<global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartner200ResponsePartnerType>("partnerType", PartnerType);
             writer.WriteEnumValue<global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartner200ResponsePayoutMethod>("payoutMethod", PayoutMethod);
             writer.WriteEnumValue<global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartner200ResponseStripeRecipientStatus>("stripeRecipientStatus", StripeRecipientStatus);

@@ -5810,6 +5810,78 @@
         "x-private": true
       }
     },
+    "/admin/users/{userId}/affiliate/partner": {
+      "get": {
+        "tags": [
+          "Admin / Users"
+        ],
+        "summary": "Get affiliate partner of a user",
+        "description": "Returns the affiliate partner of the specified user, like \u0060GET /affiliate/partner\u0060 returns the requesting user\u0027s.\nFields the partner has not filled in are left out. A user who is not an affiliate partner gets only \u0060partnerId: null\u0060.\n",
+        "operationId": "GetAdminUsersByUserIdAffiliatePartner",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "The ID of the user.",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 22
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetAdminUsersByUserIdAffiliatePartner200Response"
+                },
+                "examples": {
+                  "stripe": {
+                    "value": {
+                      "partnerId": 22,
+                      "payoutMethod": "stripe",
+                      "stripeRecipientStatus": "pending"
+                    }
+                  },
+                  "wise": {
+                    "value": {
+                      "partnerId": 22,
+                      "payoutMethod": "wise",
+                      "partnerType": "Person"
+                    }
+                  },
+                  "not-a-partner": {
+                    "summary": "The user is not an affiliate partner",
+                    "value": {
+                      "partnerId": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The user ID is not a positive integer."
+          },
+          "403": {
+            "description": "The caller is not an admin."
+          }
+        },
+        "security": [
+          {
+            "token": [
+              "admin:read",
+              "user:read"
+            ]
+          }
+        ],
+        "x-private": true
+      }
+    },
     "/admin/system-settings/{key}": {
       "put": {
         "tags": [
@@ -7897,7 +7969,6 @@
                   "stripe": {
                     "value": {
                       "payoutMethod": "stripe",
-                      "partnerType": "Business",
                       "stripeRecipientStatus": "pending"
                     }
                   }
@@ -8005,7 +8076,7 @@
           "Affiliate"
         ],
         "summary": "Get partner",
-        "description": "Returns the user\u0027s affiliate partner, mainly the status of its Stripe payout recipient. Fields the partner has\nnot filled in are left out.\n\nFor \u0060stripe\u0060 partners, \u0060stripeRecipientStatus\u0060 is the state of the Stripe payout recipient; payout details are\nmanaged in Stripe, see \u0060POST /affiliate/recipient/account-link\u0060.\n",
+        "description": "Returns the user\u0027s affiliate partner, mainly the status of its Stripe payout recipient. Fields the partner has\nnot filled in are left out. A user who is not an affiliate partner gets only \u0060partnerId: null\u0060.\n\nFor \u0060stripe\u0060 partners, \u0060stripeRecipientStatus\u0060 is the state of the Stripe payout recipient; payout details are\nmanaged in Stripe, see \u0060POST /affiliate/recipient/account-link\u0060.\n",
         "operationId": "GetAffiliatePartner",
         "responses": {
           "200": {
@@ -8018,38 +8089,25 @@
                 "examples": {
                   "stripe": {
                     "value": {
+                      "partnerId": 22,
                       "payoutMethod": "stripe",
-                      "partnerType": "Business",
                       "stripeRecipientStatus": "pending"
                     }
                   },
                   "wise": {
                     "value": {
+                      "partnerId": 22,
                       "payoutMethod": "wise",
                       "partnerType": "Person"
                     }
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "The user is not an affiliate partner.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetAffiliatePartner404Response"
-                },
-                "examples": {
+                  },
                   "not-a-partner": {
+                    "summary": "The user is not an affiliate partner",
                     "value": {
-                      "message": "Resource not found",
-                      "code": "SC404",
-                      "detail": "Affiliate partner not found"
+                      "partnerId": null
                     }
                   }
-                },
-                "x-schema-inferred-from-examples": true
+                }
               }
             }
           }
@@ -8060,7 +8118,8 @@
               "user:read"
             ]
           }
-        ]
+        ],
+        "x-internal": true
       }
     },
     "/affiliate/stats": {
@@ -40638,6 +40697,213 @@
         ]
       }
     },
+    "/organizations/{organizationId}/webhook-settings": {
+      "get": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "Get the organization\u0027s webhook authentication settings",
+        "description": "Returns whether the organization requires API-key authentication on its custom webhooks, and the state of the policy.\n\nThe policy is only in force (\u0060policyActive\u0060 is \u0060true\u0060) when the organization both requires authentication and holds the webhook authentication license. \u0060unauthenticatedCount\u0060 is the number of custom webhooks in the organization that have no API key.\n\nRequires the \u0060webhook-auth-enforcement-be\u0060 feature flag to be enabled.\n",
+        "operationId": "GetOrganizationsByOrganizationIdWebhookSettings",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "description": "The ID of the organization.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 11
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetOrganizationsByOrganizationIdWebhookSettings200Response"
+                },
+                "example": {
+                  "webhookSettings": {
+                    "requireAuthentication": true,
+                    "licensed": true,
+                    "policyActive": true,
+                    "unauthenticatedCount": 3
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The \u0060webhook-auth-enforcement-be\u0060 feature flag is not enabled for the organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetOrganizationsByOrganizationIdWebhookSettings400Response"
+                },
+                "example": {
+                  "message": "Hardened webhooks are not enabled.",
+                  "code": "IM903"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Insufficient rights to edit organization settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetOrganizationsByOrganizationIdWebhookSettings403Response"
+                },
+                "example": {
+                  "message": "Access denied.",
+                  "code": "SC403"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetOrganizationsByOrganizationIdWebhookSettings404Response"
+                },
+                "example": {
+                  "message": "Organization not found.",
+                  "code": "IM550"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": [
+              "organizations:read"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "Set whether the organization requires API-key authentication on custom webhooks",
+        "description": "Sets \u0060requireAuthentication\u0060 for the organization. Setting it to \u0060true\u0060 requires the webhook authentication license and returns \u0060402\u0060 otherwise. Setting it to \u0060false\u0060 is always allowed.\n\nThe change is stored through HQ and is recorded in the audit log.\n\nRequires the \u0060webhook-auth-enforcement-be\u0060 feature flag to be enabled.\n",
+        "operationId": "PatchOrganizationsByOrganizationIdWebhookSettings",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "description": "The ID of the organization.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 11
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchOrganizationsByOrganizationIdWebhookSettingsRequest"
+              },
+              "example": {
+                "requireAuthentication": true
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response with the updated settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchOrganizationsByOrganizationIdWebhookSettings200Response"
+                },
+                "example": {
+                  "webhookSettings": {
+                    "requireAuthentication": true,
+                    "licensed": true,
+                    "policyActive": true,
+                    "unauthenticatedCount": 3
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The \u0060webhook-auth-enforcement-be\u0060 feature flag is not enabled, or the body is invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchOrganizationsByOrganizationIdWebhookSettings400Response"
+                },
+                "example": {
+                  "message": "Hardened webhooks are not enabled.",
+                  "code": "IM903"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Requiring authentication needs the webhook authentication license",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchOrganizationsByOrganizationIdWebhookSettings402Response"
+                },
+                "example": {
+                  "message": "Requiring authentication for webhooks needs the webhook authentication license.",
+                  "code": "SC402"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Insufficient rights to edit organization settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchOrganizationsByOrganizationIdWebhookSettings403Response"
+                },
+                "example": {
+                  "message": "Access denied.",
+                  "code": "SC403"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchOrganizationsByOrganizationIdWebhookSettings404Response"
+                },
+                "example": {
+                  "message": "Organization not found.",
+                  "code": "IM550"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": [
+              "organizations:write"
+            ]
+          }
+        ]
+      }
+    },
     "/organizations/{organizationId}/security-contact": {
       "get": {
         "tags": [
@@ -68405,7 +68671,7 @@
           "Users / Two-factor authentication"
         ],
         "summary": "Enable two-factor authentication",
-        "description": "Enables two-factor authentication (an authenticator app) for the authenticated user with the secret that \u0060GET /imt-forms/users/me/2fa/enable\u0060 stored in the session, and returns 6 recovery codes once. The user confirms with the password and the current code from the app. On a zone, HQ may require an MFA change verification first: it answers \u0060IM126\u0060 until the request carries a \u0060verificationToken\u0060 from \u0060POST /users/me/passkeys/verification\u0060 (operation \u0060enableTotp\u0060). All other sessions of the user are signed out. SSO users cannot enable it.",
+        "description": "Enables two-factor authentication (an authenticator app) for the authenticated user with the secret that \u0060GET /imt-forms/users/me/2fa/enable\u0060 stored in the session, and returns 6 recovery codes once. The user confirms with the current code from the app and the password. On a zone, HQ may require an MFA change verification first: it answers \u0060IM126\u0060 until the request carries a \u0060verificationToken\u0060 from \u0060POST /users/me/passkeys/verification\u0060 (operation \u0060enableTotp\u0060). On a zone with passkeys on, that token replaces the password (HQ checks it and uses it up); master always requires the password. All other sessions of the user are signed out. SSO users cannot enable it.",
         "operationId": "PostUsersMe2Fa",
         "requestBody": {
           "content": {
@@ -68414,11 +68680,17 @@
                 "$ref": "#/components/schemas/PostUsersMe2FaRequest"
               },
               "examples": {
-                "verified": {
-                  "summary": "With the token of an MFA change verification",
+                "password": {
+                  "summary": "With the password",
                   "value": {
                     "tfaCode": "204918",
-                    "password": "my-password",
+                    "password": "my-password"
+                  }
+                },
+                "verified": {
+                  "summary": "On a zone, with the token of an MFA change verification instead of the password",
+                  "value": {
+                    "tfaCode": "204918",
                     "verificationToken": "c2b0a7e4f1d94e7a9a3c"
                   }
                 }
@@ -68454,7 +68726,7 @@
             }
           },
           "400": {
-            "description": "The body is invalid, for example without \u0060tfaCode\u0060 or \u0060password\u0060.",
+            "description": "The body is invalid, for example without \u0060tfaCode\u0060, or without \u0060password\u0060 where it is required (master, or a zone request without a \u0060verificationToken\u0060 or with passkeys off).",
             "content": {
               "application/json": {
                 "schema": {
@@ -69696,7 +69968,7 @@
           "Users / User team roles"
         ],
         "summary": "Update user role",
-        "description": "Updates the user role in the team with the specified \u0060teamId\u0060. Get the mapping of the \u0060userRoleId\u0060 and the user role \u0060name\u0060 with the API call \u0060GET /users/roles\u0060. Organizations limited to a single team cannot assign team roles; such requests are rejected with \u0060SC402\u0060. Removing a user\u0027s role (omitting \u0060usersRoleId\u0060 or sending \u0060null\u0060) remains available on those plans.",
+        "description": "Updates the user role in the team with the specified \u0060teamId\u0060. Get the mapping of the \u0060userRoleId\u0060 and the user role \u0060name\u0060 with the API call \u0060GET /users/roles\u0060. Organizations limited to a single team can only add a user who has no role in the team, with the team role their organization invite gives \u2014 Team Admin for organization roles with access to all teams (added as an implicit membership that follows the organization role), Team Guest for Guests and Team Member for everyone else. Any other assignment is rejected with \u0060SC402\u0060. Removing a user\u0027s role (omitting \u0060usersRoleId\u0060 or sending \u0060null\u0060) remains available on those plans.",
         "operationId": "PostUsersByUserIdUserTeamRolesByTeamId",
         "parameters": [
           {
@@ -69779,7 +70051,7 @@
             }
           },
           "402": {
-            "description": "Payment required - the organization is limited to a single team and cannot assign team roles. Upgrade to a multi-team plan.",
+            "description": "Payment required - the organization is limited to a single team and can only add users without a team role, with the team role their organization invite gives. Upgrade to a multi-team plan.",
             "content": {
               "application/json": {
                 "schema": {
@@ -93765,6 +94037,29 @@
           }
         }
       },
+      "GetAdminUsersByUserIdAffiliatePartner200Response": {
+        "required": [
+          "partnerId"
+        ],
+        "type": "object",
+        "properties": {
+          "partnerId": {
+            "type": "integer",
+            "description": "ID of the partner, the same as its user\u0027s ID; \u0060null\u0060 when the user is not an affiliate partner.",
+            "nullable": true
+          },
+          "payoutMethod": {
+            "$ref": "#/components/schemas/GetAdminUsersByUserIdAffiliatePartner200ResponsePayoutMethod"
+          },
+          "partnerType": {
+            "$ref": "#/components/schemas/GetAdminUsersByUserIdAffiliatePartner200ResponsePartnerType"
+          },
+          "stripeRecipientStatus": {
+            "$ref": "#/components/schemas/GetAdminUsersByUserIdAffiliatePartner200ResponseStripeRecipientStatus"
+          }
+        },
+        "description": "An affiliate partner. Fields the partner has not filled in are left out. A user who is not an affiliate partner\ngets only \u0060partnerId: null\u0060.\n"
+      },
       "PutAdminSystemSettingsByKeyRequest": {
         "required": [
           "value"
@@ -94977,10 +95272,15 @@
       },
       "GetAffiliatePartner200Response": {
         "required": [
-          "payoutMethod"
+          "partnerId"
         ],
         "type": "object",
         "properties": {
+          "partnerId": {
+            "type": "integer",
+            "description": "ID of the partner, the same as its user\u0027s ID; \u0060null\u0060 when the user is not an affiliate partner.",
+            "nullable": true
+          },
           "payoutMethod": {
             "$ref": "#/components/schemas/GetAffiliatePartner200ResponsePayoutMethod"
           },
@@ -94990,21 +95290,8 @@
           "stripeRecipientStatus": {
             "$ref": "#/components/schemas/GetAffiliatePartner200ResponseStripeRecipientStatus"
           }
-        }
-      },
-      "GetAffiliatePartner404Response": {
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string"
-          },
-          "code": {
-            "type": "string"
-          },
-          "detail": {
-            "type": "string"
-          }
-        }
+        },
+        "description": "An affiliate partner. Fields the partner has not filled in are left out. A user who is not an affiliate partner\ngets only \u0060partnerId: null\u0060.\n"
       },
       "GetAffiliateStats200Response": {
         "type": "object",
@@ -106814,6 +107101,112 @@
           }
         }
       },
+      "GetOrganizationsByOrganizationIdWebhookSettings200Response": {
+        "type": "object",
+        "properties": {
+          "webhookSettings": {
+            "$ref": "#/components/schemas/GetOrganizationsByOrganizationIdWebhookSettings200ResponseWebhookSettings"
+          }
+        }
+      },
+      "GetOrganizationsByOrganizationIdWebhookSettings400Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "GetOrganizationsByOrganizationIdWebhookSettings403Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "GetOrganizationsByOrganizationIdWebhookSettings404Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "PatchOrganizationsByOrganizationIdWebhookSettingsRequest": {
+        "required": [
+          "requireAuthentication"
+        ],
+        "type": "object",
+        "properties": {
+          "requireAuthentication": {
+            "type": "boolean",
+            "description": "Whether custom webhooks without an API key are rejected."
+          }
+        },
+        "additionalProperties": false
+      },
+      "PatchOrganizationsByOrganizationIdWebhookSettings200Response": {
+        "type": "object",
+        "properties": {
+          "webhookSettings": {
+            "$ref": "#/components/schemas/PatchOrganizationsByOrganizationIdWebhookSettings200ResponseWebhookSettings"
+          }
+        }
+      },
+      "PatchOrganizationsByOrganizationIdWebhookSettings400Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "PatchOrganizationsByOrganizationIdWebhookSettings402Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "PatchOrganizationsByOrganizationIdWebhookSettings403Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "PatchOrganizationsByOrganizationIdWebhookSettings404Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
       "GetOrganizationsByOrganizationIdSecurityContact200Response": {
         "required": [
           "securityContact"
@@ -115303,8 +115696,7 @@
       },
       "PostUsersMe2FaRequest": {
         "required": [
-          "tfaCode",
-          "password"
+          "tfaCode"
         ],
         "type": "object",
         "properties": {
@@ -115315,7 +115707,8 @@
           },
           "password": {
             "minLength": 1,
-            "type": "string"
+            "type": "string",
+            "description": "Required on master, and on a zone unless the request carries a \u0060verificationToken\u0060 and passkeys are on there."
           },
           "verificationToken": {
             "minLength": 1,
@@ -136132,6 +136525,44 @@
           }
         }
       },
+      "GetOrganizationsByOrganizationIdWebhookSettings200ResponseWebhookSettings": {
+        "type": "object",
+        "properties": {
+          "requireAuthentication": {
+            "type": "boolean",
+            "description": "When \u0060true\u0060, custom webhooks without an API key are rejected. Only takes effect together with the license."
+          },
+          "licensed": {
+            "type": "boolean",
+            "description": "Whether the organization holds the webhook authentication license."
+          },
+          "policyActive": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 when \u0060requireAuthentication\u0060 is \u0060true\u0060 and \u0060licensed\u0060 is \u0060true\u0060."
+          },
+          "unauthenticatedCount": {
+            "type": "integer",
+            "description": "Number of custom webhooks in the organization that have no API key."
+          }
+        }
+      },
+      "PatchOrganizationsByOrganizationIdWebhookSettings200ResponseWebhookSettings": {
+        "type": "object",
+        "properties": {
+          "requireAuthentication": {
+            "type": "boolean"
+          },
+          "licensed": {
+            "type": "boolean"
+          },
+          "policyActive": {
+            "type": "boolean"
+          },
+          "unauthenticatedCount": {
+            "type": "integer"
+          }
+        }
+      },
       "GetOrganizationsByOrganizationIdSecurityContact200ResponseSecurityContact": {
         "required": [
           "email",
@@ -136436,6 +136867,10 @@
               "$ref": "#/components/schemas/GetScenarios200ResponseScenariosItemLabelsItem"
             },
             "description": "Team labels assigned to the scenario, sorted by label name case-insensitively. Scenario lists include labels by default. Scenario detail responses include labels only when requested via \u0060cols[]\u0060."
+          },
+          "webhookAuthenticationMissing": {
+            "type": "boolean",
+            "description": "Present and \u0060true\u0060 only when the organization\u0027s webhook authentication policy applies and the scenario\u0027s webhook trigger is a custom webhook without an API key. Such a scenario cannot start, and its webhook requests are rejected."
           }
         }
       },
@@ -145645,7 +146080,7 @@
           "trackingId": {
             "pattern": "^apikey_[1-9A-HJ-NP-Za-km-z]{22}$",
             "type": "string",
-            "description": "Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. \u0060null\u0060 for a token that has not received one yet. Master (on-premise) only in the responses of the create and update calls: on a Make zone they omit \u0060trackingId\u0060 until synchronization of tracking ids from master ships.",
+            "description": "Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. \u0060null\u0060 for a token that has not received one yet. In the responses of the create and update calls a token without one is reported either as \u0060null\u0060 or by leaving \u0060trackingId\u0060 out, so treat both as not assigned.",
             "nullable": true,
             "example": "apikey_7Dk9TRPieorLApR4nmiuTJ"
           },
@@ -145698,7 +146133,7 @@
           "trackingId": {
             "pattern": "^apikey_[1-9A-HJ-NP-Za-km-z]{22}$",
             "type": "string",
-            "description": "Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. \u0060null\u0060 for a token that has not received one yet. Master (on-premise) only in the responses of the create and update calls: on a Make zone they omit \u0060trackingId\u0060 until synchronization of tracking ids from master ships.",
+            "description": "Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. \u0060null\u0060 for a token that has not received one yet. In the responses of the create and update calls a token without one is reported either as \u0060null\u0060 or by leaving \u0060trackingId\u0060 out, so treat both as not assigned.",
             "nullable": true,
             "example": "apikey_7Dk9TRPieorLApR4nmiuTJ"
           },
@@ -145777,7 +146212,7 @@
           "trackingId": {
             "pattern": "^apikey_[1-9A-HJ-NP-Za-km-z]{22}$",
             "type": "string",
-            "description": "Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. \u0060null\u0060 for a token that has not received one yet. Master (on-premise) only in the responses of the create and update calls: on a Make zone they omit \u0060trackingId\u0060 until synchronization of tracking ids from master ships.",
+            "description": "Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. \u0060null\u0060 for a token that has not received one yet. In the responses of the create and update calls a token without one is reported either as \u0060null\u0060 or by leaving \u0060trackingId\u0060 out, so treat both as not assigned.",
             "nullable": true,
             "example": "apikey_7Dk9TRPieorLApR4nmiuTJ"
           },
@@ -169117,6 +169552,72 @@
           ]
         }
       },
+      "GetAdminUsersByUserIdAffiliatePartner200ResponsePayoutMethod": {
+        "enum": [
+          "wise",
+          "stripe"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetAdminUsersByUserIdAffiliatePartner200ResponsePayoutMethod",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "wise",
+              "name": "Wise"
+            },
+            {
+              "value": "stripe",
+              "name": "Stripe"
+            }
+          ]
+        }
+      },
+      "GetAdminUsersByUserIdAffiliatePartner200ResponsePartnerType": {
+        "enum": [
+          "Person",
+          "Business"
+        ],
+        "type": "string",
+        "description": "Only for \u0060wise\u0060."
+      },
+      "GetAdminUsersByUserIdAffiliatePartner200ResponseStripeRecipientStatus": {
+        "enum": [
+          "pending",
+          "active",
+          "restricted",
+          "unsupported",
+          "rejected"
+        ],
+        "type": "string",
+        "description": "State of the Stripe payout recipient. Only for \u0060stripe\u0060.",
+        "x-ms-enum": {
+          "name": "GetAdminUsersByUserIdAffiliatePartner200ResponseStripeRecipientStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending",
+              "name": "Pending"
+            },
+            {
+              "value": "active",
+              "name": "Active"
+            },
+            {
+              "value": "restricted",
+              "name": "Restricted"
+            },
+            {
+              "value": "unsupported",
+              "name": "Unsupported"
+            },
+            {
+              "value": "rejected",
+              "name": "Rejected"
+            }
+          ]
+        }
+      },
       "PostAiBrowserContextSetupsRequestVisibility": {
         "enum": [
           "team",
@@ -169220,7 +169721,8 @@
           "Person",
           "Business"
         ],
-        "type": "string"
+        "type": "string",
+        "description": "Only for \u0060wise\u0060."
       },
       "PostAffiliatePartnerSettingsRequestPartnerType": {
         "enum": [
@@ -169255,7 +169757,8 @@
           "Person",
           "Business"
         ],
-        "type": "string"
+        "type": "string",
+        "description": "Only for \u0060wise\u0060."
       },
       "GetAffiliatePartner200ResponseStripeRecipientStatus": {
         "enum": [
@@ -197258,7 +197761,7 @@
         "trackingId": {
           "pattern": "^apikey_[1-9A-HJ-NP-Za-km-z]{22}$",
           "type": "string",
-          "description": "Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. \u0060null\u0060 for a token that has not received one yet. Master (on-premise) only in the responses of the create and update calls: on a Make zone they omit \u0060trackingId\u0060 until synchronization of tracking ids from master ships.",
+          "description": "Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. \u0060null\u0060 for a token that has not received one yet. In the responses of the create and update calls a token without one is reported either as \u0060null\u0060 or by leaving \u0060trackingId\u0060 out, so treat both as not assigned.",
           "nullable": true,
           "example": "apikey_7Dk9TRPieorLApR4nmiuTJ"
         },

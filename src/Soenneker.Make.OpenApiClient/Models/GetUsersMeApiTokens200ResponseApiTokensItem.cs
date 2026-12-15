@@ -79,7 +79,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public string Token { get => _explicitNullValueToken; set { _explicitNullValueToken = value; AdditionalData?.Remove("token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token"); else _explicitNullProperties?.Remove("token"); } }
         private string _explicitNullValueToken = default!;
 #endif
-        /// <summary>Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. `null` for a token that has not received one yet. Master (on-premise) only in the responses of the create and update calls: on a Make zone they omit `trackingId` until synchronization of tracking ids from master ships.</summary>
+        /// <summary>Public identifier of the token, safe to show and log. It is not the token and cannot be used to authenticate. `null` for a token that has not received one yet. In the responses of the create and update calls a token without one is reported either as `null` or by leaving `trackingId` out, so treat both as not assigned.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TrackingId { get => _explicitNullValueTrackingId; set { _explicitNullValueTrackingId = value; AdditionalData?.Remove("trackingId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trackingId"); else _explicitNullProperties?.Remove("trackingId"); } }

@@ -52,7 +52,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Item.UserTeamRoles.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.GetUsersByUserIdUserTeamRolesByTeamId200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.GetUsersByUserIdUserTeamRolesByTeamId200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the user role in the team with the specified `teamId`. Get the mapping of the `userRoleId` and the user role `name` with the API call `GET /users/roles`. Organizations limited to a single team cannot assign team roles; such requests are rejected with `SC402`. Removing a user&apos;s role (omitting `usersRoleId` or sending `null`) remains available on those plans.
+        /// Updates the user role in the team with the specified `teamId`. Get the mapping of the `userRoleId` and the user role `name` with the API call `GET /users/roles`. Organizations limited to a single team can only add a user who has no role in the team, with the team role their organization invite gives — Team Admin for organization roles with access to all teams (added as an implicit membership that follows the organization role), Team Guest for Guests and Team Member for everyone else. Any other assignment is rejected with `SC402`. Removing a user&apos;s role (omitting `usersRoleId` or sending `null`) remains available on those plans.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.PostUsersByUserIdUserTeamRolesByTeamId200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -98,7 +98,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Item.UserTeamRoles.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates the user role in the team with the specified `teamId`. Get the mapping of the `userRoleId` and the user role `name` with the API call `GET /users/roles`. Organizations limited to a single team cannot assign team roles; such requests are rejected with `SC402`. Removing a user&apos;s role (omitting `usersRoleId` or sending `null`) remains available on those plans.
+        /// Updates the user role in the team with the specified `teamId`. Get the mapping of the `userRoleId` and the user role `name` with the API call `GET /users/roles`. Organizations limited to a single team can only add a user who has no role in the team, with the team role their organization invite gives — Team Admin for organization roles with access to all teams (added as an implicit membership that follows the organization role), Team Guest for Guests and Team Member for everyone else. Any other assignment is rejected with `SC402`. Removing a user&apos;s role (omitting `usersRoleId` or sending `null`) remains available on those plans.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

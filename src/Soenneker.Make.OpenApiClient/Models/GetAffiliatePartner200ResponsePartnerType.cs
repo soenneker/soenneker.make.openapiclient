@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Make.OpenApiClient.Models
 {
+    /// <summary>Only for `wise`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum GetAffiliatePartner200ResponsePartnerType
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "Person")]
         #pragma warning disable CS1591
