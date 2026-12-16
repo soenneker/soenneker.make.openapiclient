@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Make.OpenApiClient.Models
 {
-    /// <summary>Canonical status derived from the execution document. `WAITING` identifies a timed, parked execution.</summary>
+    /// <summary>Canonical status derived from the execution document. `WAITING` means the run is paused until a set time or until a human review is completed.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogDisplayStatus
     {

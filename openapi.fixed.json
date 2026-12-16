@@ -44259,7 +44259,7 @@
           {
             "name": "displayStatus",
             "in": "query",
-            "description": "Filters execution logs by derived display status. \u0060WAITING\u0060 is a timed, parked execution. Do not use this parameter with \u0060status\u0060.",
+            "description": "Filters execution logs by derived display status. \u0060WAITING\u0060 means the run is paused until a set time or until a human review is completed. Do not use this parameter with \u0060status\u0060.",
             "schema": {
               "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsDisplayStatusParameter"
             },
@@ -68341,7 +68341,7 @@
             }
           },
           "401": {
-            "description": "The token cannot be scoped to the organization: the user is not an accepted member of it, or it does not exist or is deleted.",
+            "description": "The token cannot be scoped to the organization: the user is not an accepted member of it, or it does not exist or is deleted. For an organization hosted on this zone the role check under \u0060403\u0060 answers first, so a user who is not a member of it, has not accepted the invitation yet, or is locked until they log in with SSO gets \u0060403\u0060 \u0060IM002\u0060 instead.",
             "content": {
               "application/json": {
                 "schema": {
@@ -68381,7 +68381,7 @@
             }
           },
           "403": {
-            "description": "The request is authenticated with an API token or an OAuth credential instead of a Make web app session (\u0060SC403\u0060); the organization the token is bound to has turned off API tokens in its feature controls (\u0060SC403\u0060); or the user cannot view the organization the token is bound to (\u0060IM002\u0060), checked while your account requires expiring tokens or the API-tokens feature control applies to the organization.",
+            "description": "The request is authenticated with an API token or an OAuth credential instead of a Make web app session (\u0060SC403\u0060); the organization the token is bound to has turned off API tokens in its feature controls (\u0060SC403\u0060); the user cannot view the organization the token is bound to (\u0060IM002\u0060), checked while your account requires expiring tokens or the API-tokens feature control applies to the organization; or the user\u0027s role in the organization the token is bound to does not allow creating API tokens (\u0060IM002\u0060), checked for every token bound to an organization of this zone. A user who is not a member of that organization, has not accepted the invitation yet, or is locked until they log in with SSO has no role there and gets the same answer.",
             "content": {
               "application/json": {
                 "schema": {
@@ -68406,6 +68406,13 @@
                   },
                   "organization-not-viewable": {
                     "summary": "The user cannot view the organization the token is bound to",
+                    "value": {
+                      "message": "Insufficient rights",
+                      "code": "IM002"
+                    }
+                  },
+                  "missing-create-permission": {
+                    "summary": "The user\u0027s role in the organization does not allow creating API tokens",
                     "value": {
                       "message": "Insufficient rights",
                       "code": "IM002"
@@ -121229,9 +121236,123 @@
           }
         }
       },
+      "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponder": {
+        "description": "Who is expected to respond:\n- \u0060you\u0060: you are one of the reviewers.\n- \u0060user\u0060: another user in your organization, identified by \u0060name\u0060.\n- \u0060multiple\u0060: several reviewers; \u0060count\u0060 is how many.\n- \u0060external\u0060: one reviewer outside Make.\n- \u0060link\u0060: anyone with the review link.\n- \u0060assigned\u0060: the review is assigned, but the reviewer can\u0027t be shown.\n",
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "you": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf1Variant",
+            "user": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf2Variant",
+            "multiple": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf3Variant",
+            "external": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf4Variant",
+            "link": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf5Variant",
+            "assigned": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf6Variant"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf1"
+            },
+            {
+              "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf2"
+            },
+            {
+              "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf3"
+            },
+            {
+              "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf4"
+            },
+            {
+              "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf5"
+            },
+            {
+              "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf6"
+            }
+          ],
+          "description": "Who is expected to respond:\n- \u0060you\u0060: you are one of the reviewers.\n- \u0060user\u0060: another user in your organization, identified by \u0060name\u0060.\n- \u0060multiple\u0060: several reviewers; \u0060count\u0060 is how many.\n- \u0060external\u0060: one reviewer outside Make.\n- \u0060link\u0060: anyone with the review link.\n- \u0060assigned\u0060: the review is assigned, but the reviewer can\u0027t be shown.\n",
+          "discriminator": {
+            "propertyName": "kind",
+            "mapping": {
+              "you": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf1",
+              "user": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf2",
+              "multiple": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf3",
+              "external": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf4",
+              "link": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf5",
+              "assigned": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf6"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
       "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemDetailChange": {
         "type": "object",
         "description": "A versioned Scenario History change not yet interpreted by this API specification."
+      },
+      "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponder": {
+        "description": "Who is expected to respond:\n- \u0060you\u0060: you are one of the reviewers.\n- \u0060user\u0060: another user in your organization, identified by \u0060name\u0060.\n- \u0060multiple\u0060: several reviewers; \u0060count\u0060 is how many.\n- \u0060external\u0060: one reviewer outside Make.\n- \u0060link\u0060: anyone with the review link.\n- \u0060assigned\u0060: the review is assigned, but the reviewer can\u0027t be shown.\n",
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "you": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf1Variant",
+            "user": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf2Variant",
+            "multiple": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf3Variant",
+            "external": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf4Variant",
+            "link": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf5Variant",
+            "assigned": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf6Variant"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf1"
+            },
+            {
+              "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf2"
+            },
+            {
+              "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf3"
+            },
+            {
+              "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf4"
+            },
+            {
+              "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf5"
+            },
+            {
+              "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf6"
+            }
+          ],
+          "description": "Who is expected to respond:\n- \u0060you\u0060: you are one of the reviewers.\n- \u0060user\u0060: another user in your organization, identified by \u0060name\u0060.\n- \u0060multiple\u0060: several reviewers; \u0060count\u0060 is how many.\n- \u0060external\u0060: one reviewer outside Make.\n- \u0060link\u0060: anyone with the review link.\n- \u0060assigned\u0060: the review is assigned, but the reviewer can\u0027t be shown.\n",
+          "discriminator": {
+            "propertyName": "kind",
+            "mapping": {
+              "you": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf1",
+              "user": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf2",
+              "multiple": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf3",
+              "external": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf4",
+              "link": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf5",
+              "assigned": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf6"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ]
       },
       "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogDetailChange": {
         "type": "object",
@@ -138060,6 +138181,9 @@
             "description": "Only on a parked row: custom name of the module that parked the execution, resolved from the scenario blueprint. \u0060null\u0060 when the module has not been renamed.",
             "nullable": true
           },
+          "humanReview": {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReview"
+          },
           "provenance": {
             "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemProvenance"
           },
@@ -138170,6 +138294,9 @@
             "type": "string",
             "description": "Only on a parked row: custom name of the module that parked the execution, resolved from the scenario blueprint. \u0060null\u0060 when the module has not been renamed.",
             "nullable": true
+          },
+          "humanReview": {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReview"
           },
           "provenance": {
             "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogProvenance"
@@ -153100,7 +153227,8 @@
         }
       },
       "PostInternalHooksRegister200ResponseHookFlags": {
-        "type": "object"
+        "type": "object",
+        "example": {}
       },
       "PostInternalHooksByHookIdUnregister200ResponseHookData": {
         "type": "object",
@@ -154693,6 +154821,31 @@
           }
         }
       },
+      "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReview": {
+        "required": [
+          "attention",
+          "responder"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title of the review request. Absent when not available."
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "When the review request expires. Absent when no expiry is set.",
+            "format": "date-time"
+          },
+          "attention": {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewAttention"
+          },
+          "responder": {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponder"
+          }
+        },
+        "description": "Only on a run that is waiting for a human review: details of that review, shown from the point of view of the user making the request."
+      },
       "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemProvenance": {
         "required": [
           "v",
@@ -154754,6 +154907,31 @@
           }
         },
         "description": "Event-specific details. Modify events can include a versioned Scenario History change."
+      },
+      "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReview": {
+        "required": [
+          "attention",
+          "responder"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title of the review request. Absent when not available."
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "When the review request expires. Absent when no expiry is set.",
+            "format": "date-time"
+          },
+          "attention": {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewAttention"
+          },
+          "responder": {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponder"
+          }
+        },
+        "description": "Only on a run that is waiting for a human review: details of that review, shown from the point of view of the user making the request."
       },
       "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogProvenance": {
         "required": [
@@ -171992,6 +172170,102 @@
         "type": "boolean",
         "description": "Present only when the organization\u0027s app policy blocks the whole app. See the\nendpoint description.\n"
       },
+      "YouKind": {
+        "enum": [
+          "you"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "YouKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "you",
+              "name": "You"
+            }
+          ]
+        }
+      },
+      "UserKind": {
+        "enum": [
+          "user"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UserKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            }
+          ]
+        }
+      },
+      "MultipleKind": {
+        "enum": [
+          "multiple"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "MultipleKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "multiple",
+              "name": "Multiple"
+            }
+          ]
+        }
+      },
+      "ExternalKind": {
+        "enum": [
+          "external"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ExternalKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "external",
+              "name": "External"
+            }
+          ]
+        }
+      },
+      "LinkKind": {
+        "enum": [
+          "link"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "LinkKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "link",
+              "name": "Link"
+            }
+          ]
+        }
+      },
+      "AssignedKind": {
+        "enum": [
+          "assigned"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "AssignedKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "assigned",
+              "name": "Assigned"
+            }
+          ]
+        }
+      },
       "GetSdkAppsBySdkAppNameBySdkAppVersionAppReview200ResponseReviewSubmittedFormAllOf1VendorRelationship": {
         "enum": [
           "direct",
@@ -176714,7 +176988,7 @@
           "ERROR"
         ],
         "type": "string",
-        "description": "Canonical status derived from the execution document. \u0060WAITING\u0060 identifies a timed, parked execution.",
+        "description": "Canonical status derived from the execution document. \u0060WAITING\u0060 means the run is paused until a set time or until a human review is completed.",
         "x-ms-enum": {
           "name": "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemDisplayStatus",
           "modelAsString": false,
@@ -176773,7 +177047,7 @@
           "ERROR"
         ],
         "type": "string",
-        "description": "Canonical status derived from the execution document. \u0060WAITING\u0060 identifies a timed, parked execution.",
+        "description": "Canonical status derived from the execution document. \u0060WAITING\u0060 means the run is paused until a set time or until a human review is completed.",
         "x-ms-enum": {
           "name": "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogDisplayStatus",
           "modelAsString": false,
@@ -183572,6 +183846,28 @@
           ]
         }
       },
+      "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewAttention": {
+        "enum": [
+          "action-needed",
+          "waiting-for-approval"
+        ],
+        "type": "string",
+        "description": "\u0060action-needed\u0060 when you are one of the reviewers, otherwise \u0060waiting-for-approval\u0060.",
+        "x-ms-enum": {
+          "name": "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewAttention",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "action-needed",
+              "name": "ActionNeeded"
+            },
+            {
+              "value": "waiting-for-approval",
+              "name": "WaitingForApproval"
+            }
+          ]
+        }
+      },
       "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemProvenanceV": {
         "enum": [
           1
@@ -183584,6 +183880,28 @@
         ],
         "type": "boolean",
         "description": "Present when a Make admin made the change while logged in as the user."
+      },
+      "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewAttention": {
+        "enum": [
+          "action-needed",
+          "waiting-for-approval"
+        ],
+        "type": "string",
+        "description": "\u0060action-needed\u0060 when you are one of the reviewers, otherwise \u0060waiting-for-approval\u0060.",
+        "x-ms-enum": {
+          "name": "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewAttention",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "action-needed",
+              "name": "ActionNeeded"
+            },
+            {
+              "value": "waiting-for-approval",
+              "name": "WaitingForApproval"
+            }
+          ]
+        }
       },
       "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogProvenanceV": {
         "enum": [
@@ -196361,6 +196679,240 @@
               }
             },
             "additionalProperties": false
+          }
+        ]
+      },
+      "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf1Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponder"
+          },
+          {
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/YouKind"
+              }
+            }
+          }
+        ]
+      },
+      "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf2Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponder"
+          },
+          {
+            "required": [
+              "kind",
+              "name"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/UserKind"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf3Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponder"
+          },
+          {
+            "required": [
+              "kind",
+              "count"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/MultipleKind"
+              },
+              "count": {
+                "minimum": 2,
+                "type": "integer"
+              }
+            }
+          }
+        ]
+      },
+      "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf4Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponder"
+          },
+          {
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/ExternalKind"
+              }
+            }
+          }
+        ]
+      },
+      "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf5Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponder"
+          },
+          {
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/LinkKind"
+              }
+            }
+          }
+        ]
+      },
+      "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf6Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponder"
+          },
+          {
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/AssignedKind"
+              }
+            }
+          }
+        ]
+      },
+      "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf1Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponder"
+          },
+          {
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/YouKind"
+              }
+            }
+          }
+        ]
+      },
+      "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf2Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponder"
+          },
+          {
+            "required": [
+              "kind",
+              "name"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/UserKind"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf3Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponder"
+          },
+          {
+            "required": [
+              "kind",
+              "count"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/MultipleKind"
+              },
+              "count": {
+                "minimum": 2,
+                "type": "integer"
+              }
+            }
+          }
+        ]
+      },
+      "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf4Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponder"
+          },
+          {
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/ExternalKind"
+              }
+            }
+          }
+        ]
+      },
+      "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf5Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponder"
+          },
+          {
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/LinkKind"
+              }
+            }
+          }
+        ]
+      },
+      "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf6Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponder"
+          },
+          {
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/AssignedKind"
+              }
+            }
           }
         ]
       },
@@ -222636,6 +223188,81 @@
       },
       "additionalProperties": false
     },
+    "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf1": {
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/YouKind"
+        }
+      }
+    },
+    "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf2": {
+      "required": [
+        "kind",
+        "name"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/UserKind"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf3": {
+      "required": [
+        "kind",
+        "count"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/MultipleKind"
+        },
+        "count": {
+          "minimum": 2,
+          "type": "integer"
+        }
+      }
+    },
+    "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf4": {
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/ExternalKind"
+        }
+      }
+    },
+    "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf5": {
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/LinkKind"
+        }
+      }
+    },
+    "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReviewResponderOneOf6": {
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/AssignedKind"
+        }
+      }
+    },
     "GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemDetailChangeAnyOf1": {
       "required": [
         "version",
@@ -222683,6 +223310,81 @@
         },
         "toFolder": {
           "$ref": "#/components/schemas/GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemDetailChangeAnyOf2ToFolder"
+        }
+      }
+    },
+    "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf1": {
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/YouKind"
+        }
+      }
+    },
+    "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf2": {
+      "required": [
+        "kind",
+        "name"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/UserKind"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf3": {
+      "required": [
+        "kind",
+        "count"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/MultipleKind"
+        },
+        "count": {
+          "minimum": 2,
+          "type": "integer"
+        }
+      }
+    },
+    "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf4": {
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/ExternalKind"
+        }
+      }
+    },
+    "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf5": {
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/LinkKind"
+        }
+      }
+    },
+    "GetScenariosByScenarioIdLogsByExecutionId200ResponseScenarioLogHumanReviewResponderOneOf6": {
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/AssignedKind"
         }
       }
     },

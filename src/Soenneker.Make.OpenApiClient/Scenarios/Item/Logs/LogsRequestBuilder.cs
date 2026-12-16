@@ -104,7 +104,7 @@ namespace Soenneker.Make.OpenApiClient.Scenarios.Item.Logs
             /// <summary>Filters logs to only include executions with credits less than or equal to this value (in centicredits).</summary>
             [QueryParameter("creditsTo")]
             public int? CreditsTo { get; set; }
-            /// <summary>Filters execution logs by derived display status. `WAITING` is a timed, parked execution. Do not use this parameter with `status`.</summary>
+            /// <summary>Filters execution logs by derived display status. `WAITING` means the run is paused until a set time or until a human review is completed. Do not use this parameter with `status`.</summary>
             [QueryParameter("displayStatus")]
             public global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogsDisplayStatusParameter? DisplayStatus { get; set; }
             /// <summary>Filters logs to only include executions with a duration greater than or equal to this value (in milliseconds).</summary>

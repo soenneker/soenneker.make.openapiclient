@@ -31,6 +31,8 @@ namespace Soenneker.Make.OpenApiClient.Models
             else if (parseNode.GetChildNode("duration") is { } nullNodeDuration && nullNodeDuration.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Duration = null;
             if (parseNode.GetChildNode("eventType") is null) { _explicitNullValueEventType = default!; _explicitNullProperties?.Remove("eventType"); }
             else if (parseNode.GetChildNode("eventType") is { } nullNodeEventType && nullNodeEventType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventType = null;
+            if (parseNode.GetChildNode("humanReview") is null) { _explicitNullValueHumanReview = default!; _explicitNullProperties?.Remove("humanReview"); }
+            else if (parseNode.GetChildNode("humanReview") is { } nullNodeHumanReview && nullNodeHumanReview.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HumanReview = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("imtId") is null) { _explicitNullValueImtId = default!; _explicitNullProperties?.Remove("imtId"); }
@@ -91,7 +93,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemDetail Detail { get => _explicitNullValueDetail; set { _explicitNullValueDetail = value; AdditionalData?.Remove("detail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("detail"); else _explicitNullProperties?.Remove("detail"); } }
         private global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemDetail _explicitNullValueDetail = default!;
 #endif
-        /// <summary>Canonical status derived from the execution document. `WAITING` identifies a timed, parked execution.</summary>
+        /// <summary>Canonical status derived from the execution document. `WAITING` means the run is paused until a set time or until a human review is completed.</summary>
         public global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemDisplayStatus? DisplayStatus { get => _explicitNullValueDisplayStatus; set { _explicitNullValueDisplayStatus = value; AdditionalData?.Remove("displayStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("displayStatus"); else _explicitNullProperties?.Remove("displayStatus"); } }
         private global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemDisplayStatus? _explicitNullValueDisplayStatus = default!;
         /// <summary>The duration property</summary>
@@ -106,6 +108,16 @@ namespace Soenneker.Make.OpenApiClient.Models
 #else
         public string EventType { get => _explicitNullValueEventType; set { _explicitNullValueEventType = value; AdditionalData?.Remove("eventType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventType"); else _explicitNullProperties?.Remove("eventType"); } }
         private string _explicitNullValueEventType = default!;
+#endif
+        /// <summary>Only on a run that is waiting for a human review: details of that review, shown from the point of view of the user making the request.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReview? HumanReview { get => _explicitNullValueHumanReview; set { _explicitNullValueHumanReview = value; AdditionalData?.Remove("humanReview"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("humanReview"); else _explicitNullProperties?.Remove("humanReview"); } }
+        private global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReview? _explicitNullValueHumanReview = default!;
+#nullable restore
+#else
+        public global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReview HumanReview { get => _explicitNullValueHumanReview; set { _explicitNullValueHumanReview = value; AdditionalData?.Remove("humanReview"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("humanReview"); else _explicitNullProperties?.Remove("humanReview"); } }
+        private global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReview _explicitNullValueHumanReview = default!;
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -210,7 +222,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "authorId", n => { AuthorId = n.GetIntValue(); } },
                 { "authorName", n => { AuthorName = n.GetStringValue(); } },
@@ -219,6 +231,7 @@ namespace Soenneker.Make.OpenApiClient.Models
                 { "displayStatus", n => { var parsed = n.GetEnumValue<global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemDisplayStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDisplayStatus = default; _explicitNullProperties?.Remove("displayStatus"); AdditionalData["displayStatus"] = unknown; } else { DisplayStatus = parsed; AdditionalData.Remove("displayStatus"); } } },
                 { "duration", n => { Duration = n.GetIntValue(); } },
                 { "eventType", n => { EventType = n.GetStringValue(); } },
+                { "humanReview", n => { HumanReview = n.GetObjectValue<global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReview>(global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReview.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "imtId", n => { ImtId = n.GetStringValue(); } },
                 { "instant", n => { Instant = n.GetBoolValue(); } },
@@ -250,6 +263,7 @@ namespace Soenneker.Make.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemDisplayStatus>("displayStatus", DisplayStatus);
             writer.WriteIntValue("duration", Duration);
             writer.WriteStringValue("eventType", EventType);
+            writer.WriteObjectValue<global::Soenneker.Make.OpenApiClient.Models.GetScenariosByScenarioIdLogs200ResponseScenarioLogsItemHumanReview>("humanReview", HumanReview);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("imtId", ImtId);
             writer.WriteBoolValue("instant", Instant);
