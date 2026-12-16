@@ -28196,6 +28196,7 @@
                   "attached": false,
                   "learning": false,
                   "gone": false,
+                  "authenticated": false,
                   "dataStructure": null
                 }
               }
@@ -101781,6 +101782,10 @@
           },
           "gone": {
             "type": "boolean"
+          },
+          "authenticated": {
+            "type": "boolean",
+            "description": "True if the hook has at least one API key. Requests to the hook must then send one of its keys in the \u0060x-make-apikey\u0060 header."
           },
           "dataStructure": {
             "type": "array",

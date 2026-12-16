@@ -21,6 +21,8 @@ namespace Soenneker.Make.OpenApiClient.Models
             else if (parseNode.GetChildNode("address") is { } nullNodeAddress && nullNodeAddress.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Address = null;
             if (parseNode.GetChildNode("attached") is null) { _explicitNullValueAttached = default!; _explicitNullProperties?.Remove("attached"); }
             else if (parseNode.GetChildNode("attached") is { } nullNodeAttached && nullNodeAttached.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Attached = null;
+            if (parseNode.GetChildNode("authenticated") is null) { _explicitNullValueAuthenticated = default!; _explicitNullProperties?.Remove("authenticated"); }
+            else if (parseNode.GetChildNode("authenticated") is { } nullNodeAuthenticated && nullNodeAuthenticated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Authenticated = null;
             if (parseNode.GetChildNode("dataStructure") is null) { _explicitNullValueDataStructure = default!; _explicitNullProperties?.Remove("dataStructure"); }
             else if (parseNode.GetChildNode("dataStructure") is { } nullNodeDataStructure && nullNodeDataStructure.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DataStructure = null;
             if (parseNode.GetChildNode("gone") is null) { _explicitNullValueGone = default!; _explicitNullProperties?.Remove("gone"); }
@@ -46,6 +48,9 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <summary>The attached property</summary>
         public bool? Attached { get => _explicitNullValueAttached; set { _explicitNullValueAttached = value; AdditionalData?.Remove("attached"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attached"); else _explicitNullProperties?.Remove("attached"); } }
         private bool? _explicitNullValueAttached = default!;
+        /// <summary>True if the hook has at least one API key. Requests to the hook must then send one of its keys in the `x-make-apikey` header.</summary>
+        public bool? Authenticated { get => _explicitNullValueAuthenticated; set { _explicitNullValueAuthenticated = value; AdditionalData?.Remove("authenticated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authenticated"); else _explicitNullProperties?.Remove("authenticated"); } }
+        private bool? _explicitNullValueAuthenticated = default!;
         /// <summary>List of fields parsed from the last received sample. Null if the payload is not yet determined or if the hook is currently in learning mode.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,10 +93,11 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "address", n => { Address = n.GetStringValue(); } },
                 { "attached", n => { Attached = n.GetBoolValue(); } },
+                { "authenticated", n => { Authenticated = n.GetBoolValue(); } },
                 { "dataStructure", n => { DataStructure = n.GetCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookIdPing200ResponseDataStructureItem>(global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookIdPing200ResponseDataStructureItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "gone", n => { Gone = n.GetBoolValue(); } },
                 { "learning", n => { Learning = n.GetBoolValue(); } },
@@ -107,6 +113,7 @@ namespace Soenneker.Make.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("address", Address);
             writer.WriteBoolValue("attached", Attached);
+            writer.WriteBoolValue("authenticated", Authenticated);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookIdPing200ResponseDataStructureItem>("dataStructure", DataStructure);
             writer.WriteBoolValue("gone", Gone);
             writer.WriteBoolValue("learning", Learning);
