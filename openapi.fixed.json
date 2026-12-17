@@ -5649,7 +5649,7 @@
           "Admin / Users"
         ],
         "summary": "Get affiliate commissions for a user",
-        "description": "Retrieves detailed data about individual commisions of the specified user.",
+        "description": "Retrieves one page of the specified user\u0027s affiliate commissions created between \u0060dateFrom\u0060 and \u0060dateTo\u0060.\nWith \u0060pg[returnTotalCount]\u0060 set to \u0060true\u0060, \u0060pg.totalCount\u0060 is the number of commissions matching the filters over all\npages, so a paginator can show, for example, \u00221 - 10 of 71\u0022.\n",
         "operationId": "GetAdminUsersByUserIdAffiliateCommissions",
         "parameters": [
           {
@@ -5720,6 +5720,16 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "pg[returnTotalCount]",
+            "in": "query",
+            "description": "Set to \u0060true\u0060 to also get \u0060pg.totalCount\u0060, the number of commissions matching the filters over all pages. Only a\nsession may set it; with an API token, the request fails with \u0060IM005\u0060.\n",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
           }
         ],
         "responses": {
@@ -5738,6 +5748,7 @@
                       "created": "2021-10-01 12:19:49.227869",
                       "type": "Registration",
                       "status": "Registration",
+                      "status_id": 0,
                       "commission": null,
                       "source": "http://foo.bar",
                       "payout_requested": null,
@@ -5750,6 +5761,7 @@
                       "created": "2021-10-01 12:19:49.227869",
                       "type": "Payment",
                       "status": "Available",
+                      "status_id": 2,
                       "commission": 300,
                       "source": null,
                       "payout_requested": null,
@@ -5762,6 +5774,7 @@
                       "created": "2021-11-21 12:19:49.227869",
                       "type": "Payment",
                       "status": "Requested",
+                      "status_id": 3,
                       "commission": 500,
                       "source": null,
                       "payout_requested": "2021-12-21 12:19:49.227869",
@@ -5774,6 +5787,7 @@
                       "created": "2021-11-21 12:19:49.227869",
                       "type": "Payment",
                       "status": "Approved",
+                      "status_id": 4,
                       "commission": 658.5,
                       "source": null,
                       "payout_requested": "2021-12-01 12:19:49.227869",
@@ -5787,13 +5801,22 @@
                       "created": "2021-11-21 12:19:49.227869",
                       "type": "Payment",
                       "status": "Paid",
+                      "status_id": 5,
                       "commission": 300,
                       "source": null,
                       "payout_requested": "2021-02-01 12:19:49.227869",
                       "payout_approved": "2021-02-03 12:19:49.227869",
                       "payout_realized": "2021-02-04 12:19:49.227869"
                     }
-                  ]
+                  ],
+                  "pg": {
+                    "sortBy": "id",
+                    "sortDir": "asc",
+                    "offset": 0,
+                    "limit": 5,
+                    "returnTotalCount": true,
+                    "totalCount": 71
+                  }
                 }
               }
             }
@@ -5888,14 +5911,16 @@
           "Admin / System settings"
         ],
         "summary": "Edit one system setting",
+        "description": "Sets a single system setting of the zone or instance and reloads the configuration that depends on it.\n\nOnly the top-level fields offered by the system settings form in the current mode can be set, and the value is\nvalidated the same way as when the form is saved. These cannot be set through this endpoint and are saved\nthrough the form instead:\n\n- image settings (\u0060brand_logo\u0060, \u0060brand_logo_inverted\u0060, \u0060brand_favicon\u0060), which are uploaded as files;\n- settings the form shows only under another field, such as \u0060sso_config\u0060, \u0060sso_options\u0060, \u0060jwt_auth_secret\u0060,\n  \u0060jwt_auth_mapping\u0060 and \u0060purge_soft_deleted_days\u0060;\n- a value that requires those settings, such as an \u0060sso_type\u0060 other than \u0060none\u0060.\n\nThe caller needs the \u0060general system settings\u0060 admin permission.\n",
         "operationId": "PutAdminSystemSettingsByKey",
         "parameters": [
           {
             "name": "key",
             "in": "path",
-            "description": "The name of the system setting key.",
+            "description": "The key of a top-level system settings form field.",
             "required": true,
             "schema": {
+              "minLength": 1,
               "type": "string"
             },
             "example": "brand_title"
@@ -5906,19 +5931,64 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PutAdminSystemSettingsByKeyRequest"
+              },
+              "examples": {
+                "text": {
+                  "summary": "A text setting",
+                  "value": {
+                    "value": "Make"
+                  }
+                },
+                "toggle": {
+                  "summary": "An on/off setting",
+                  "value": {
+                    "value": true
+                  }
+                },
+                "multipleChoice": {
+                  "summary": "A multiple-choice setting",
+                  "value": {
+                    "value": [
+                      "en",
+                      "cs"
+                    ]
+                  }
+                }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Successful response"
+            "description": "The setting was stored."
+          },
+          "400": {
+            "description": "The \u0060value\u0060 is missing, the key is not a settable system settings form field, or the value is not valid\nfor that setting.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PutAdminSystemSettingsByKey400Response"
+                },
+                "example": {
+                  "code": "IM005",
+                  "message": "System setting \u0027install_guide_done\u0027 cannot be set through this endpoint."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token lacks the \u0060admin:write\u0060 or \u0060system:write\u0060 scope."
+          },
+          "403": {
+            "description": "The caller lacks the \u0060general system settings\u0060 admin permission."
           }
         },
         "security": [
           {
             "token": [
-              "admin:write"
+              "admin:write",
+              "system:write"
             ]
           }
         ],
@@ -7866,7 +7936,6 @@
                     "survey_reference": [
                       "social_media"
                     ],
-                    "applyPromoToLink": true,
                     "termsAndConditions": true
                   }
                 },
@@ -7885,7 +7954,6 @@
                     "survey_reference": [
                       "social_media"
                     ],
-                    "applyPromoToLink": true,
                     "termsAndConditions": true
                   }
                 }
@@ -8217,7 +8285,7 @@
           "Affiliate"
         ],
         "summary": "Get commissions",
-        "description": "Retrieves detailed data about individual commisions of the current user.",
+        "description": "Retrieves one page of the current user\u0027s affiliate commissions created between \u0060dateFrom\u0060 and \u0060dateTo\u0060.\nWith \u0060pg[returnTotalCount]\u0060 set to \u0060true\u0060, \u0060pg.totalCount\u0060 is the number of commissions matching the filters over all\npages, so a paginator can show, for example, \u00221 - 10 of 71\u0022.\n",
         "operationId": "GetAffiliateCommissions",
         "parameters": [
           {
@@ -8278,6 +8346,16 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "pg[returnTotalCount]",
+            "in": "query",
+            "description": "Set to \u0060true\u0060 to also get \u0060pg.totalCount\u0060, the number of commissions matching the filters over all pages. Only a\nsession may set it; with an API token, the request fails with \u0060IM005\u0060.\n",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
           }
         ],
         "responses": {
@@ -8296,6 +8374,7 @@
                       "created": "2021-10-01 12:19:49.227869",
                       "type": "Registration",
                       "status": "Registration",
+                      "status_id": 0,
                       "commission": null,
                       "source": "http://foo.bar",
                       "payout_requested": null,
@@ -8308,6 +8387,7 @@
                       "created": "2021-10-01 12:19:49.227869",
                       "type": "Payment",
                       "status": "Available",
+                      "status_id": 2,
                       "commission": 300,
                       "source": null,
                       "payout_requested": null,
@@ -8320,6 +8400,7 @@
                       "created": "2021-11-21 12:19:49.227869",
                       "type": "Payment",
                       "status": "Requested",
+                      "status_id": 3,
                       "commission": 500,
                       "source": null,
                       "payout_requested": "2021-12-21 12:19:49.227869",
@@ -8332,6 +8413,7 @@
                       "created": "2021-11-21 12:19:49.227869",
                       "type": "Payment",
                       "status": "Approved",
+                      "status_id": 4,
                       "commission": 658.5,
                       "source": null,
                       "payout_requested": "2021-12-01 12:19:49.227869",
@@ -8345,13 +8427,22 @@
                       "created": "2021-11-21 12:19:49.227869",
                       "type": "Payment",
                       "status": "Paid",
+                      "status_id": 5,
                       "commission": 300,
                       "source": null,
                       "payout_requested": "2021-02-01 12:19:49.227869",
                       "payout_approved": "2021-02-03 12:19:49.227869",
                       "payout_realized": "2021-02-04 12:19:49.227869"
                     }
-                  ]
+                  ],
+                  "pg": {
+                    "sortBy": "id",
+                    "sortDir": "asc",
+                    "offset": 0,
+                    "limit": 5,
+                    "returnTotalCount": true,
+                    "totalCount": 71
+                  }
                 }
               }
             }
@@ -61437,7 +61528,7 @@
             }
           },
           "403": {
-            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a single Page, whose Organization only Pages knows.",
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -61582,7 +61673,7 @@
             }
           },
           "403": {
-            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a single Page, whose Organization only Pages knows.",
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -61721,7 +61812,7 @@
             }
           },
           "403": {
-            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a single Page, whose Organization only Pages knows.",
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -61864,7 +61955,7 @@
             }
           },
           "403": {
-            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a single Page, whose Organization only Pages knows.",
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -61969,7 +62060,7 @@
             }
           },
           "403": {
-            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a single Page, whose Organization only Pages knows.",
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -62162,7 +62253,7 @@
             }
           },
           "403": {
-            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a single Page, whose Organization only Pages knows.",
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -62272,7 +62363,7 @@
             }
           },
           "403": {
-            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a single Page, whose Organization only Pages knows.",
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -62432,7 +62523,7 @@
             }
           },
           "403": {
-            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a single Page, whose Organization only Pages knows.",
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -62523,7 +62614,7 @@
             }
           },
           "403": {
-            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a single Page, whose Organization only Pages knows.",
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -62682,7 +62773,7 @@
             }
           },
           "403": {
-            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a single Page, whose Organization only Pages knows.",
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -67701,7 +67792,7 @@
           "Users / Me"
         ],
         "summary": "Current user authorization",
-        "description": "Returns current authorization information for the authenticated user including scope, authentication method used and the organization the authorization is bound to.",
+        "description": "Returns current authorization information for the authenticated user including scope, authentication method used, the organization the authorization is bound to and, for an API token, the token\u0027s tracking ID.",
         "operationId": "GetUsersMeCurrentAuthorization",
         "responses": {
           "200": {
@@ -67722,7 +67813,22 @@
                           "write:scenario"
                         ],
                         "authUsed": "token",
-                        "organizationId": 11
+                        "organizationId": 11,
+                        "trackingId": "apikey_7Dk9TRPieorLApR4nmiuTJ"
+                      }
+                    }
+                  },
+                  "oauth-token": {
+                    "summary": "Authorization by an OAuth token",
+                    "description": "A request authenticated by an OAuth token has no API token, so \u0060trackingId\u0060 is \u0060null\u0060.",
+                    "value": {
+                      "authorization": {
+                        "scope": [
+                          "user:read"
+                        ],
+                        "authUsed": "jwtOauthsider",
+                        "organizationId": null,
+                        "trackingId": null
                       }
                     }
                   }
@@ -94037,11 +94143,16 @@
       "GetAdminUsersByUserIdAffiliateCommissions200Response": {
         "type": "object",
         "properties": {
-          "commisions": {
+          "commissions": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/GetAdminUsersByUserIdAffiliateCommissions200ResponseCommisionsItem"
-            }
+              "$ref": "#/components/schemas/GetAdminUsersByUserIdAffiliateCommissions200ResponseCommissionsItem"
+            },
+            "description": "The commissions on the page; \u0060null\u0060 when none matches.\n",
+            "nullable": true
+          },
+          "pg": {
+            "$ref": "#/components/schemas/GetAdminUsersByUserIdAffiliateCommissions200ResponsePg"
           }
         }
       },
@@ -94074,7 +94185,23 @@
         ],
         "type": "object",
         "properties": {
-          "value": {}
+          "value": {
+            "$ref": "#/components/schemas/PutAdminSystemSettingsByKeyRequestValue"
+          }
+        }
+      },
+      "PutAdminSystemSettingsByKey400Response": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
         }
       },
       "GetAdminSystemSettingsDefaultLicense200Response": {
@@ -95315,11 +95442,16 @@
       "GetAffiliateCommissions200Response": {
         "type": "object",
         "properties": {
-          "commisions": {
+          "commissions": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/GetAffiliateCommissions200ResponseCommisionsItem"
-            }
+              "$ref": "#/components/schemas/GetAffiliateCommissions200ResponseCommissionsItem"
+            },
+            "description": "The commissions on the page; \u0060null\u0060 when none matches.\n",
+            "nullable": true
+          },
+          "pg": {
+            "$ref": "#/components/schemas/GetAffiliateCommissions200ResponsePg"
           }
         }
       },
@@ -119491,6 +119623,23 @@
         "additionalProperties": false,
         "description": "Snapshot of \u0060draftForm\u0060 taken at the last submit. Later draft edits do not change it."
       },
+      "PutAdminSystemSettingsByKeyRequestValue": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "The new value, in the JSON type of the setting: a boolean for on/off settings, an array of strings\nfor multiple-choice settings, and a string for everything else. A value containing \u0060unsafe-eval\u0060\nis rejected.\n"
+      },
       "PostAiAgentsV1AgentsRequestOutputParserFormat": {
         "discriminator": {
           "propertyName": "type",
@@ -119711,7 +119860,6 @@
           "survey_promotion_method",
           "survey_audience",
           "survey_reference",
-          "applyPromoToLink",
           "termsAndConditions"
         ],
         "type": "object",
@@ -119762,10 +119910,6 @@
               "type": "string"
             }
           },
-          "applyPromoToLink": {
-            "type": "boolean",
-            "description": "Whether to automatically apply the partner\u0027s promo code to their referral link. Required \u2014 the UI form pre-ticks this checkbox, but the server does not substitute a default when the field is omitted."
-          },
           "termsAndConditions": {
             "$ref": "#/components/schemas/PostAffiliatePartnerRegisterRequestWiseTermsAndConditions"
           }
@@ -119781,7 +119925,6 @@
           "survey_promotion_method",
           "survey_audience",
           "survey_reference",
-          "applyPromoToLink",
           "termsAndConditions"
         ],
         "type": "object",
@@ -119827,10 +119970,6 @@
               "minLength": 1,
               "type": "string"
             }
-          },
-          "applyPromoToLink": {
-            "type": "boolean",
-            "description": "Whether to automatically apply the partner\u0027s promo code to their referral link. Required \u2014 the UI form pre-ticks this checkbox, but the server does not substitute a default when the field is omitted."
           },
           "termsAndConditions": {
             "$ref": "#/components/schemas/PostAffiliatePartnerRegisterRequestStripeTermsAndConditions"
@@ -125647,7 +125786,7 @@
           }
         }
       },
-      "GetAdminUsersByUserIdAffiliateCommissions200ResponseCommisionsItem": {
+      "GetAdminUsersByUserIdAffiliateCommissions200ResponseCommissionsItem": {
         "type": "object",
         "properties": {
           "id": {
@@ -125666,6 +125805,10 @@
           "status": {
             "type": "string"
           },
+          "status_id": {
+            "type": "integer",
+            "description": "ID of the commission status (affiliate.commission_status)."
+          },
           "commission": {
             "type": "number"
           },
@@ -125683,6 +125826,37 @@
           "payout_realized": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "GetAdminUsersByUserIdAffiliateCommissions200ResponsePg": {
+        "type": "object",
+        "properties": {
+          "last": {
+            "type": "string"
+          },
+          "showLast": {
+            "type": "boolean"
+          },
+          "sortBy": {
+            "type": "string"
+          },
+          "sortDir": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "returnTotalCount": {
+            "type": "boolean"
+          },
+          "totalCount": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The number of commissions matching the filters over all pages. Only when \u0060pg[returnTotalCount]\u0060 is \u0060true\u0060."
           }
         }
       },
@@ -126644,7 +126818,7 @@
           }
         }
       },
-      "GetAffiliateCommissions200ResponseCommisionsItem": {
+      "GetAffiliateCommissions200ResponseCommissionsItem": {
         "type": "object",
         "properties": {
           "id": {
@@ -126663,6 +126837,10 @@
           "status": {
             "type": "string"
           },
+          "status_id": {
+            "type": "integer",
+            "description": "ID of the commission status (affiliate.commission_status)."
+          },
           "commission": {
             "type": "number"
           },
@@ -126680,6 +126858,37 @@
           "payout_realized": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "GetAffiliateCommissions200ResponsePg": {
+        "type": "object",
+        "properties": {
+          "last": {
+            "type": "string"
+          },
+          "showLast": {
+            "type": "boolean"
+          },
+          "sortBy": {
+            "type": "string"
+          },
+          "sortDir": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "returnTotalCount": {
+            "type": "boolean"
+          },
+          "totalCount": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The number of commissions matching the filters over all pages. Only when \u0060pg[returnTotalCount]\u0060 is \u0060true\u0060."
           }
         }
       },
@@ -146108,6 +146317,12 @@
           "organizationId": {
             "type": "integer",
             "description": "The ID of the organization the authorization is bound to (an organization-scoped API token or an organization-bound OAuth token). \u0060null\u0060 when the authorization can be used in every organization of the user.",
+            "nullable": true
+          },
+          "trackingId": {
+            "pattern": "^apikey_[1-9A-HJ-NP-Za-km-z]{22}$",
+            "type": "string",
+            "description": "Public identifier of the API token that authenticated the request, the same value as \u0060trackingId\u0060 in the API token list. It is not the token and cannot be used to authenticate. \u0060null\u0060 when the request was not authenticated by an API token (for example by an OAuth token) or when the API token has not received a tracking ID yet.",
             "nullable": true
           }
         }

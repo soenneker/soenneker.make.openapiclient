@@ -34,12 +34,13 @@ namespace Soenneker.Make.OpenApiClient.Admin.SystemSettings.Item
         {
         }
         /// <summary>
-        /// Edit one system setting
+        /// Sets a single system setting of the zone or instance and reloads the configuration that depends on it.Only the top-level fields offered by the system settings form in the current mode can be set, and the value isvalidated the same way as when the form is saved. These cannot be set through this endpoint and are savedthrough the form instead:- image settings (`brand_logo`, `brand_logo_inverted`, `brand_favicon`), which are uploaded as files;- settings the form shows only under another field, such as `sso_config`, `sso_options`, `jwt_auth_secret`,  `jwt_auth_mapping` and `purge_soft_deleted_days`;- a value that requires those settings, such as an `sso_type` other than `none`.The caller needs the `general system settings` admin permission.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PutAdminSystemSettingsByKey400Response">When receiving a 400 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<Stream?> PutAsync(global::Soenneker.Make.OpenApiClient.Models.PutAdminSystemSettingsByKeyRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -51,10 +52,16 @@ namespace Soenneker.Make.OpenApiClient.Admin.SystemSettings.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Soenneker.Make.OpenApiClient.Models.PutAdminSystemSettingsByKey400Response.CreateFromDiscriminatorValue },
+                { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+                { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Edit one system setting
+        /// Sets a single system setting of the zone or instance and reloads the configuration that depends on it.Only the top-level fields offered by the system settings form in the current mode can be set, and the value isvalidated the same way as when the form is saved. These cannot be set through this endpoint and are savedthrough the form instead:- image settings (`brand_logo`, `brand_logo_inverted`, `brand_favicon`), which are uploaded as files;- settings the form shows only under another field, such as `sso_config`, `sso_options`, `jwt_auth_secret`,  `jwt_auth_mapping` and `purge_soft_deleted_days`;- a value that requires those settings, such as an `sso_type` other than `none`.The caller needs the `general system settings` admin permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -71,6 +78,7 @@ namespace Soenneker.Make.OpenApiClient.Admin.SystemSettings.Item
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.PUT, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }

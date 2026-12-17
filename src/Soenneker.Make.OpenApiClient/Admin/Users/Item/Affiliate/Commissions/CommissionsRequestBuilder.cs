@@ -22,7 +22,7 @@ namespace Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Commissions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CommissionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/admin/users/{userId}/affiliate/commissions{?dateFrom*,dateTo*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,statusId*}", pathParameters)
+        public CommissionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/admin/users/{userId}/affiliate/commissions{?dateFrom*,dateTo*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BreturnTotalCount%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,statusId*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,11 @@ namespace Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Commissions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CommissionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/admin/users/{userId}/affiliate/commissions{?dateFrom*,dateTo*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,statusId*}", rawUrl)
+        public CommissionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/admin/users/{userId}/affiliate/commissions{?dateFrom*,dateTo*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BreturnTotalCount%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,statusId*}", rawUrl)
         {
         }
         /// <summary>
-        /// Retrieves detailed data about individual commisions of the specified user.
+        /// Retrieves one page of the specified user&apos;s affiliate commissions created between `dateFrom` and `dateTo`.With `pg[returnTotalCount]` set to `true`, `pg.totalCount` is the number of commissions matching the filters over allpages, so a paginator can show, for example, &quot;1 - 10 of 71&quot;.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.GetAdminUsersByUserIdAffiliateCommissions200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Commissions
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.GetAdminUsersByUserIdAffiliateCommissions200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.GetAdminUsersByUserIdAffiliateCommissions200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves detailed data about individual commisions of the specified user.
+        /// Retrieves one page of the specified user&apos;s affiliate commissions created between `dateFrom` and `dateTo`.With `pg[returnTotalCount]` set to `true`, `pg.totalCount` is the number of commissions matching the filters over allpages, so a paginator can show, for example, &quot;1 - 10 of 71&quot;.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -80,7 +80,7 @@ namespace Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Commissions
             return new global::Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Commissions.CommissionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieves detailed data about individual commisions of the specified user.
+        /// Retrieves one page of the specified user&apos;s affiliate commissions created between `dateFrom` and `dateTo`.With `pg[returnTotalCount]` set to `true`, `pg.totalCount` is the number of commissions matching the filters over allpages, so a paginator can show, for example, &quot;1 - 10 of 71&quot;.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CommissionsRequestBuilderGetQueryParameters 
@@ -99,6 +99,9 @@ namespace Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Commissions
             /// <summary>The value of entities you want to skip before getting entities you need.</summary>
             [QueryParameter("pg%5Boffset%5D")]
             public int? Pgoffset { get; set; }
+            /// <summary>Set to `true` to also get `pg.totalCount`, the number of commissions matching the filters over all pages. Only asession may set it; with an API token, the request fails with `IM005`.</summary>
+            [QueryParameter("pg%5BreturnTotalCount%5D")]
+            public bool? PgreturnTotalCount { get; set; }
             /// <summary>The value that will be used to sort returned entities by.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

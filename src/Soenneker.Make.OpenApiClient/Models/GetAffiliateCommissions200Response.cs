@@ -17,21 +17,33 @@ namespace Soenneker.Make.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("commisions") is null) { _explicitNullValueCommisions = default!; _explicitNullProperties?.Remove("commisions"); }
-            else if (parseNode.GetChildNode("commisions") is { } nullNodeCommisions && nullNodeCommisions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Commisions = null;
+            if (parseNode.GetChildNode("commissions") is null) { _explicitNullValueCommissions = default!; _explicitNullProperties?.Remove("commissions"); }
+            else if (parseNode.GetChildNode("commissions") is { } nullNodeCommissions && nullNodeCommissions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Commissions = null;
+            if (parseNode.GetChildNode("pg") is null) { _explicitNullValuePg = default!; _explicitNullProperties?.Remove("pg"); }
+            else if (parseNode.GetChildNode("pg") is { } nullNodePg && nullNodePg.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Pg = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The commisions property</summary>
+        /// <summary>The commissions on the page; `null` when none matches.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommisionsItem>? Commisions { get => _explicitNullValueCommisions; set { _explicitNullValueCommisions = value; AdditionalData?.Remove("commisions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commisions"); else _explicitNullProperties?.Remove("commisions"); } }
-        private List<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommisionsItem>? _explicitNullValueCommisions = default!;
+        public List<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommissionsItem>? Commissions { get => _explicitNullValueCommissions; set { _explicitNullValueCommissions = value; AdditionalData?.Remove("commissions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commissions"); else _explicitNullProperties?.Remove("commissions"); } }
+        private List<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommissionsItem>? _explicitNullValueCommissions = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommisionsItem> Commisions { get => _explicitNullValueCommisions; set { _explicitNullValueCommisions = value; AdditionalData?.Remove("commisions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commisions"); else _explicitNullProperties?.Remove("commisions"); } }
-        private List<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommisionsItem> _explicitNullValueCommisions = default!;
+        public List<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommissionsItem> Commissions { get => _explicitNullValueCommissions; set { _explicitNullValueCommissions = value; AdditionalData?.Remove("commissions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commissions"); else _explicitNullProperties?.Remove("commissions"); } }
+        private List<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommissionsItem> _explicitNullValueCommissions = default!;
+#endif
+        /// <summary>The pg property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponsePg? Pg { get => _explicitNullValuePg; set { _explicitNullValuePg = value; AdditionalData?.Remove("pg"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pg"); else _explicitNullProperties?.Remove("pg"); } }
+        private global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponsePg? _explicitNullValuePg = default!;
+#nullable restore
+#else
+        public global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponsePg Pg { get => _explicitNullValuePg; set { _explicitNullValuePg = value; AdditionalData?.Remove("pg"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pg"); else _explicitNullProperties?.Remove("pg"); } }
+        private global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponsePg _explicitNullValuePg = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200Response"/> and sets the default values.
@@ -58,7 +70,8 @@ namespace Soenneker.Make.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "commisions", n => { Commisions = n.GetCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommisionsItem>(global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommisionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "commissions", n => { Commissions = n.GetCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommissionsItem>(global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommissionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "pg", n => { Pg = n.GetObjectValue<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponsePg>(global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponsePg.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -68,7 +81,8 @@ namespace Soenneker.Make.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommisionsItem>("commisions", Commisions);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponseCommissionsItem>("commissions", Commissions);
+            writer.WriteObjectValue<global::Soenneker.Make.OpenApiClient.Models.GetAffiliateCommissions200ResponsePg>("pg", Pg);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -23,6 +23,8 @@ namespace Soenneker.Make.OpenApiClient.Models
             else if (parseNode.GetChildNode("organizationId") is { } nullNodeOrganizationId && nullNodeOrganizationId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrganizationId = null;
             if (parseNode.GetChildNode("scope") is null) { _explicitNullValueScope = default!; _explicitNullProperties?.Remove("scope"); }
             else if (parseNode.GetChildNode("scope") is { } nullNodeScope && nullNodeScope.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Scope = null;
+            if (parseNode.GetChildNode("trackingId") is null) { _explicitNullValueTrackingId = default!; _explicitNullProperties?.Remove("trackingId"); }
+            else if (parseNode.GetChildNode("trackingId") is { } nullNodeTrackingId && nullNodeTrackingId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TrackingId = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -50,6 +52,16 @@ namespace Soenneker.Make.OpenApiClient.Models
         public List<string> Scope { get => _explicitNullValueScope; set { _explicitNullValueScope = value; AdditionalData?.Remove("scope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scope"); else _explicitNullProperties?.Remove("scope"); } }
         private List<string> _explicitNullValueScope = default!;
 #endif
+        /// <summary>Public identifier of the API token that authenticated the request, the same value as `trackingId` in the API token list. It is not the token and cannot be used to authenticate. `null` when the request was not authenticated by an API token (for example by an OAuth token) or when the API token has not received a tracking ID yet.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TrackingId { get => _explicitNullValueTrackingId; set { _explicitNullValueTrackingId = value; AdditionalData?.Remove("trackingId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trackingId"); else _explicitNullProperties?.Remove("trackingId"); } }
+        private string? _explicitNullValueTrackingId = default!;
+#nullable restore
+#else
+        public string TrackingId { get => _explicitNullValueTrackingId; set { _explicitNullValueTrackingId = value; AdditionalData?.Remove("trackingId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trackingId"); else _explicitNullProperties?.Remove("trackingId"); } }
+        private string _explicitNullValueTrackingId = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Make.OpenApiClient.Models.GetUsersMeCurrentAuthorization200ResponseAuthorization"/> and sets the default values.
         /// </summary>
@@ -73,11 +85,12 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "authUsed", n => { AuthUsed = n.GetStringValue(); } },
                 { "organizationId", n => { OrganizationId = n.GetIntValue(); } },
                 { "scope", n => { Scope = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "trackingId", n => { TrackingId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -90,6 +103,7 @@ namespace Soenneker.Make.OpenApiClient.Models
             writer.WriteStringValue("authUsed", AuthUsed);
             writer.WriteIntValue("organizationId", OrganizationId);
             writer.WriteCollectionOfPrimitiveValues<string>("scope", Scope);
+            writer.WriteStringValue("trackingId", TrackingId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

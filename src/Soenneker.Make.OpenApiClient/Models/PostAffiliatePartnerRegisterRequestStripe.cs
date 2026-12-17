@@ -17,8 +17,6 @@ namespace Soenneker.Make.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("applyPromoToLink") is null) { _explicitNullValueApplyPromoToLink = default!; _explicitNullProperties?.Remove("applyPromoToLink"); }
-            else if (parseNode.GetChildNode("applyPromoToLink") is { } nullNodeApplyPromoToLink && nullNodeApplyPromoToLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApplyPromoToLink = null;
             if (parseNode.GetChildNode("countryId") is null) { _explicitNullValueCountryId = default!; _explicitNullProperties?.Remove("countryId"); }
             else if (parseNode.GetChildNode("countryId") is { } nullNodeCountryId && nullNodeCountryId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CountryId = null;
             if (parseNode.GetChildNode("partnerCode") is null) { _explicitNullValuePartnerCode = default!; _explicitNullProperties?.Remove("partnerCode"); }
@@ -39,9 +37,6 @@ namespace Soenneker.Make.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Whether to automatically apply the partner&apos;s promo code to their referral link. Required — the UI form pre-ticks this checkbox, but the server does not substitute a default when the field is omitted.</summary>
-        public bool? ApplyPromoToLink { get => _explicitNullValueApplyPromoToLink; set { _explicitNullValueApplyPromoToLink = value; AdditionalData?.Remove("applyPromoToLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("applyPromoToLink"); else _explicitNullProperties?.Remove("applyPromoToLink"); } }
-        private bool? _explicitNullValueApplyPromoToLink = default!;
         /// <summary>Country of the Stripe recipient account.</summary>
         public int? CountryId { get => _explicitNullValueCountryId; set { _explicitNullValueCountryId = value; AdditionalData?.Remove("countryId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("countryId"); else _explicitNullProperties?.Remove("countryId"); } }
         private int? _explicitNullValueCountryId = default!;
@@ -117,9 +112,8 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
-                { "applyPromoToLink", n => { ApplyPromoToLink = n.GetBoolValue(); } },
                 { "countryId", n => { CountryId = n.GetIntValue(); } },
                 { "partnerCode", n => { PartnerCode = n.GetStringValue(); } },
                 { "partnerType", n => { var parsed = n.GetEnumValue<global::Soenneker.Make.OpenApiClient.Models.PostAffiliatePartnerRegisterRequestStripePartnerType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePartnerType = default; _explicitNullProperties?.Remove("partnerType"); AdditionalData["partnerType"] = unknown; } else { PartnerType = parsed; AdditionalData.Remove("partnerType"); } } },
@@ -137,7 +131,6 @@ namespace Soenneker.Make.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteBoolValue("applyPromoToLink", ApplyPromoToLink);
             writer.WriteIntValue("countryId", CountryId);
             writer.WriteStringValue("partnerCode", PartnerCode);
             writer.WriteEnumValue<global::Soenneker.Make.OpenApiClient.Models.PostAffiliatePartnerRegisterRequestStripePartnerType>("partnerType", PartnerType);

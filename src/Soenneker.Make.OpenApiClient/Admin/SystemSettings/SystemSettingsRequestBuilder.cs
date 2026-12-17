@@ -22,7 +22,7 @@ namespace Soenneker.Make.OpenApiClient.Admin.SystemSettings
             get => new global::Soenneker.Make.OpenApiClient.Admin.SystemSettings.DefaultLicense.DefaultLicenseRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Soenneker.Make.OpenApiClient.admin.systemSettings.item collection</summary>
-        /// <param name="position">The name of the system setting key.</param>
+        /// <param name="position">The key of a top-level system settings form field.</param>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Admin.SystemSettings.Item.WithKeyItemRequestBuilder"/></returns>
         public global::Soenneker.Make.OpenApiClient.Admin.SystemSettings.Item.WithKeyItemRequestBuilder this[string position]
         {
