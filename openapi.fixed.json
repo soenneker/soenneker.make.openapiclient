@@ -28066,7 +28066,7 @@
           "Hooks"
         ],
         "summary": "Get hook details",
-        "description": "Retrieves details of a hook with a given ID including hooks data.",
+        "description": "Retrieves details of a hook with a given ID including hooks data and the API keys it authenticates with.",
         "operationId": "GetHooksByHookId",
         "parameters": [
           {
@@ -28112,7 +28112,10 @@
                       "teamId": 4
                     },
                     "scenarioId": 112,
-                    "url": "https://local.make.cloud/wh/d4ezzfwgyav7qaukv8dbh3l21eru0fld"
+                    "url": "https://local.make.cloud/wh/d4ezzfwgyav7qaukv8dbh3l21eru0fld",
+                    "keys": [],
+                    "authenticated": false,
+                    "blockedByPolicy": true
                   }
                 }
               }
@@ -28301,6 +28304,154 @@
             ]
           }
         ]
+      }
+    },
+    "/hooks/{hookId}/activity": {
+      "get": {
+        "tags": [
+          "Hooks"
+        ],
+        "summary": "Get webhook activity",
+        "description": "Returns how many requests a custom webhook (\u0060gateway-webhook\u0060) received by the result of their authentication, in total and per day, over the last 7 days, or over the organization\u0027s webhook log retention when it is shorter. \u0060range.retentionDays\u0060 is the number of days covered, today included: the range starts at midnight of the first day. Days follow the organization\u0027s timezone and every day of the range is listed, days without requests included. The counts include the requests the webhook received while it was in another team. Anyone with the \u0060hooks get\u0060 permission in the webhook\u0027s team may read it, on every plan. Requires the \u0060webhook-report-be\u0060 feature flag for the organization.",
+        "operationId": "GetHooksByHookIdActivity",
+        "parameters": [
+          {
+            "name": "hookId",
+            "in": "path",
+            "description": "The ID of the webhook. Use the \u0060GET /hooks\u0060 API call to get the ID values of your webhooks.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 654
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The webhook\u0027s requests in total and per day.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetHooksByHookIdActivity200Response"
+                },
+                "example": {
+                  "summary": {
+                    "requests": 12,
+                    "passed": 10,
+                    "missing": 1,
+                    "invalid": 1,
+                    "policy": 0,
+                    "none": 0,
+                    "unknown": 0
+                  },
+                  "daily": [
+                    {
+                      "date": "2026-11-29",
+                      "passed": 4,
+                      "missing": 1,
+                      "invalid": 0,
+                      "policy": 0,
+                      "none": 0
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "passed": 6,
+                      "missing": 0,
+                      "invalid": 1,
+                      "policy": 0,
+                      "none": 0
+                    },
+                    {
+                      "date": "2026-12-01",
+                      "passed": 0,
+                      "missing": 0,
+                      "invalid": 0,
+                      "policy": 0,
+                      "none": 0
+                    }
+                  ],
+                  "range": {
+                    "from": "2026-11-29T00:00:00.000Z",
+                    "to": "2026-12-01T09:00:00.000Z",
+                    "retentionDays": 3,
+                    "dataFrom": "2026-11-29T08:14:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The \u0060webhook-report-be\u0060 feature flag is off for the organization (\u0060IM903\u0060).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetHooksByHookIdActivity400Response"
+                },
+                "example": {
+                  "code": "IM903",
+                  "message": "Feature flag is disabled",
+                  "detail": "Webhook activity is not enabled for this organization."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller lacks the \u0060hooks get\u0060 permission in the hook\u0027s team (\u0060IM002\u0060), whatever the type of the hook.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetHooksByHookIdActivity403Response"
+                },
+                "example": {
+                  "code": "IM002",
+                  "message": "Insufficient rights"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The hook does not exist, or the caller may get it but it is not a custom webhook (\u0060IM450\u0060).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetHooksByHookIdActivity404Response"
+                },
+                "example": {
+                  "code": "IM450",
+                  "message": "Hook not found",
+                  "detail": "Hook not found."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Elasticsearch, which holds the webhook logs, cannot be reached, timed out or returned partial results.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetHooksByHookIdActivity503Response"
+                },
+                "examples": {
+                  "all-teams": {
+                    "value": {
+                      "code": "SC503",
+                      "message": "Service Unavailable",
+                      "detail": "Dependency is currently unavailable."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": [
+              "hooks:read"
+            ]
+          }
+        ],
+        "x-internal": true
       }
     },
     "/hooks/{hookId}/learn-start": {
@@ -36391,6 +36542,21 @@
             "example": "orders"
           },
           {
+            "name": "hookId",
+            "in": "query",
+            "description": "Restrict the report to one custom webhook of the organization, which counts only when it also matches the other filters. If it is not one of the custom webhooks of the selected teams, the list is empty and the summary counts zero.",
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "examples": {
+              "one-team": {
+                "value": 123
+              }
+            }
+          },
+          {
             "name": "from",
             "in": "query",
             "description": "Start of the time range (inclusive), as an ISO 8601 date-time. Defaults to the start of the organization\u0027s webhook log retention (\u0060webhookLogRetentionDays\u0060 of the license, 3 days when not set). An earlier value is moved up to the start of the retention, which \u0060range.from\u0060 of the response reflects.",
@@ -36711,7 +36877,7 @@
           "Hooks"
         ],
         "summary": "Get organization webhook report summary",
-        "description": "Returns how many custom webhooks (\u0060gateway-webhook\u0060) the organization has and how many of them require a key, and how many requests they received in the time range by the result of their authentication, in total and per day. Only teams where the user has the \u0060hooks get\u0060 permission count, private spaces included. Days follow the organization\u0027s timezone and every day of the range is listed, days without requests included. The filters (\u0060teamIds\u0060, \u0060authenticated\u0060, \u0060status\u0060, \u0060search\u0060) restrict the request counts to the requests of the matching webhooks. They restrict the webhook counts too, except \u0060authenticated\u0060: filtered by it, the counts would be all webhooks or none. Request counts include webhooks deleted since and follow the team a webhook belonged to when the request came in. They only cover requests logged since the gateway records the organization of a request; \u0060range.dataFrom\u0060 is the earliest such request in the range, \u0060null\u0060 when there is none. Requires the \u0060organization edit\u0060 permission, the \u0060webhook-report-be\u0060 feature flag for the organization and the \u0060hasWebhookReport\u0060 license parameter.",
+        "description": "Returns how many custom webhooks (\u0060gateway-webhook\u0060) the organization has and how many of them require a key, and how many requests they received in the time range by the result of their authentication, in total and per day. Only teams where the user has the \u0060hooks get\u0060 permission count, private spaces included. Days follow the organization\u0027s timezone and every day of the range is listed, days without requests included. The filters (\u0060teamIds\u0060, \u0060authenticated\u0060, \u0060status\u0060, \u0060search\u0060, \u0060hookId\u0060) restrict the request counts to the requests of the matching webhooks. They restrict the webhook counts too, except \u0060authenticated\u0060: filtered by it, the counts would be all webhooks or none. Request counts include webhooks deleted since and follow the team a webhook belonged to when the request came in. They only cover requests logged since the gateway records the organization of a request; \u0060range.dataFrom\u0060 is the earliest such request in the range, \u0060null\u0060 when there is none. Requires the \u0060organization edit\u0060 permission, the \u0060webhook-report-be\u0060 feature flag for the organization and the \u0060hasWebhookReport\u0060 license parameter.",
         "operationId": "GetOrganizationsByOrganizationIdHooksReportSummary",
         "parameters": [
           {
@@ -36795,7 +36961,7 @@
           {
             "name": "hookId",
             "in": "query",
-            "description": "Restrict the request counts to one custom webhook of the organization, counted only if it matches the filters. The request fails with \u0060404\u0060 if it is not one.",
+            "description": "Restrict the report to one custom webhook of the organization, which counts only when it also matches the other filters. If it is not one of the custom webhooks of the selected teams, the list is empty and the summary counts zero.",
             "schema": {
               "maximum": 2147483647,
               "minimum": 1,
@@ -36994,7 +37160,7 @@
             }
           },
           "404": {
-            "description": "A team of \u0060teamIds\u0060 does not belong to the organization (\u0060SC404\u0060), or \u0060hookId\u0060 is not one of its custom webhooks (\u0060IM450\u0060).",
+            "description": "A team of \u0060teamIds\u0060 does not belong to the organization.",
             "content": {
               "application/json": {
                 "schema": {
@@ -37003,9 +37169,9 @@
                 "examples": {
                   "one-team": {
                     "value": {
-                      "code": "IM450",
-                      "message": "Hook not found",
-                      "detail": "Hook not found."
+                      "code": "SC404",
+                      "message": "Not Found",
+                      "detail": "Team not found in organization."
                     }
                   }
                 }
@@ -61570,7 +61736,7 @@
           "Pages"
         ],
         "summary": "Create a Page",
-        "description": "Creates a draft Page in a Team. It has no version and no hostname: request an upload to give it its first version. The Organization of the Page is the Team\u0027s. Answers with the Page and its ETag.",
+        "description": "Creates a draft Page in a Team. It has no version: request an upload to give it its first one. A \u0060slug\u0060 reserves the label the Page is served at once published. The Organization of the Page is the Team\u0027s. Answers with the Page and its ETag.",
         "operationId": "CreatePage",
         "parameters": [
           {
@@ -61630,6 +61796,7 @@
                         "organizationId": 7,
                         "name": "Order status",
                         "description": "Lets customers check the status of an order.",
+                        "slug": "order-status",
                         "status": "draft",
                         "visibility": "organization",
                         "latestVersion": 2,
@@ -61686,6 +61853,36 @@
               }
             }
           },
+          "409": {
+            "description": "The slug is owned by another Page or still quarantined after one released it; or the Page is live or being deployed and keeps its slug.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatePage409Response"
+                },
+                "example": {
+                  "code": "SC409",
+                  "message": "Conflict",
+                  "detail": "This slug is not available."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The slug cannot be chosen: it is reserved, has the form of a generated name (\u0060page-{id}\u0060, \u0060page-{id}-v{n}\u0060) or starts with \u0060xn--\u0060.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatePage422Response"
+                },
+                "example": {
+                  "code": "SC422",
+                  "message": "Unprocessable Entity",
+                  "detail": "This slug is reserved."
+                }
+              }
+            }
+          },
           "503": {
             "description": "Pages could not reach Roleman or Web API to authorize the operation; it fails closed.",
             "content": {
@@ -61725,6 +61922,7 @@
                         "organizationId": 7,
                         "name": "Order status",
                         "description": "Lets customers check the status of an order.",
+                        "slug": "order-status",
                         "status": "draft",
                         "visibility": "organization",
                         "latestVersion": 2,
@@ -61758,6 +61956,20 @@
         "summary": "Get a Page",
         "description": "Returns a Page and its ETag. Needs the permission to read Pages in the Team that owns it.",
         "operationId": "GetPage",
+        "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "description": "ID of the Page.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 1201
+          }
+        ],
         "responses": {
           "200": {
             "description": "The Page.",
@@ -61784,6 +61996,7 @@
                         "organizationId": 7,
                         "name": "Order status",
                         "description": "Lets customers check the status of an order.",
+                        "slug": "order-status",
                         "status": "draft",
                         "visibility": "organization",
                         "latestVersion": 2,
@@ -61855,9 +62068,21 @@
           "Pages"
         ],
         "summary": "Update Page metadata",
-        "description": "Changes the name or description of a Page. Send the ETag of the Page in \u0060If-Match\u0060: a missing header answers 428 and a stale one 412. Answers with the Page and its new ETag.",
+        "description": "Changes the name, the description or the slug of a Page. A new slug releases the old one into a 30-day quarantine, and is refused with 409 while the Page is live: unpublish it first. Send the ETag of the Page in \u0060If-Match\u0060: a missing header answers 428 and a stale one 412. Answers with the Page and its new ETag.",
         "operationId": "UpdatePage",
         "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "description": "ID of the Page.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 1201
+          },
           {
             "name": "If-Match",
             "in": "header",
@@ -61912,6 +62137,7 @@
                         "organizationId": 7,
                         "name": "Order status",
                         "description": "Lets customers check the status of an order.",
+                        "slug": "order-status",
                         "status": "draft",
                         "visibility": "organization",
                         "latestVersion": 2,
@@ -61983,6 +62209,21 @@
               }
             }
           },
+          "409": {
+            "description": "The slug is owned by another Page or still quarantined after one released it; or the Page is live or being deployed and keeps its slug.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdatePage409Response"
+                },
+                "example": {
+                  "code": "SC409",
+                  "message": "Conflict",
+                  "detail": "This slug is not available."
+                }
+              }
+            }
+          },
           "412": {
             "description": "The \u0060If-Match\u0060 ETag is stale; read the Page again.",
             "content": {
@@ -61994,6 +62235,21 @@
                   "code": "SC412",
                   "message": "Precondition Failed",
                   "detail": "The supplied representation is stale."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The slug cannot be chosen: it is reserved, has the form of a generated name (\u0060page-{id}\u0060, \u0060page-{id}-v{n}\u0060) or starts with \u0060xn--\u0060.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdatePage422Response"
+                },
+                "example": {
+                  "code": "SC422",
+                  "message": "Unprocessable Entity",
+                  "detail": "This slug is reserved."
                 }
               }
             }
@@ -62030,6 +62286,18 @@
         "description": "Moves a Page to trash. A live Page answers 409: unpublish it first. Send the ETag of the Page in \u0060If-Match\u0060.",
         "operationId": "DeletePage",
         "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "description": "ID of the Page.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 1201
+          },
           {
             "name": "If-Match",
             "in": "header",
@@ -62141,21 +62409,7 @@
           }
         ],
         "x-internal": true
-      },
-      "parameters": [
-        {
-          "name": "pageId",
-          "in": "path",
-          "description": "ID of the Page.",
-          "required": true,
-          "schema": {
-            "maximum": 999999999,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "example": 1201
-        }
-      ]
+      }
     },
     "/pages/{pageId}/versions": {
       "get": {
@@ -62166,6 +62420,18 @@
         "description": "Lists the immutable versions of a Page, oldest first by default. Each accepted upload adds the next version.",
         "operationId": "ListPageVersions",
         "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "description": "ID of the Page.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 1201
+          },
           {
             "name": "pg[limit]",
             "in": "query",
@@ -62290,21 +62556,7 @@
           }
         ],
         "x-internal": true
-      },
-      "parameters": [
-        {
-          "name": "pageId",
-          "in": "path",
-          "description": "ID of the Page.",
-          "required": true,
-          "schema": {
-            "maximum": 999999999,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "example": 1201
-        }
-      ]
+      }
     },
     "/pages/{pageId}/versions/{version}": {
       "get": {
@@ -62314,6 +62566,32 @@
         "summary": "Get a Page version",
         "description": "Returns one version of a Page with its manifest and its list of built files.",
         "operationId": "GetPageVersion",
+        "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "description": "ID of the Page.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 1201
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Number of the Page version.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 2
+          }
+        ],
         "responses": {
           "200": {
             "description": "The version.",
@@ -62400,33 +62678,7 @@
           }
         ],
         "x-internal": true
-      },
-      "parameters": [
-        {
-          "name": "pageId",
-          "in": "path",
-          "description": "ID of the Page.",
-          "required": true,
-          "schema": {
-            "maximum": 999999999,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "example": 1201
-        },
-        {
-          "name": "version",
-          "in": "path",
-          "description": "Number of the Page version.",
-          "required": true,
-          "schema": {
-            "maximum": 999999999,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "example": 2
-        }
-      ]
+      }
     },
     "/pages/{pageId}/uploads": {
       "get": {
@@ -62437,6 +62689,18 @@
         "description": "Lists the uploads of a Page, with the failed checks of rejected ones.",
         "operationId": "ListPageUploads",
         "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "description": "ID of the Page.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 1201
+          },
           {
             "name": "pg[limit]",
             "in": "query",
@@ -62568,6 +62832,20 @@
         "summary": "Request an upload",
         "description": "Returns a pending upload and its one-time token. Send the archive with the token to \u0060PUT /pages/uploads/{uploadId}\u0060 within 15 minutes. The token is returned only here.",
         "operationId": "CreatePageUpload",
+        "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "description": "ID of the Page.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 1201
+          }
+        ],
         "responses": {
           "201": {
             "description": "The pending upload and its token.",
@@ -62682,21 +62960,7 @@
           }
         ],
         "x-internal": true
-      },
-      "parameters": [
-        {
-          "name": "pageId",
-          "in": "path",
-          "description": "ID of the Page.",
-          "required": true,
-          "schema": {
-            "maximum": 999999999,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "example": 1201
-        }
-      ]
+      }
     },
     "/pages/{pageId}/uploads/{uploadId}": {
       "get": {
@@ -62706,6 +62970,31 @@
         "summary": "Get an upload",
         "description": "Returns one upload of a Page. A rejected upload lists its failed checks.",
         "operationId": "GetPageUpload",
+        "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "description": "ID of the Page.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 1201
+          },
+          {
+            "name": "uploadId",
+            "in": "path",
+            "description": "ID of the upload.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "8b0f8c63-4f5e-4d0b-9a49-0f8a2c0e6f11"
+          }
+        ],
         "responses": {
           "200": {
             "description": "The upload.",
@@ -62810,32 +63099,708 @@
           }
         ],
         "x-internal": true
-      },
-      "parameters": [
-        {
-          "name": "pageId",
-          "in": "path",
-          "description": "ID of the Page.",
-          "required": true,
-          "schema": {
-            "maximum": 999999999,
-            "minimum": 1,
-            "type": "integer"
+      }
+    },
+    "/pages/{pageId}/publish": {
+      "post": {
+        "tags": [
+          "Pages"
+        ],
+        "summary": "Publish a Page version",
+        "description": "Makes a version of the Page live at the hostname of the Page: its slug under the pages domain, or the generated \u0060page-{id}\u0060 for a Page without a slug. An older version than the live one is a rollback; the same call. Send the ETag of the Page in \u0060If-Match\u0060. Answers once the deployment has ended, with the deployment and the new ETag of the Page. A change can take about a minute to show everywhere.",
+        "operationId": "PublishPage",
+        "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "description": "ID of the Page.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 1201
           },
-          "example": 1201
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "ETag of the Page as last read. A missing header answers 428 and a stale one 412, so concurrent changes are never overwritten.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "\u00223\u0022"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishPageRequest"
+              },
+              "examples": {
+                "publish": {
+                  "value": {
+                    "version": 2
+                  }
+                }
+              }
+            }
+          },
+          "required": true
         },
-        {
-          "name": "uploadId",
-          "in": "path",
-          "description": "ID of the upload.",
-          "required": true,
-          "schema": {
-            "type": "string",
-            "format": "uuid"
+        "responses": {
+          "201": {
+            "description": "The deployment that made the version live.",
+            "headers": {
+              "ETag": {
+                "description": "Strong ETag of the Page. Send it back in \u0060If-Match\u0060 to change or delete the Page.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\u00223\u0022"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishPage201Response"
+                },
+                "examples": {
+                  "published": {
+                    "value": {
+                      "deployment": {
+                        "id": 31,
+                        "pageId": 1201,
+                        "action": "publish",
+                        "version": 2,
+                        "previousVersion": null,
+                        "status": "succeeded",
+                        "hostname": "order-status.pages.eu1.make.com",
+                        "requestedByUserId": 1001,
+                        "error": null,
+                        "createdAt": "2026-12-02T10:31:00.000Z",
+                        "completedAt": "2026-12-02T10:31:01.000Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
-          "example": "8b0f8c63-4f5e-4d0b-9a49-0f8a2c0e6f11"
-        }
-      ]
+          "400": {
+            "description": "Request validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishPage400Response"
+                },
+                "example": {
+                  "code": "SC400",
+                  "message": "Bad Request",
+                  "detail": "querystring/teamId must match pattern \u0022^[1-9][0-9]{0,8}$\u0022"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication is missing or invalid, or the API token lacks the required scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishPage401Response"
+                },
+                "example": {
+                  "code": "IM001",
+                  "message": "Access denied."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishPage403Response"
+                },
+                "example": {
+                  "code": "SC403",
+                  "message": "Forbidden"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The Page, version or upload does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishPage404Response"
+                },
+                "example": {
+                  "code": "SC404",
+                  "message": "Not Found",
+                  "detail": "Page not found."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another deployment of the Page is running, the Page is suspended, or the Page to unpublish is not live.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishPage409Response"
+                },
+                "example": {
+                  "code": "SC409",
+                  "message": "Conflict",
+                  "detail": "Another deployment of this Page is running."
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "The \u0060If-Match\u0060 ETag is stale; read the Page again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishPage412Response"
+                },
+                "example": {
+                  "code": "SC412",
+                  "message": "Precondition Failed",
+                  "detail": "The supplied representation is stale."
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "The \u0060If-Match\u0060 header is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishPage428Response"
+                },
+                "example": {
+                  "code": "SC428",
+                  "message": "Precondition Required"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The route could not be changed at the edge, publishing is not configured in this zone, or Pages could not authorize the operation. The Page is unchanged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishPage503Response"
+                },
+                "example": {
+                  "code": "SC503",
+                  "message": "Service Unavailable"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The deployment that made the version live.",
+            "headers": {
+              "ETag": {
+                "description": "Strong ETag of the Page. Send it back in \u0060If-Match\u0060 to change or delete the Page.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\u00223\u0022"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishPage201Response"
+                },
+                "examples": {
+                  "published": {
+                    "value": {
+                      "deployment": {
+                        "id": 31,
+                        "pageId": 1201,
+                        "action": "publish",
+                        "version": 2,
+                        "previousVersion": null,
+                        "status": "succeeded",
+                        "hostname": "order-status.pages.eu1.make.com",
+                        "requestedByUserId": 1001,
+                        "error": null,
+                        "createdAt": "2026-12-02T10:31:00.000Z",
+                        "completedAt": "2026-12-02T10:31:01.000Z"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": [
+          {
+            "token": [
+              "pages:write"
+            ]
+          }
+        ],
+        "x-internal": true
+      }
+    },
+    "/pages/{pageId}/unpublish": {
+      "post": {
+        "tags": [
+          "Pages"
+        ],
+        "summary": "Unpublish a Page",
+        "description": "Takes a live Page offline: its hostname stops serving it. The versions and the slug stay. Send the ETag of the Page in \u0060If-Match\u0060. The hostname can keep answering for about a minute.",
+        "operationId": "UnpublishPage",
+        "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "description": "ID of the Page.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 1201
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "ETag of the Page as last read. A missing header answers 428 and a stale one 412, so concurrent changes are never overwritten.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "\u00223\u0022"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The deployment that took the Page offline.",
+            "headers": {
+              "ETag": {
+                "description": "Strong ETag of the Page. Send it back in \u0060If-Match\u0060 to change or delete the Page.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\u00223\u0022"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnpublishPage200Response"
+                },
+                "examples": {
+                  "unpublished": {
+                    "value": {
+                      "deployment": {
+                        "id": 32,
+                        "pageId": 1201,
+                        "action": "unpublish",
+                        "version": null,
+                        "previousVersion": 2,
+                        "status": "succeeded",
+                        "hostname": "order-status.pages.eu1.make.com",
+                        "requestedByUserId": 1001,
+                        "error": null,
+                        "createdAt": "2026-12-02T10:31:00.000Z",
+                        "completedAt": "2026-12-02T10:31:01.000Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication is missing or invalid, or the API token lacks the required scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnpublishPage401Response"
+                },
+                "example": {
+                  "code": "IM001",
+                  "message": "Access denied."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnpublishPage403Response"
+                },
+                "example": {
+                  "code": "SC403",
+                  "message": "Forbidden"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The Page, version or upload does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnpublishPage404Response"
+                },
+                "example": {
+                  "code": "SC404",
+                  "message": "Not Found",
+                  "detail": "Page not found."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another deployment of the Page is running, the Page is suspended, or the Page to unpublish is not live.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnpublishPage409Response"
+                },
+                "example": {
+                  "code": "SC409",
+                  "message": "Conflict",
+                  "detail": "Another deployment of this Page is running."
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "The \u0060If-Match\u0060 ETag is stale; read the Page again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnpublishPage412Response"
+                },
+                "example": {
+                  "code": "SC412",
+                  "message": "Precondition Failed",
+                  "detail": "The supplied representation is stale."
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "The \u0060If-Match\u0060 header is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnpublishPage428Response"
+                },
+                "example": {
+                  "code": "SC428",
+                  "message": "Precondition Required"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The route could not be changed at the edge, publishing is not configured in this zone, or Pages could not authorize the operation. The Page is unchanged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnpublishPage503Response"
+                },
+                "example": {
+                  "code": "SC503",
+                  "message": "Service Unavailable"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": [
+              "pages:write"
+            ]
+          }
+        ],
+        "x-internal": true
+      }
+    },
+    "/pages/{pageId}/deployments": {
+      "get": {
+        "tags": [
+          "Pages"
+        ],
+        "summary": "List the deployments of a Page",
+        "description": "Lists the publishes, rollbacks and unpublishes of a Page. Unlike the other lists, the default order is newest first; pass \u0060pg[sortDir]=asc\u0060 for oldest first.",
+        "operationId": "ListPageDeployments",
+        "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "description": "ID of the Page.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 1201
+          },
+          {
+            "name": "pg[limit]",
+            "in": "query",
+            "description": "Maximum number of items to return.",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "default": 50
+            },
+            "example": 50
+          },
+          {
+            "name": "pg[offset]",
+            "in": "query",
+            "description": "Number of items to skip.",
+            "schema": {
+              "minimum": 0,
+              "type": "integer",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "pg[sortDir]",
+            "in": "query",
+            "description": "Sort direction.",
+            "schema": {
+              "$ref": "#/components/schemas/ListPageDeploymentsPgSortDirParameter"
+            },
+            "example": "asc"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deployments of the Page.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListPageDeployments200Response"
+                },
+                "examples": {
+                  "deployments": {
+                    "value": {
+                      "deployments": [
+                        {
+                          "id": 31,
+                          "pageId": 1201,
+                          "action": "publish",
+                          "version": 2,
+                          "previousVersion": null,
+                          "status": "succeeded",
+                          "hostname": "order-status.pages.eu1.make.com",
+                          "requestedByUserId": 1001,
+                          "error": null,
+                          "createdAt": "2026-12-02T10:31:00.000Z",
+                          "completedAt": "2026-12-02T10:31:01.000Z"
+                        }
+                      ],
+                      "pg": {
+                        "limit": 50,
+                        "offset": 0,
+                        "sortBy": "id",
+                        "sortDir": "desc"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication is missing or invalid, or the API token lacks the required scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListPageDeployments401Response"
+                },
+                "example": {
+                  "code": "IM001",
+                  "message": "Access denied."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListPageDeployments403Response"
+                },
+                "example": {
+                  "code": "SC403",
+                  "message": "Forbidden"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The Page, version or upload does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListPageDeployments404Response"
+                },
+                "example": {
+                  "code": "SC404",
+                  "message": "Not Found",
+                  "detail": "Page not found."
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": [
+              "pages:read"
+            ]
+          }
+        ],
+        "x-internal": true
+      }
+    },
+    "/pages/{pageId}/deployments/{deploymentId}": {
+      "get": {
+        "tags": [
+          "Pages"
+        ],
+        "summary": "Get a deployment of a Page",
+        "description": "Returns one publish, rollback or unpublish of a Page.",
+        "operationId": "GetPageDeployment",
+        "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "description": "ID of the Page.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 1201
+          },
+          {
+            "name": "deploymentId",
+            "in": "path",
+            "description": "ID of the deployment.",
+            "required": true,
+            "schema": {
+              "maximum": 999999999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "example": 31
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The deployment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetPageDeployment200Response"
+                },
+                "examples": {
+                  "deployment": {
+                    "value": {
+                      "deployment": {
+                        "id": 31,
+                        "pageId": 1201,
+                        "action": "publish",
+                        "version": 2,
+                        "previousVersion": null,
+                        "status": "succeeded",
+                        "hostname": "order-status.pages.eu1.make.com",
+                        "requestedByUserId": 1001,
+                        "error": null,
+                        "createdAt": "2026-12-02T10:31:00.000Z",
+                        "completedAt": "2026-12-02T10:31:01.000Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication is missing or invalid, or the API token lacks the required scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetPageDeployment401Response"
+                },
+                "example": {
+                  "code": "IM001",
+                  "message": "Access denied."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot act on the Page: the Team permission is missing, or an organization-bound token reaches a Page of another Organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetPageDeployment403Response"
+                },
+                "example": {
+                  "code": "SC403",
+                  "message": "Forbidden"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The Page, version or upload does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetPageDeployment404Response"
+                },
+                "example": {
+                  "code": "SC404",
+                  "message": "Not Found",
+                  "detail": "Page not found."
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "token": [
+              "pages:read"
+            ]
+          }
+        ],
+        "x-internal": true
+      }
     },
     "/pages/uploads/{uploadId}": {
       "put": {
@@ -62846,6 +63811,17 @@
         "description": "Takes one \u0060.tar.gz\u0060 holding \u0060make.page.json\u0060 and the built files under \u0060public/\u0060, with \u0060public/index.html\u0060 required, at most 25 MB. No session or API token: the one-time token in \u0060make-pages-upload-token\u0060 is the only credential, and it works once. Pages checks the archive in the request and answers with the upload: \u0060accepted\u0060 with its new version, or \u0060rejected\u0060 with the failed checks.",
         "operationId": "SendPageUploadArchive",
         "parameters": [
+          {
+            "name": "uploadId",
+            "in": "path",
+            "description": "ID of the upload.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "8b0f8c63-4f5e-4d0b-9a49-0f8a2c0e6f11"
+          },
           {
             "name": "make-pages-upload-token",
             "in": "header",
@@ -62998,20 +63974,7 @@
         },
         "security": [],
         "x-internal": true
-      },
-      "parameters": [
-        {
-          "name": "uploadId",
-          "in": "path",
-          "description": "ID of the upload.",
-          "required": true,
-          "schema": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "example": "8b0f8c63-4f5e-4d0b-9a49-0f8a2c0e6f11"
-        }
-      ]
+      }
     },
     "/private-spaces": {
       "get": {
@@ -101929,6 +102892,100 @@
           }
         }
       },
+      "GetHooksByHookIdActivity200Response": {
+        "required": [
+          "summary",
+          "daily",
+          "range"
+        ],
+        "type": "object",
+        "properties": {
+          "summary": {
+            "$ref": "#/components/schemas/GetHooksByHookIdActivity200ResponseSummary"
+          },
+          "daily": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetHooksByHookIdActivity200ResponseDailyItem"
+            }
+          },
+          "range": {
+            "$ref": "#/components/schemas/GetHooksByHookIdActivity200ResponseRange"
+          }
+        }
+      },
+      "GetHooksByHookIdActivity400Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      },
+      "GetHooksByHookIdActivity403Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      },
+      "GetHooksByHookIdActivity404Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      },
+      "GetHooksByHookIdActivity503Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      },
       "PostHooksByHookIdLearnStart200Response": {
         "type": "object",
         "properties": {
@@ -113405,6 +114462,13 @@
             "maxLength": 1024,
             "type": "string",
             "nullable": true
+          },
+          "slug": {
+            "maxLength": 63,
+            "minLength": 3,
+            "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+            "type": "string",
+            "description": "Label the Page is served at under the pages domain. Unique in the zone. Without one, the first publish assigns \u0060page-{id}\u0060."
           }
         },
         "additionalProperties": false
@@ -113459,6 +114523,44 @@
         }
       },
       "CreatePage403Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "CreatePage409Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "CreatePage422Response": {
         "required": [
           "code",
           "message"
@@ -113577,6 +114679,13 @@
             "maxLength": 1024,
             "type": "string",
             "nullable": true
+          },
+          "slug": {
+            "maxLength": 63,
+            "minLength": 3,
+            "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+            "type": "string",
+            "description": "Label the Page is served at under the pages domain. Unique in the zone. Without one, the first publish assigns \u0060page-{id}\u0060."
           }
         },
         "additionalProperties": false
@@ -113668,7 +114777,45 @@
           }
         }
       },
+      "UpdatePage409Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
       "UpdatePage412Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "UpdatePage422Response": {
         "required": [
           "code",
           "message"
@@ -114161,6 +115308,470 @@
         }
       },
       "GetPageUpload404Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "PublishPageRequest": {
+        "required": [
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Version to make live. An older one than the live version is a rollback."
+          }
+        },
+        "additionalProperties": false
+      },
+      "PublishPage201Response": {
+        "required": [
+          "deployment"
+        ],
+        "type": "object",
+        "properties": {
+          "deployment": {
+            "$ref": "#/components/schemas/PublishPage201ResponseDeployment"
+          }
+        }
+      },
+      "PublishPage400Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "PublishPage401Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "PublishPage403Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "PublishPage404Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "PublishPage409Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "PublishPage412Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "PublishPage428Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "PublishPage503Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "UnpublishPage200Response": {
+        "required": [
+          "deployment"
+        ],
+        "type": "object",
+        "properties": {
+          "deployment": {
+            "$ref": "#/components/schemas/UnpublishPage200ResponseDeployment"
+          }
+        }
+      },
+      "UnpublishPage401Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "UnpublishPage403Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "UnpublishPage404Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "UnpublishPage409Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "UnpublishPage412Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "UnpublishPage428Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "UnpublishPage503Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "ListPageDeployments200Response": {
+        "required": [
+          "deployments",
+          "pg"
+        ],
+        "type": "object",
+        "properties": {
+          "deployments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListPageDeployments200ResponseDeploymentsItem"
+            }
+          },
+          "pg": {
+            "$ref": "#/components/schemas/ListPageDeployments200ResponsePg"
+          }
+        }
+      },
+      "ListPageDeployments401Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "ListPageDeployments403Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "ListPageDeployments404Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "GetPageDeployment200Response": {
+        "required": [
+          "deployment"
+        ],
+        "type": "object",
+        "properties": {
+          "deployment": {
+            "$ref": "#/components/schemas/GetPageDeployment200ResponseDeployment"
+          }
+        }
+      },
+      "GetPageDeployment401Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "GetPageDeployment403Response": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable error details."
+          }
+        }
+      },
+      "GetPageDeployment404Response": {
         "required": [
           "code",
           "message"
@@ -121008,6 +122619,31 @@
           "type"
         ]
       },
+      "GetHooksByHookId200ResponseHookKeys": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetHooksByHookId200ResponseHookKeysAllOf1"
+          },
+          {
+            "$ref": "#/components/schemas/GetHooksByHookId200ResponseHookKeysAllOf2"
+          }
+        ]
+      },
+      "GetHooksByHookIdActivity200ResponseRangeRetentionDays": {
+        "allOf": [
+          {
+            "minimum": 1,
+            "type": "integer",
+            "description": "How many days the organization\u0027s webhook logs are kept."
+          },
+          {
+            "maximum": 7,
+            "minimum": 1,
+            "type": "integer",
+            "description": "How many days the counts cover."
+          }
+        ]
+      },
       "GetHooksByHookIdLogsByLogId200ResponseHookLogDataRequestBody": {
         "oneOf": [
           {
@@ -122914,6 +124550,20 @@
           }
         },
         "description": "New user to invite to the organization and add to the team."
+      },
+      "GetHooksByHookId200ResponseHookKeysAllOf1": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GetHooksByHookId200ResponseHookKeysAllOf1Item"
+        },
+        "description": "Keys the webhook uses for API key authentication; empty when it has none. Only returned by \u0060GET /hooks\u0060."
+      },
+      "GetHooksByHookId200ResponseHookKeysAllOf2": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GetHooksByHookId200ResponseHookKeysAllOf2Item"
+        },
+        "description": "The API keys the hook authenticates requests with."
       },
       "GetImtApps200ResponseAppsItemOneOf1": {
         "required": [
@@ -132525,11 +134175,15 @@
             "nullable": true
           },
           "keys": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetHooksByHookId200ResponseHookKeysItem"
-            },
-            "description": "Keys the webhook uses for API key authentication; empty when it has none. Only returned by \u0060GET /hooks\u0060."
+            "$ref": "#/components/schemas/GetHooksByHookId200ResponseHookKeys"
+          },
+          "authenticated": {
+            "type": "boolean",
+            "description": "Whether the hook has at least one API key."
+          },
+          "blockedByPolicy": {
+            "type": "boolean",
+            "description": "Whether the gateway refuses the hook\u0027s requests: a custom webhook (\u0060gateway-webhook\u0060) without an API key while the organization\u0027s policy requires webhook authentication."
           }
         }
       },
@@ -132616,6 +134270,116 @@
           },
           "type": {
             "type": "string"
+          }
+        }
+      },
+      "GetHooksByHookIdActivity200ResponseSummary": {
+        "required": [
+          "passed",
+          "missing",
+          "invalid",
+          "policy",
+          "none",
+          "requests",
+          "unknown"
+        ],
+        "type": "object",
+        "properties": {
+          "passed": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "missing": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "invalid": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "policy": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "none": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "requests": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "All requests in the range, \u0060unknown\u0060 included."
+          },
+          "unknown": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Requests logged without an authentication result."
+          }
+        }
+      },
+      "GetHooksByHookIdActivity200ResponseDailyItem": {
+        "required": [
+          "passed",
+          "missing",
+          "invalid",
+          "policy",
+          "none",
+          "date"
+        ],
+        "type": "object",
+        "properties": {
+          "passed": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "missing": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "invalid": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "policy": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "none": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "date": {
+            "type": "string",
+            "description": "The day in the organization\u0027s timezone.",
+            "format": "date"
+          }
+        }
+      },
+      "GetHooksByHookIdActivity200ResponseRange": {
+        "required": [
+          "from",
+          "to",
+          "retentionDays",
+          "dataFrom"
+        ],
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retentionDays": {
+            "$ref": "#/components/schemas/GetHooksByHookIdActivity200ResponseRangeRetentionDays"
+          },
+          "dataFrom": {
+            "type": "string",
+            "description": "The earliest request in the range, \u0060null\u0060 when there is none.",
+            "format": "date-time",
+            "nullable": true
           }
         }
       },
@@ -135791,11 +137555,11 @@
           "invalid",
           "policy",
           "none",
+          "requests",
+          "unknown",
           "hooks",
           "authenticated",
-          "unauthenticated",
-          "requests",
-          "unknown"
+          "unauthenticated"
         ],
         "type": "object",
         "properties": {
@@ -135819,6 +137583,16 @@
             "minimum": 0,
             "type": "integer"
           },
+          "requests": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "All requests in the range, \u0060unknown\u0060 included."
+          },
+          "unknown": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Requests logged without an authentication result."
+          },
           "hooks": {
             "minimum": 0,
             "type": "integer",
@@ -135833,16 +137607,6 @@
             "minimum": 0,
             "type": "integer",
             "description": "Those of \u0060hooks\u0060 that do not require a key."
-          },
-          "requests": {
-            "minimum": 0,
-            "type": "integer",
-            "description": "All requests in the range, \u0060unknown\u0060 included."
-          },
-          "unknown": {
-            "minimum": 0,
-            "type": "integer",
-            "description": "Requests logged without an authentication result."
           }
         }
       },
@@ -143861,6 +145625,11 @@
             "type": "string",
             "nullable": true
           },
+          "slug": {
+            "type": "string",
+            "description": "Label the Page is served at under the pages domain; null until one is chosen or the Page is first published.",
+            "nullable": true
+          },
           "status": {
             "$ref": "#/components/schemas/ListPages200ResponsePagesItemStatus"
           },
@@ -143950,6 +145719,11 @@
             "type": "string",
             "nullable": true
           },
+          "slug": {
+            "type": "string",
+            "description": "Label the Page is served at under the pages domain; null until one is chosen or the Page is first published.",
+            "nullable": true
+          },
           "status": {
             "$ref": "#/components/schemas/CreatePage201ResponsePageStatus"
           },
@@ -144013,6 +145787,11 @@
             "type": "string",
             "nullable": true
           },
+          "slug": {
+            "type": "string",
+            "description": "Label the Page is served at under the pages domain; null until one is chosen or the Page is first published.",
+            "nullable": true
+          },
           "status": {
             "$ref": "#/components/schemas/GetPage200ResponsePageStatus"
           },
@@ -144074,6 +145853,11 @@
           },
           "description": {
             "type": "string",
+            "nullable": true
+          },
+          "slug": {
+            "type": "string",
+            "description": "Label the Page is served at under the pages domain; null until one is chosen or the Page is first published.",
             "nullable": true
           },
           "status": {
@@ -144384,6 +146168,296 @@
           "createdByUserId": {
             "minimum": 1,
             "type": "integer"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PublishPage201ResponseDeployment": {
+        "required": [
+          "id",
+          "pageId",
+          "action",
+          "version",
+          "previousVersion",
+          "status",
+          "hostname",
+          "requestedByUserId",
+          "error",
+          "createdAt",
+          "completedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "pageId": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "action": {
+            "$ref": "#/components/schemas/PublishPage201ResponseDeploymentAction"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Version the hostname serves afterwards; null for an unpublish.",
+            "nullable": true
+          },
+          "previousVersion": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Version that was live when the deployment was requested.",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/PublishPage201ResponseDeploymentStatus"
+          },
+          "hostname": {
+            "type": "string",
+            "description": "Hostname of the Page the deployment changed; set once it succeeded.",
+            "nullable": true
+          },
+          "requestedByUserId": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "error": {
+            "$ref": "#/components/schemas/PublishPage201ResponseDeploymentError"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UnpublishPage200ResponseDeployment": {
+        "required": [
+          "id",
+          "pageId",
+          "action",
+          "version",
+          "previousVersion",
+          "status",
+          "hostname",
+          "requestedByUserId",
+          "error",
+          "createdAt",
+          "completedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "pageId": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "action": {
+            "$ref": "#/components/schemas/UnpublishPage200ResponseDeploymentAction"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Version the hostname serves afterwards; null for an unpublish.",
+            "nullable": true
+          },
+          "previousVersion": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Version that was live when the deployment was requested.",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/UnpublishPage200ResponseDeploymentStatus"
+          },
+          "hostname": {
+            "type": "string",
+            "description": "Hostname of the Page the deployment changed; set once it succeeded.",
+            "nullable": true
+          },
+          "requestedByUserId": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "error": {
+            "$ref": "#/components/schemas/UnpublishPage200ResponseDeploymentError"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ListPageDeployments200ResponseDeploymentsItem": {
+        "required": [
+          "id",
+          "pageId",
+          "action",
+          "version",
+          "previousVersion",
+          "status",
+          "hostname",
+          "requestedByUserId",
+          "error",
+          "createdAt",
+          "completedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "pageId": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "action": {
+            "$ref": "#/components/schemas/ListPageDeployments200ResponseDeploymentsItemAction"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Version the hostname serves afterwards; null for an unpublish.",
+            "nullable": true
+          },
+          "previousVersion": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Version that was live when the deployment was requested.",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/ListPageDeployments200ResponseDeploymentsItemStatus"
+          },
+          "hostname": {
+            "type": "string",
+            "description": "Hostname of the Page the deployment changed; set once it succeeded.",
+            "nullable": true
+          },
+          "requestedByUserId": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ListPageDeployments200ResponseDeploymentsItemError"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ListPageDeployments200ResponsePg": {
+        "required": [
+          "limit",
+          "offset",
+          "sortBy",
+          "sortDir"
+        ],
+        "type": "object",
+        "properties": {
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sortBy": {
+            "type": "string"
+          },
+          "sortDir": {
+            "$ref": "#/components/schemas/ListPageDeployments200ResponsePgSortDir"
+          }
+        }
+      },
+      "GetPageDeployment200ResponseDeployment": {
+        "required": [
+          "id",
+          "pageId",
+          "action",
+          "version",
+          "previousVersion",
+          "status",
+          "hostname",
+          "requestedByUserId",
+          "error",
+          "createdAt",
+          "completedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "pageId": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "action": {
+            "$ref": "#/components/schemas/GetPageDeployment200ResponseDeploymentAction"
+          },
+          "version": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Version the hostname serves afterwards; null for an unpublish.",
+            "nullable": true
+          },
+          "previousVersion": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Version that was live when the deployment was requested.",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/GetPageDeployment200ResponseDeploymentStatus"
+          },
+          "hostname": {
+            "type": "string",
+            "description": "Hostname of the Page the deployment changed; set once it succeeded.",
+            "nullable": true
+          },
+          "requestedByUserId": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "error": {
+            "$ref": "#/components/schemas/GetPageDeployment200ResponseDeploymentError"
           },
           "createdAt": {
             "type": "string",
@@ -148779,6 +150853,28 @@
       "PostDataStructuresByDataStructureIdClone200ResponseDataStructureSpecItemOneOf7Spec": {
         "type": "object"
       },
+      "GetHooksByHookId200ResponseHookKeysAllOf1Item": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "GetHooksByHookId200ResponseHookKeysAllOf2Item": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "GetImtApps200ResponseAppsItemOneOf1VersionsItem": {
         "required": [
           "version",
@@ -153169,17 +155265,6 @@
           }
         }
       },
-      "GetHooksByHookId200ResponseHookKeysItem": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer"
-          },
-          "name": {
-            "type": "string"
-          }
-        }
-      },
       "PatchHooksByHookId200ResponseHookFlags": {
         "type": "object",
         "properties": {
@@ -154017,14 +156102,15 @@
           "requests": {
             "minimum": 0,
             "type": "integer",
-            "description": "All requests in the range, \u0060unknown\u0060 included. Requests logged before the gateway recorded the organization are left out, the same as in the summary."
+            "description": "All requests in the range, \u0060unknown\u0060 included."
           },
           "unknown": {
             "minimum": 0,
             "type": "integer",
             "description": "Requests logged without an authentication result."
           }
-        }
+        },
+        "description": "Requests logged before the gateway recorded the organization are left out, the same as in the summary."
       },
       "GetOrganizationsByOrganizationIdPayments200ResponsePaymentsItemProductName": {
         "type": "object"
@@ -157786,6 +159872,26 @@
             "type": "string"
           }
         }
+      },
+      "PublishPage201ResponseDeploymentError": {
+        "type": "object",
+        "description": "Why a failed deployment failed; null otherwise.",
+        "nullable": true
+      },
+      "UnpublishPage200ResponseDeploymentError": {
+        "type": "object",
+        "description": "Why a failed deployment failed; null otherwise.",
+        "nullable": true
+      },
+      "ListPageDeployments200ResponseDeploymentsItemError": {
+        "type": "object",
+        "description": "Why a failed deployment failed; null otherwise.",
+        "nullable": true
+      },
+      "GetPageDeployment200ResponseDeploymentError": {
+        "type": "object",
+        "description": "Why a failed deployment failed; null otherwise.",
+        "nullable": true
       },
       "SendPageUploadArchive200ResponseUploadCheckErrorsItem": {
         "required": [
@@ -179435,6 +181541,275 @@
           ]
         }
       },
+      "PublishPage201ResponseDeploymentAction": {
+        "enum": [
+          "publish",
+          "rollback",
+          "unpublish"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PublishPage201ResponseDeploymentAction",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "publish",
+              "name": "Publish"
+            },
+            {
+              "value": "rollback",
+              "name": "Rollback"
+            },
+            {
+              "value": "unpublish",
+              "name": "Unpublish"
+            }
+          ]
+        }
+      },
+      "PublishPage201ResponseDeploymentStatus": {
+        "enum": [
+          "pending_approval",
+          "deploying",
+          "succeeded",
+          "rejected",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PublishPage201ResponseDeploymentStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending_approval",
+              "name": "PendingApproval"
+            },
+            {
+              "value": "deploying",
+              "name": "Deploying"
+            },
+            {
+              "value": "succeeded",
+              "name": "Succeeded"
+            },
+            {
+              "value": "rejected",
+              "name": "Rejected"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "UnpublishPage200ResponseDeploymentAction": {
+        "enum": [
+          "publish",
+          "rollback",
+          "unpublish"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UnpublishPage200ResponseDeploymentAction",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "publish",
+              "name": "Publish"
+            },
+            {
+              "value": "rollback",
+              "name": "Rollback"
+            },
+            {
+              "value": "unpublish",
+              "name": "Unpublish"
+            }
+          ]
+        }
+      },
+      "UnpublishPage200ResponseDeploymentStatus": {
+        "enum": [
+          "pending_approval",
+          "deploying",
+          "succeeded",
+          "rejected",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UnpublishPage200ResponseDeploymentStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending_approval",
+              "name": "PendingApproval"
+            },
+            {
+              "value": "deploying",
+              "name": "Deploying"
+            },
+            {
+              "value": "succeeded",
+              "name": "Succeeded"
+            },
+            {
+              "value": "rejected",
+              "name": "Rejected"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "ListPageDeployments200ResponseDeploymentsItemAction": {
+        "enum": [
+          "publish",
+          "rollback",
+          "unpublish"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListPageDeployments200ResponseDeploymentsItemAction",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "publish",
+              "name": "Publish"
+            },
+            {
+              "value": "rollback",
+              "name": "Rollback"
+            },
+            {
+              "value": "unpublish",
+              "name": "Unpublish"
+            }
+          ]
+        }
+      },
+      "ListPageDeployments200ResponseDeploymentsItemStatus": {
+        "enum": [
+          "pending_approval",
+          "deploying",
+          "succeeded",
+          "rejected",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListPageDeployments200ResponseDeploymentsItemStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending_approval",
+              "name": "PendingApproval"
+            },
+            {
+              "value": "deploying",
+              "name": "Deploying"
+            },
+            {
+              "value": "succeeded",
+              "name": "Succeeded"
+            },
+            {
+              "value": "rejected",
+              "name": "Rejected"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "ListPageDeployments200ResponsePgSortDir": {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListPageDeployments200ResponsePgSortDir",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "asc",
+              "name": "Asc"
+            },
+            {
+              "value": "desc",
+              "name": "Desc"
+            }
+          ]
+        }
+      },
+      "GetPageDeployment200ResponseDeploymentAction": {
+        "enum": [
+          "publish",
+          "rollback",
+          "unpublish"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetPageDeployment200ResponseDeploymentAction",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "publish",
+              "name": "Publish"
+            },
+            {
+              "value": "rollback",
+              "name": "Rollback"
+            },
+            {
+              "value": "unpublish",
+              "name": "Unpublish"
+            }
+          ]
+        }
+      },
+      "GetPageDeployment200ResponseDeploymentStatus": {
+        "enum": [
+          "pending_approval",
+          "deploying",
+          "succeeded",
+          "rejected",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetPageDeployment200ResponseDeploymentStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending_approval",
+              "name": "PendingApproval"
+            },
+            {
+              "value": "deploying",
+              "name": "Deploying"
+            },
+            {
+              "value": "succeeded",
+              "name": "Succeeded"
+            },
+            {
+              "value": "rejected",
+              "name": "Rejected"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
       "SendPageUploadArchive200ResponseUploadStatus": {
         "enum": [
           "pending",
@@ -191473,6 +193848,27 @@
         "type": "string",
         "x-ms-enum": {
           "name": "ListPageUploadsPgSortDirParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "asc",
+              "name": "Asc"
+            },
+            {
+              "value": "desc",
+              "name": "Desc"
+            }
+          ]
+        }
+      },
+      "ListPageDeploymentsPgSortDirParameter": {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListPageDeploymentsPgSortDirParameter",
           "modelAsString": false,
           "values": [
             {

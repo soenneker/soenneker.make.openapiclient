@@ -95,7 +95,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         public string ScenarioName { get => _explicitNullValueScenarioName; set { _explicitNullValueScenarioName = value; AdditionalData?.Remove("scenarioName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scenarioName"); else _explicitNullProperties?.Remove("scenarioName"); } }
         private string _explicitNullValueScenarioName = default!;
 #endif
-        /// <summary>The stats property</summary>
+        /// <summary>Requests logged before the gateway recorded the organization are left out, the same as in the summary.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Make.OpenApiClient.Models.GetOrganizationsByOrganizationIdHooksReport200ResponseHooksItemStats? Stats { get => _explicitNullValueStats; set { _explicitNullValueStats = value; AdditionalData?.Remove("stats"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stats"); else _explicitNullProperties?.Remove("stats"); } }

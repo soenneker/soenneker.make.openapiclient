@@ -17,6 +17,10 @@ namespace Soenneker.Make.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("authenticated") is null) { _explicitNullValueAuthenticated = default!; _explicitNullProperties?.Remove("authenticated"); }
+            else if (parseNode.GetChildNode("authenticated") is { } nullNodeAuthenticated && nullNodeAuthenticated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Authenticated = null;
+            if (parseNode.GetChildNode("blockedByPolicy") is null) { _explicitNullValueBlockedByPolicy = default!; _explicitNullProperties?.Remove("blockedByPolicy"); }
+            else if (parseNode.GetChildNode("blockedByPolicy") is { } nullNodeBlockedByPolicy && nullNodeBlockedByPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BlockedByPolicy = null;
             if (parseNode.GetChildNode("connectionId") is null) { _explicitNullValueConnectionId = default!; _explicitNullProperties?.Remove("connectionId"); }
             else if (parseNode.GetChildNode("connectionId") is { } nullNodeConnectionId && nullNodeConnectionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectionId = null;
             if (parseNode.GetChildNode("connectionName") is null) { _explicitNullValueConnectionName = default!; _explicitNullProperties?.Remove("connectionName"); }
@@ -61,6 +65,12 @@ namespace Soenneker.Make.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Whether the hook has at least one API key.</summary>
+        public bool? Authenticated { get => _explicitNullValueAuthenticated; set { _explicitNullValueAuthenticated = value; AdditionalData?.Remove("authenticated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authenticated"); else _explicitNullProperties?.Remove("authenticated"); } }
+        private bool? _explicitNullValueAuthenticated = default!;
+        /// <summary>Whether the gateway refuses the hook&apos;s requests: a custom webhook (`gateway-webhook`) without an API key while the organization&apos;s policy requires webhook authentication.</summary>
+        public bool? BlockedByPolicy { get => _explicitNullValueBlockedByPolicy; set { _explicitNullValueBlockedByPolicy = value; AdditionalData?.Remove("blockedByPolicy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("blockedByPolicy"); else _explicitNullProperties?.Remove("blockedByPolicy"); } }
+        private bool? _explicitNullValueBlockedByPolicy = default!;
         /// <summary>ID of the connection the webhook was registered through, or `null` when it has no valid connection link. Make stores the link for app webhooks it registers via the app&apos;s attach RPC (instant triggers). Only returned by `GET /hooks`.</summary>
         public int? ConnectionId { get => _explicitNullValueConnectionId; set { _explicitNullValueConnectionId = value; AdditionalData?.Remove("connectionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connectionId"); else _explicitNullProperties?.Remove("connectionId"); } }
         private int? _explicitNullValueConnectionId = default!;
@@ -106,15 +116,15 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <summary>The id property</summary>
         public int? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private int? _explicitNullValueId = default!;
-        /// <summary>Keys the webhook uses for API key authentication; empty when it has none. Only returned by `GET /hooks`.</summary>
+        /// <summary>The keys property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeysItem>? Keys { get => _explicitNullValueKeys; set { _explicitNullValueKeys = value; AdditionalData?.Remove("keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keys"); else _explicitNullProperties?.Remove("keys"); } }
-        private List<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeysItem>? _explicitNullValueKeys = default!;
+        public global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeys? Keys { get => _explicitNullValueKeys; set { _explicitNullValueKeys = value; AdditionalData?.Remove("keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keys"); else _explicitNullProperties?.Remove("keys"); } }
+        private global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeys? _explicitNullValueKeys = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeysItem> Keys { get => _explicitNullValueKeys; set { _explicitNullValueKeys = value; AdditionalData?.Remove("keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keys"); else _explicitNullProperties?.Remove("keys"); } }
-        private List<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeysItem> _explicitNullValueKeys = default!;
+        public global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeys Keys { get => _explicitNullValueKeys; set { _explicitNullValueKeys = value; AdditionalData?.Remove("keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keys"); else _explicitNullProperties?.Remove("keys"); } }
+        private global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeys _explicitNullValueKeys = default!;
 #endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -221,8 +231,10 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(20)
+            return new Dictionary<string, Action<IParseNode>>(22)
             {
+                { "authenticated", n => { Authenticated = n.GetBoolValue(); } },
+                { "blockedByPolicy", n => { BlockedByPolicy = n.GetBoolValue(); } },
                 { "connectionId", n => { ConnectionId = n.GetIntValue(); } },
                 { "connectionName", n => { ConnectionName = n.GetStringValue(); } },
                 { "data", n => { Data = n.GetObjectValue<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookData>(global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookData.CreateFromDiscriminatorValue); } },
@@ -231,7 +243,7 @@ namespace Soenneker.Make.OpenApiClient.Models
                 { "flags", n => { Flags = n.GetObjectValue<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookFlags>(global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookFlags.CreateFromDiscriminatorValue); } },
                 { "gone", n => { Gone = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "keys", n => { Keys = n.GetCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeysItem>(global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeysItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "keys", n => { Keys = n.GetObjectValue<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeys>(global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeys.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "packageName", n => { PackageName = n.GetStringValue(); } },
                 { "queueCount", n => { QueueCount = n.GetIntValue(); } },
@@ -252,6 +264,8 @@ namespace Soenneker.Make.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("authenticated", Authenticated);
+            writer.WriteBoolValue("blockedByPolicy", BlockedByPolicy);
             writer.WriteIntValue("connectionId", ConnectionId);
             writer.WriteStringValue("connectionName", ConnectionName);
             writer.WriteObjectValue<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookData>("data", Data);
@@ -260,7 +274,7 @@ namespace Soenneker.Make.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookFlags>("flags", Flags);
             writer.WriteBoolValue("gone", Gone);
             writer.WriteIntValue("id", Id);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeysItem>("keys", Keys);
+            writer.WriteObjectValue<global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200ResponseHookKeys>("keys", Keys);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("packageName", PackageName);
             writer.WriteIntValue("queueCount", QueueCount);

@@ -84,7 +84,7 @@ namespace Soenneker.Make.OpenApiClient.Pages
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.ListPages200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.ListPages200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a draft Page in a Team. It has no version and no hostname: request an upload to give it its first version. The Organization of the Page is the Team&apos;s. Answers with the Page and its ETag.
+        /// Creates a draft Page in a Team. It has no version: request an upload to give it its first one. A `slug` reserves the label the Page is served at once published. The Organization of the Page is the Team&apos;s. Answers with the Page and its ETag.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.CreatePage201Response"/></returns>
         /// <param name="body">The request body</param>
@@ -93,6 +93,8 @@ namespace Soenneker.Make.OpenApiClient.Pages
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.CreatePage400Response">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.CreatePage401Response">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.CreatePage403Response">When receiving a 403 status code</exception>
+        /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.CreatePage409Response">When receiving a 409 status code</exception>
+        /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.CreatePage422Response">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.CreatePage503Response">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -110,6 +112,8 @@ namespace Soenneker.Make.OpenApiClient.Pages
                 { "400", global::Soenneker.Make.OpenApiClient.Models.CreatePage400Response.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Make.OpenApiClient.Models.CreatePage401Response.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Make.OpenApiClient.Models.CreatePage403Response.CreateFromDiscriminatorValue },
+                { "409", global::Soenneker.Make.OpenApiClient.Models.CreatePage409Response.CreateFromDiscriminatorValue },
+                { "422", global::Soenneker.Make.OpenApiClient.Models.CreatePage422Response.CreateFromDiscriminatorValue },
                 { "503", global::Soenneker.Make.OpenApiClient.Models.CreatePage503Response.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -136,7 +140,7 @@ namespace Soenneker.Make.OpenApiClient.Pages
             return requestInfo;
         }
         /// <summary>
-        /// Creates a draft Page in a Team. It has no version and no hostname: request an upload to give it its first version. The Organization of the Page is the Team&apos;s. Answers with the Page and its ETag.
+        /// Creates a draft Page in a Team. It has no version: request an upload to give it its first one. A `slug` reserves the label the Page is served at once published. The Organization of the Page is the Team&apos;s. Answers with the Page and its ETag.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -186,7 +190,7 @@ namespace Soenneker.Make.OpenApiClient.Pages
             public int? TeamId { get; set; }
         }
         /// <summary>
-        /// Creates a draft Page in a Team. It has no version and no hostname: request an upload to give it its first version. The Organization of the Page is the Team&apos;s. Answers with the Page and its ETag.
+        /// Creates a draft Page in a Team. It has no version: request an upload to give it its first one. A `slug` reserves the label the Page is served at once published. The Organization of the Page is the Team&apos;s. Answers with the Page and its ETag.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PagesRequestBuilderPostQueryParameters 

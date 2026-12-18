@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.Make.OpenApiClient.Models
 {
+    /// <summary>
+    /// Requests logged before the gateway recorded the organization are left out, the same as in the summary.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class GetOrganizationsByOrganizationIdHooksReport200ResponseHooksItemStats : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -50,7 +51,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <summary>The policy property</summary>
         public int? Policy { get => _explicitNullValuePolicy; set { _explicitNullValuePolicy = value; AdditionalData?.Remove("policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policy"); else _explicitNullProperties?.Remove("policy"); } }
         private int? _explicitNullValuePolicy = default!;
-        /// <summary>All requests in the range, `unknown` included. Requests logged before the gateway recorded the organization are left out, the same as in the summary.</summary>
+        /// <summary>All requests in the range, `unknown` included.</summary>
         public int? Requests { get => _explicitNullValueRequests; set { _explicitNullValueRequests = value; AdditionalData?.Remove("requests"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requests"); else _explicitNullProperties?.Remove("requests"); } }
         private int? _explicitNullValueRequests = default!;
         /// <summary>Requests logged without an authentication result.</summary>

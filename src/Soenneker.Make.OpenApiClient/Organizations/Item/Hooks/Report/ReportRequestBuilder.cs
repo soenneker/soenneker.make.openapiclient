@@ -28,7 +28,7 @@ namespace Soenneker.Make.OpenApiClient.Organizations.Item.Hooks.Report
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReportRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organizationId}/hooks/report{?authenticated*,from*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BreturnTotalCount%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,search*,status*,teamIds*,to*}", pathParameters)
+        public ReportRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organizationId}/hooks/report{?authenticated*,from*,hookId*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BreturnTotalCount%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,search*,status*,teamIds*,to*}", pathParameters)
         {
         }
         /// <summary>
@@ -36,7 +36,7 @@ namespace Soenneker.Make.OpenApiClient.Organizations.Item.Hooks.Report
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReportRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organizationId}/hooks/report{?authenticated*,from*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BreturnTotalCount%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,search*,status*,teamIds*,to*}", rawUrl)
+        public ReportRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{organizationId}/hooks/report{?authenticated*,from*,hookId*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BreturnTotalCount%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,search*,status*,teamIds*,to*}", rawUrl)
         {
         }
         /// <summary>
@@ -112,6 +112,9 @@ namespace Soenneker.Make.OpenApiClient.Organizations.Item.Hooks.Report
             /// <summary>Start of the time range (inclusive), as an ISO 8601 date-time. Defaults to the start of the organization&apos;s webhook log retention (`webhookLogRetentionDays` of the license, 3 days when not set). An earlier value is moved up to the start of the retention, which `range.from` of the response reflects.</summary>
             [QueryParameter("from")]
             public DateTimeOffset? From { get; set; }
+            /// <summary>Restrict the report to one custom webhook of the organization, which counts only when it also matches the other filters. If it is not one of the custom webhooks of the selected teams, the list is empty and the summary counts zero.</summary>
+            [QueryParameter("hookId")]
+            public int? HookId { get; set; }
             /// <summary>The maximum number of webhooks in the response.</summary>
             [QueryParameter("pg%5Blimit%5D")]
             public int? Pglimit { get; set; }

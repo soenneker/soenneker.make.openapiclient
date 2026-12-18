@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Make.OpenApiClient.Hooks.Item.Activity;
 using Soenneker.Make.OpenApiClient.Hooks.Item.Disable;
 using Soenneker.Make.OpenApiClient.Hooks.Item.Enable;
 using Soenneker.Make.OpenApiClient.Hooks.Item.Incomings;
@@ -25,6 +26,11 @@ namespace Soenneker.Make.OpenApiClient.Hooks.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithHookItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The activity property</summary>
+        public global::Soenneker.Make.OpenApiClient.Hooks.Item.Activity.ActivityRequestBuilder Activity
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Hooks.Item.Activity.ActivityRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The disable property</summary>
         public global::Soenneker.Make.OpenApiClient.Hooks.Item.Disable.DisableRequestBuilder Disable
         {
@@ -100,7 +106,7 @@ namespace Soenneker.Make.OpenApiClient.Hooks.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.DeleteHooksByHookId200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.DeleteHooksByHookId200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves details of a hook with a given ID including hooks data.
+        /// Retrieves details of a hook with a given ID including hooks data and the API keys it authenticates with.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.GetHooksByHookId200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -157,7 +163,7 @@ namespace Soenneker.Make.OpenApiClient.Hooks.Item
             return requestInfo;
         }
         /// <summary>
-        /// Retrieves details of a hook with a given ID including hooks data.
+        /// Retrieves details of a hook with a given ID including hooks data and the API keys it authenticates with.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

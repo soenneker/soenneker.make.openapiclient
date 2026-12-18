@@ -4,6 +4,9 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Make.OpenApiClient.Models;
+using Soenneker.Make.OpenApiClient.Pages.Item.Deployments;
+using Soenneker.Make.OpenApiClient.Pages.Item.Publish;
+using Soenneker.Make.OpenApiClient.Pages.Item.Unpublish;
 using Soenneker.Make.OpenApiClient.Pages.Item.Uploads;
 using Soenneker.Make.OpenApiClient.Pages.Item.Versions;
 using System.Collections.Generic;
@@ -19,6 +22,21 @@ namespace Soenneker.Make.OpenApiClient.Pages.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithPageItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The deployments property</summary>
+        public global::Soenneker.Make.OpenApiClient.Pages.Item.Deployments.DeploymentsRequestBuilder Deployments
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Pages.Item.Deployments.DeploymentsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The publish property</summary>
+        public global::Soenneker.Make.OpenApiClient.Pages.Item.Publish.PublishRequestBuilder Publish
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Pages.Item.Publish.PublishRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The unpublish property</summary>
+        public global::Soenneker.Make.OpenApiClient.Pages.Item.Unpublish.UnpublishRequestBuilder Unpublish
+        {
+            get => new global::Soenneker.Make.OpenApiClient.Pages.Item.Unpublish.UnpublishRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The uploads property</summary>
         public global::Soenneker.Make.OpenApiClient.Pages.Item.Uploads.UploadsRequestBuilder Uploads
         {
@@ -109,7 +127,7 @@ namespace Soenneker.Make.OpenApiClient.Pages.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Make.OpenApiClient.Models.GetPage200Response>(requestInfo, global::Soenneker.Make.OpenApiClient.Models.GetPage200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Changes the name or description of a Page. Send the ETag of the Page in `If-Match`: a missing header answers 428 and a stale one 412. Answers with the Page and its new ETag.
+        /// Changes the name, the description or the slug of a Page. A new slug releases the old one into a 30-day quarantine, and is refused with 409 while the Page is live: unpublish it first. Send the ETag of the Page in `If-Match`: a missing header answers 428 and a stale one 412. Answers with the Page and its new ETag.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Make.OpenApiClient.Models.UpdatePage200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -119,7 +137,9 @@ namespace Soenneker.Make.OpenApiClient.Pages.Item
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.UpdatePage401Response">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.UpdatePage403Response">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.UpdatePage404Response">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.UpdatePage409Response">When receiving a 409 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.UpdatePage412Response">When receiving a 412 status code</exception>
+        /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.UpdatePage422Response">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.UpdatePage428Response">When receiving a 428 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -138,7 +158,9 @@ namespace Soenneker.Make.OpenApiClient.Pages.Item
                 { "401", global::Soenneker.Make.OpenApiClient.Models.UpdatePage401Response.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Make.OpenApiClient.Models.UpdatePage403Response.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Make.OpenApiClient.Models.UpdatePage404Response.CreateFromDiscriminatorValue },
+                { "409", global::Soenneker.Make.OpenApiClient.Models.UpdatePage409Response.CreateFromDiscriminatorValue },
                 { "412", global::Soenneker.Make.OpenApiClient.Models.UpdatePage412Response.CreateFromDiscriminatorValue },
+                { "422", global::Soenneker.Make.OpenApiClient.Models.UpdatePage422Response.CreateFromDiscriminatorValue },
                 { "428", global::Soenneker.Make.OpenApiClient.Models.UpdatePage428Response.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -184,7 +206,7 @@ namespace Soenneker.Make.OpenApiClient.Pages.Item
             return requestInfo;
         }
         /// <summary>
-        /// Changes the name or description of a Page. Send the ETag of the Page in `If-Match`: a missing header answers 428 and a stale one 412. Answers with the Page and its new ETag.
+        /// Changes the name, the description or the slug of a Page. A new slug releases the old one into a 30-day quarantine, and is refused with 409 while the Page is live: unpublish it first. Send the ETag of the Page in `If-Match`: a missing header answers 428 and a stale one 412. Answers with the Page and its new ETag.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
