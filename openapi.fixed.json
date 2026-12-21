@@ -11724,7 +11724,7 @@
             }
           },
           "400": {
-            "description": "The \u0060accountVisibility\u0060 value is invalid (\u0060IM005\u0060), or \u0060accountVisibility: locked\u0060 was sent while the *Locked connections* feature is not enabled for the organization (\u0060IM903\u0060, returned while the \u0060web_api_locked_connections\u0060 feature flag is off).\n"
+            "description": "The \u0060accountVisibility\u0060 value is invalid (\u0060IM005\u0060), or \u0060accountVisibility: locked\u0060 was sent while the *Locked connections* feature is not enabled for the organization (\u0060IM903\u0060, returned while the \u0060web_api_locked_connections\u0060 feature flag is off).\n\nFor a connection type with a connected system, the connected-system parameter (\u0060__IMTCONNSYS__\u0060) must be the UUID of the connected system, otherwise the request fails with \u0060IM005\u0060. \u0060__IMTCONNSYS__\u0060 is reserved for that parameter: sending it for a connection type that does not declare it as its connected-system parameter also fails with \u0060IM005\u0060.\n"
           },
           "422": {
             "description": "The access list of a \u0060locked\u0060 connection could not be provisioned (\u0060IM016\u0060). The connection is not created \u2014 the request can be retried.\n"
@@ -11882,8 +11882,11 @@
               }
             }
           },
+          "400": {
+            "description": "The request body does not match the editable parameters of the connection (\u0060IM005\u0060). The connected-system parameter (\u0060__IMTCONNSYS__\u0060) must be the UUID of the connected system, and \u0060__IMTCONNSYS__\u0060 is reserved for that parameter: sending it for a parameter of another type also fails with \u0060IM005\u0060. The stored connection data is left unchanged.\n"
+          },
           "403": {
-            "description": "The connection is restricted to its access list and the caller is not on it with permission to manage it (\u0060IM002\u0060).\n"
+            "description": "The connection is restricted to its access list and the caller is not on it with permission to manage it, or the caller lacks the team permission \u0060account edit\u0060 and is not the connection\u0027s author holding \u0060credence request process\u0060 (\u0060IM002\u0060).\n"
           }
         },
         "security": [
@@ -33428,6 +33431,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "The connection is restricted to its access list and the caller is not on it with permission to manage it, or the caller lacks the team permission \u0060account edit\u0060 and is not the connection\u0027s author holding \u0060credence request process\u0060 (\u0060IM002\u0060).\n"
           }
         },
         "deprecated": true,
@@ -33462,6 +33468,9 @@
         "responses": {
           "302": {
             "description": "Redirect to connection\u0027s authorization page"
+          },
+          "403": {
+            "description": "The connection is restricted to its access list and the caller is not on it with permission to manage it, or the caller lacks the team permission \u0060account edit\u0060 and is not the connection\u0027s author holding \u0060credence request process\u0060 (\u0060IM002\u0060).\n"
           }
         },
         "x-internal": true
@@ -33520,6 +33529,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "The connection is restricted to its access list and the caller is not on it with permission to manage it, or the caller lacks the team permission \u0060account edit\u0060 and is not the connection\u0027s author holding \u0060credence request process\u0060 (\u0060IM002\u0060).\n"
           }
         },
         "deprecated": true,
@@ -33554,6 +33566,9 @@
         "responses": {
           "302": {
             "description": "Redirect to connection authorization page"
+          },
+          "403": {
+            "description": "The connection is restricted to its access list and the caller is not on it with permission to manage it, or the caller lacks the team permission \u0060account edit\u0060 and is not the connection\u0027s author holding \u0060credence request process\u0060 (\u0060IM002\u0060).\n"
           }
         },
         "x-internal": true
@@ -33594,6 +33609,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "The connection is restricted to its access list and the caller is not on it with permission to manage it, or the caller lacks the team permission \u0060account edit\u0060 and is not the connection\u0027s author holding \u0060credence request process\u0060 (\u0060IM002\u0060).\n"
           }
         },
         "deprecated": true,
@@ -33633,6 +33651,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "The connection is restricted to its access list and the caller is not on it with permission to manage it, or the caller lacks the team permission \u0060account edit\u0060 and is not the connection\u0027s author holding \u0060credence request process\u0060 (\u0060IM002\u0060).\n"
           }
         },
         "x-internal": true
@@ -107043,6 +107064,7 @@
             "example": 27
           },
           "errorMessage": {
+            "maxLength": 100,
             "type": "string",
             "description": "Substring matched against the execution\u0027s error message. Matching snippets are returned in the \u0060highlight\u0060 field of each result.",
             "example": "timeout"
