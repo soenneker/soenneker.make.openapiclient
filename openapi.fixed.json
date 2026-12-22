@@ -33589,6 +33589,25 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "description": "The scopes to request on top of those the connection holds; repeat it for several.",
+            "required": true,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            }
           }
         ],
         "responses": {
@@ -33609,6 +33628,9 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "The \u0060scope\u0060 query parameter is missing (\u0060SC400\u0060)."
           },
           "403": {
             "description": "The connection is restricted to its access list and the caller is not on it with permission to manage it, or the caller lacks the team permission \u0060account edit\u0060 and is not the connection\u0027s author holding \u0060credence request process\u0060 (\u0060IM002\u0060).\n"
@@ -33631,6 +33653,25 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "description": "The scopes to request on top of those the connection holds; repeat it for several.",
+            "required": true,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            }
           }
         ],
         "responses": {
@@ -33651,6 +33692,9 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "The \u0060scope\u0060 query parameter is missing (\u0060SC400\u0060)."
           },
           "403": {
             "description": "The connection is restricted to its access list and the caller is not on it with permission to manage it, or the caller lacks the team permission \u0060account edit\u0060 and is not the connection\u0027s author holding \u0060credence request process\u0060 (\u0060IM002\u0060).\n"
@@ -69507,6 +69551,26 @@
                     "value": {
                       "message": "Insufficient rights",
                       "code": "IM002"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The flag requires two-factor authentication and the user has not set up an authenticator app.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostUsersMeApiTokens422Response"
+                },
+                "examples": {
+                  "tfa-required": {
+                    "summary": "The user has no authenticator app",
+                    "value": {
+                      "message": "Two factor authentication not enabled",
+                      "code": "IM200",
+                      "detail": "Set up two-factor authentication with an authenticator app before creating an API token."
                     }
                   }
                 }
@@ -117349,6 +117413,20 @@
         }
       },
       "PostUsersMeApiTokens403Response": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      },
+      "PostUsersMeApiTokens422Response": {
         "type": "object",
         "properties": {
           "message": {

@@ -82,6 +82,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Me.ApiTokens
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens401Response">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens402Response">When receiving a 402 status code</exception>
         /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens403Response">When receiving a 403 status code</exception>
+        /// <exception cref="global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens422Response">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens200Response?> PostAsync(global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokensRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -99,6 +100,7 @@ namespace Soenneker.Make.OpenApiClient.Users.Me.ApiTokens
                 { "401", global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens401Response.CreateFromDiscriminatorValue },
                 { "402", global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens402Response.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens403Response.CreateFromDiscriminatorValue },
+                { "422", global::Soenneker.Make.OpenApiClient.Models.PostUsersMeApiTokens422Response.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
