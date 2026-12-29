@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Make.OpenApiClient.Models
 {
-    /// <summary>Only for `wise`.</summary>
+    /// <summary>`Person` or `Business` for a `wise` partner; Stripe&apos;s business type, `individual` or `company`, for a `stripe`partner.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GetAdminUsersByUserIdAffiliatePartner200ResponsePartnerType
     {
@@ -14,6 +14,14 @@ namespace Soenneker.Make.OpenApiClient.Models
         [EnumMember(Value = "Business")]
         #pragma warning disable CS1591
         Business,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "individual")]
+        #pragma warning disable CS1591
+        Individual,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "company")]
+        #pragma warning disable CS1591
+        Company,
         #pragma warning restore CS1591
     }
 }

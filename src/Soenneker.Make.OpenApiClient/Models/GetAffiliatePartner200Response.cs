@@ -33,7 +33,7 @@ namespace Soenneker.Make.OpenApiClient.Models
         /// <summary>ID of the partner, the same as its user&apos;s ID; `null` when the user is not an affiliate partner.</summary>
         public int? PartnerId { get => _explicitNullValuePartnerId; set { _explicitNullValuePartnerId = value; AdditionalData?.Remove("partnerId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("partnerId"); else _explicitNullProperties?.Remove("partnerId"); } }
         private int? _explicitNullValuePartnerId = default!;
-        /// <summary>Only for `wise`.</summary>
+        /// <summary>`Person` or `Business` for a `wise` partner; Stripe&apos;s business type, `individual` or `company`, for a `stripe`partner.</summary>
         public global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartner200ResponsePartnerType? PartnerType { get => _explicitNullValuePartnerType; set { _explicitNullValuePartnerType = value; AdditionalData?.Remove("partnerType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("partnerType"); else _explicitNullProperties?.Remove("partnerType"); } }
         private global::Soenneker.Make.OpenApiClient.Models.GetAffiliatePartner200ResponsePartnerType? _explicitNullValuePartnerType = default!;
         /// <summary>The payoutMethod property</summary>

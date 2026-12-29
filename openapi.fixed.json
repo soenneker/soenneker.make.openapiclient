@@ -5666,13 +5666,33 @@
             "name": "statusId",
             "in": "query",
             "schema": {
+              "minimum": 0,
               "type": "integer"
             },
             "example": 1
           },
           {
+            "name": "statusIds",
+            "in": "query",
+            "description": "Only commissions in one of these statuses. Repeat the parameter for more statuses (\u0060statusIds=1\u0026statusIds=2\u0060).\n",
+            "schema": {
+              "maxItems": 100,
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "example": [
+              1,
+              2
+            ]
+          },
+          {
             "name": "dateFrom",
             "in": "query",
+            "description": "Inclusive lower bound on the commission creation time: a date (\u00602021-08-01\u0060, meaning the start of that day) or a\ndate-time with a time-zone offset (\u00602021-08-01T10:00:00Z\u0060, \u00602021-08-01T10:00:00%2B02:00\u0060).\n",
             "schema": {
               "type": "string",
               "format": "date"
@@ -5682,6 +5702,7 @@
           {
             "name": "dateTo",
             "in": "query",
+            "description": "Inclusive upper bound on the commission creation time, in the same formats as \u0060dateFrom\u0060. A date means the\nstart of that day.\n",
             "schema": {
               "type": "string",
               "format": "date"
@@ -5867,6 +5888,7 @@
                     "value": {
                       "partnerId": 22,
                       "payoutMethod": "stripe",
+                      "partnerType": "company",
                       "stripeRecipientStatus": "pending"
                     }
                   },
@@ -8005,7 +8027,7 @@
           "Affiliate"
         ],
         "summary": "Get partner settings",
-        "description": "Returns the payout settings of the user\u0027s affiliate partner. \u0060payoutMethod\u0060 says which settings apply.\n\n- \u0060wise\u0060: \u0060paypalMeLink\u0060, \u0060partnerType\u0060 and \u0060currency\u0060 can be changed with \u0060POST /affiliate/partner-settings\u0060;\n  \u0060currencies\u0060 lists the allowed currencies.\n- \u0060stripe\u0060: payout details are managed in Stripe, see \u0060POST /affiliate/recipient/account-link\u0060;\n  \u0060stripeRecipientStatus\u0060 is the state of the Stripe payout recipient.\n\nThis endpoint can be remove once the \u0060wise\u0060 partner is deprecated and all partner are migrated to Stripe.\n",
+        "description": "Returns the payout settings of the user\u0027s affiliate partner. \u0060payoutMethod\u0060 says which settings apply.\n\n- \u0060wise\u0060: \u0060paypalMeLink\u0060, \u0060partnerType\u0060 and \u0060currency\u0060 can be changed with \u0060POST /affiliate/partner-settings\u0060;\n  \u0060currencies\u0060 lists the allowed currencies.\n- \u0060stripe\u0060: payout details are managed in Stripe, see \u0060POST /affiliate/recipient/account-link\u0060;\n  \u0060stripeRecipientStatus\u0060 is the state of the Stripe payout recipient, \u0060countryCode\u0060 and \u0060countryName\u0060 its country.\n\nThis endpoint can be remove once the \u0060wise\u0060 partner is deprecated and all partner are migrated to Stripe.\n",
         "operationId": "GetAffiliatePartnerSettings",
         "responses": {
           "200": {
@@ -8037,7 +8059,10 @@
                   "stripe": {
                     "value": {
                       "payoutMethod": "stripe",
-                      "stripeRecipientStatus": "pending"
+                      "partnerType": "company",
+                      "stripeRecipientStatus": "pending",
+                      "countryCode": "US",
+                      "countryName": "United States"
                     }
                   }
                 }
@@ -8159,6 +8184,7 @@
                     "value": {
                       "partnerId": 22,
                       "payoutMethod": "stripe",
+                      "partnerType": "company",
                       "stripeRecipientStatus": "pending"
                     }
                   },
@@ -8292,13 +8318,33 @@
             "name": "statusId",
             "in": "query",
             "schema": {
+              "minimum": 0,
               "type": "integer"
             },
             "example": 1
           },
           {
+            "name": "statusIds",
+            "in": "query",
+            "description": "Only commissions in one of these statuses. Repeat the parameter for more statuses (\u0060statusIds=1\u0026statusIds=2\u0060).\n",
+            "schema": {
+              "maxItems": 100,
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "example": [
+              1,
+              2
+            ]
+          },
+          {
             "name": "dateFrom",
             "in": "query",
+            "description": "Inclusive lower bound on the commission creation time: a date (\u00602021-08-01\u0060, meaning the start of that day) or a\ndate-time with a time-zone offset (\u00602021-08-01T10:00:00Z\u0060, \u00602021-08-01T10:00:00%2B02:00\u0060).\n",
             "schema": {
               "type": "string",
               "format": "date"
@@ -8308,6 +8354,7 @@
           {
             "name": "dateTo",
             "in": "query",
+            "description": "Inclusive upper bound on the commission creation time, in the same formats as \u0060dateFrom\u0060. A date means the\nstart of that day.\n",
             "schema": {
               "type": "string",
               "format": "date"
@@ -96394,6 +96441,16 @@
           "stripeRecipientStatus": {
             "type": "string",
             "description": "Only for \u0060stripe\u0060."
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Two-letter country code of the Stripe payout recipient. Only for \u0060stripe\u0060.",
+            "example": "US"
+          },
+          "countryName": {
+            "type": "string",
+            "description": "Name of the Stripe payout recipient\u0027s country. Only for \u0060stripe\u0060.",
+            "example": "United States"
           }
         }
       },
@@ -172180,10 +172237,26 @@
       "GetAdminUsersByUserIdAffiliatePartner200ResponsePartnerType": {
         "enum": [
           "Person",
-          "Business"
+          "Business",
+          "individual",
+          "company"
         ],
         "type": "string",
-        "description": "Only for \u0060wise\u0060."
+        "description": "\u0060Person\u0060 or \u0060Business\u0060 for a \u0060wise\u0060 partner; Stripe\u0027s business type, \u0060individual\u0060 or \u0060company\u0060, for a \u0060stripe\u0060\npartner.\n",
+        "x-ms-enum": {
+          "name": "GetAdminUsersByUserIdAffiliatePartner200ResponsePartnerType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "individual",
+              "name": "Individual"
+            },
+            {
+              "value": "company",
+              "name": "Company"
+            }
+          ]
+        }
       },
       "GetAdminUsersByUserIdAffiliatePartner200ResponseStripeRecipientStatus": {
         "enum": [
@@ -172323,10 +172396,26 @@
       "GetAffiliatePartnerSettings200ResponsePartnerType": {
         "enum": [
           "Person",
-          "Business"
+          "Business",
+          "individual",
+          "company"
         ],
         "type": "string",
-        "description": "Only for \u0060wise\u0060."
+        "description": "\u0060Person\u0060 or \u0060Business\u0060 for a \u0060wise\u0060 partner; Stripe\u0027s business type, \u0060individual\u0060 or \u0060company\u0060, for a \u0060stripe\u0060\npartner.\n",
+        "x-ms-enum": {
+          "name": "GetAffiliatePartnerSettings200ResponsePartnerType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "individual",
+              "name": "Individual"
+            },
+            {
+              "value": "company",
+              "name": "Company"
+            }
+          ]
+        }
       },
       "PostAffiliatePartnerSettingsRequestPartnerType": {
         "enum": [
@@ -172359,10 +172448,26 @@
       "GetAffiliatePartner200ResponsePartnerType": {
         "enum": [
           "Person",
-          "Business"
+          "Business",
+          "individual",
+          "company"
         ],
         "type": "string",
-        "description": "Only for \u0060wise\u0060."
+        "description": "\u0060Person\u0060 or \u0060Business\u0060 for a \u0060wise\u0060 partner; Stripe\u0027s business type, \u0060individual\u0060 or \u0060company\u0060, for a \u0060stripe\u0060\npartner.\n",
+        "x-ms-enum": {
+          "name": "GetAffiliatePartner200ResponsePartnerType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "individual",
+              "name": "Individual"
+            },
+            {
+              "value": "company",
+              "name": "Company"
+            }
+          ]
+        }
       },
       "GetAffiliatePartner200ResponseStripeRecipientStatus": {
         "enum": [

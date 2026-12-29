@@ -22,7 +22,7 @@ namespace Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Commissions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CommissionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/admin/users/{userId}/affiliate/commissions{?dateFrom*,dateTo*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BreturnTotalCount%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,statusId*}", pathParameters)
+        public CommissionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/admin/users/{userId}/affiliate/commissions{?dateFrom*,dateTo*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BreturnTotalCount%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,statusId*,statusIds*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Commissions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CommissionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/admin/users/{userId}/affiliate/commissions{?dateFrom*,dateTo*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BreturnTotalCount%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,statusId*}", rawUrl)
+        public CommissionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/admin/users/{userId}/affiliate/commissions{?dateFrom*,dateTo*,pg%5Blimit%5D*,pg%5Boffset%5D*,pg%5BreturnTotalCount%5D*,pg%5BsortBy%5D*,pg%5BsortDir%5D*,statusId*,statusIds*}", rawUrl)
         {
         }
         /// <summary>
@@ -85,14 +85,12 @@ namespace Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Commissions
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CommissionsRequestBuilderGetQueryParameters 
         {
-            #pragma warning disable CS1591
+            /// <summary>Inclusive lower bound on the commission creation time: a date (`2021-08-01`, meaning the start of that day) or adate-time with a time-zone offset (`2021-08-01T10:00:00Z`, `2021-08-01T10:00:00%2B02:00`).</summary>
             [QueryParameter("dateFrom")]
             public Date? DateFrom { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Inclusive upper bound on the commission creation time, in the same formats as `dateFrom`. A date means thestart of that day.</summary>
             [QueryParameter("dateTo")]
             public Date? DateTo { get; set; }
-            #pragma warning restore CS1591
             /// <summary>Sets the maximum number of results per page in the API call response. For example, `pg[limit]=100`. The default number varies with different API endpoints.</summary>
             [QueryParameter("pg%5Blimit%5D")]
             public int? Pglimit { get; set; }
@@ -119,6 +117,16 @@ namespace Soenneker.Make.OpenApiClient.Admin.Users.Item.Affiliate.Commissions
             [QueryParameter("statusId")]
             public int? StatusId { get; set; }
             #pragma warning restore CS1591
+            /// <summary>Only commissions in one of these statuses. Repeat the parameter for more statuses (`statusIds=1&amp;statusIds=2`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("statusIds")]
+            public int?[]? StatusIds { get; set; }
+#nullable restore
+#else
+            [QueryParameter("statusIds")]
+            public int?[] StatusIds { get; set; }
+#endif
         }
     }
 }
